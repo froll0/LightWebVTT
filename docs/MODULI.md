@@ -390,7 +390,7 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   - le 12 classi: tratti base, tabella dei livelli (con evidenziata la
     riga del livello del personaggio), poi i privilegi livello per livello;
   - le 12 sottoclassi, voci a sé collegate alla loro classe;
-  - le opzioni da scegliere una per una (Invocazioni occulte, Metamagia),
+  - le opzioni da scegliere una per una (Suppliche occulte, Metamagia),
     voci a sé come i talenti.
   Le liste degli incantesimi di classe non sono voci: il pulsante
   "Incantesimi del …" filtra gli incantesimi per classe.
@@ -417,6 +417,10 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
     0,5 kg); miglia in chilometri (1 miglio = 1,5 km).
   - *Ordine*: regole e condizioni, classi, incantesimi, origini e talenti,
     equipaggiamento, oggetti magici, mostri. Ogni parte è un commit a sé.
+  - *Dove*: `tools/srd52-it/`, un file per raccolta, con le regole di stile e
+    il glossario in `GLOSSARIO.md`; `tools/srd52-extract.py` unisce la
+    traduzione al testo inglese.
+  - *Stato*: nomi, riassunti e colonne della scheda di tutti gli incantesimi.
 
 ## 8. Documentazione per chi sviluppa moduli
 

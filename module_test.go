@@ -279,42 +279,46 @@ func TestCompendium(t *testing.T) {
 			t.Errorf("raccolta %s: %d voci, attese almeno %d", id, counts[id], min)
 		}
 	}
-	res, _ := m.Search("", "fireb", "")
+	res, _ := m.Search("", "fireb", "", "")
 	if len(res) == 0 || res[0].ID != "fireball" || res[0].C != "spells" {
 		t.Fatalf("ricerca di fireb: %+v", res)
 	}
-	res, _ = m.Search("monsters", "goblin", "")
+	res, _ = m.Search("monsters", "goblin", "", "")
 	if len(res) < 2 {
 		t.Fatalf("goblin: %+v", res)
 	}
-	res, _ = m.Search("spells", "", "level-9")
+	res, _ = m.Search("spells", "", "level-9", "")
 	if len(res) < 10 {
 		t.Fatalf("incantesimi di 9° livello: %d", len(res))
 	}
 	var e struct {
 		Size int                        `json:"size"`
 		Data map[string]json.RawMessage `json:"data"`
-		Text string                     `json:"text"`
+		Text map[string]string          `json:"text"`
 	}
 	if err := json.Unmarshal(m.Entry("monsters", "goblin-warrior"), &e); err != nil {
 		t.Fatal(err)
 	}
-	if string(e.Data["ac"]) != "15" || string(e.Data["hpRoll"]) != `"3d6"` || e.Size != 1 || !strings.Contains(e.Text, "[[1d20+4|+4]]") {
+	if string(e.Data["ac"]) != "15" || string(e.Data["hpRoll"]) != `"3d6"` || e.Size != 1 || !strings.Contains(e.Text["en"], "[[1d20+4|+4]]") {
 		t.Fatalf("goblin warrior: %v %d", e.Data, e.Size)
 	}
 	// una classe: tabella dei livelli e "aggiungi alla scheda"
 	var cl struct {
-		Text  string    `json:"text"`
-		Apply compApply `json:"apply"`
+		Text  map[string]string `json:"text"`
+		Apply compApply         `json:"apply"`
 	}
 	if err := json.Unmarshal(m.Entry("classes", "ranger"), &cl); err != nil {
 		t.Fatal(err)
 	}
 	if string(cl.Apply.Set["class"]) != `"Ranger"` || string(cl.Apply.Set["hitDie"]) != `"d10"` || cl.Apply.Append != "classFeatures" ||
-		len(cl.Apply.Items) < 15 || cl.Apply.Items[0].Level != 1 || !strings.Contains(cl.Text, "| 20 | +6 | Foe Slayer |") {
+		len(cl.Apply.Items) < 15 || cl.Apply.Items[0].Level != 1 || !strings.Contains(cl.Text["en"], "| 20 | +6 | Foe Slayer |") {
 		t.Fatalf("ranger: %+v", cl.Apply)
 	}
-	if res, _ := m.Search("classes", "", "subclass"); len(res) != 12 {
+	// i nomi italiani si cercano come quelli inglesi
+	if res, _ := m.Search("spells", "palla di fu", "", "it"); len(res) == 0 || res[0].ID != "fireball" {
+		t.Fatalf("ricerca in italiano: %+v", res)
+	}
+	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}
 	if m.Entry("monsters", "nope") != nil || m.Entry("nope", "goblin-warrior") != nil {

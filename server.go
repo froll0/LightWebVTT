@@ -243,7 +243,7 @@ func (s *Server) compSearch(w http.ResponseWriter, r *http.Request) {
 		fail(w, ErrBadInput)
 		return
 	}
-	res, more := m.Search(q.Get("c"), q.Get("q"), q.Get("tag"))
+	res, more := m.Search(q.Get("c"), q.Get("q"), q.Get("tag"), q.Get("lang"))
 	if res == nil {
 		res = []CompResult{}
 	}

@@ -209,7 +209,7 @@ Nel testo, le parti **sottolineate a puntini** si cliccano:
 - i **collegamenti** a un'altra voce (un incantesimo citato da un mostro, per esempio): la aprono;
 - in una classe, **Incantesimi del …** (per esempio *Ranger spells*): mostra a sinistra solo gli incantesimi di quella classe. La **×** sulla striscia gialla in cima all'elenco toglie il filtro.
 
-Le **classi** hanno i tratti base, la tabella dei livelli (con evidenziata la riga del livello del tuo personaggio) e i privilegi livello per livello. Nella stessa categoria ci sono le sottoclassi e le opzioni da scegliere una per una, come la Metamagia e le Invocazioni occulte.
+Le **classi** hanno i tratti base, la tabella dei livelli (con evidenziata la riga del livello del tuo personaggio) e i privilegi livello per livello. Nella stessa categoria ci sono le sottoclassi e le opzioni da scegliere una per una, come la Metamagia e le Suppliche occulte.
 
 ### 8.2 Usare le voci
 

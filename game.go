@@ -333,6 +333,7 @@ type Action struct {
 	Values map[string]json.RawMessage `json:"values"`
 	C      string                     `json:"c"`     // raccolta del compendio
 	Entry  string                     `json:"entry"` // voce del compendio
+	Lang   string                     `json:"lang"`  // lingua di chi agisce: per i testi del compendio
 }
 
 // Result dice al server cosa inviare ai client dopo un'azione.
@@ -615,14 +616,19 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 			return res, ErrFull
 		}
 		def := g.mod.defs[c.Sheet]
-		name := e.title(def)
+		lang := a.Lang
+		if !langRe.MatchString(lang) {
+			lang = ""
+		}
+		data := pickLang(e.Data, lang)
+		name := e.title(def, data, lang)
 		size := max(1, e.Size)
 		t := &Token{ID: g.newID("t"), Name: "Token", Color: "#9a8c74", Size: 1}
 		if err := g.editToken(s, t, &Action{Name: &name, X: a.X, Y: a.Y, Size: &size, Hidden: a.Hidden}, true); err != nil {
 			return res, err
 		}
 		s.Tokens = append(s.Tokens, t)
-		r, err := g.applySheet(p, &Action{Type: "sheet.add", Kind: c.Sheet, Name: &name, Token: t.ID, Values: e.Data})
+		r, err := g.applySheet(p, &Action{Type: "sheet.add", Kind: c.Sheet, Name: &name, Token: t.ID, Values: data})
 		if err != nil {
 			s.Tokens = s.Tokens[:len(s.Tokens)-1]
 			return res, err

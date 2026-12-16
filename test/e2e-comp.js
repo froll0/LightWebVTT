@@ -46,7 +46,8 @@ const SHOTS = process.env.SHOTS;
   await gm.fill('#comp-q', 'goblin');
   await gm.waitForSelector('#comp-res [data-entry="monsters/goblin-boss"]');
   await gm.click('#comp-res [data-entry="monsters/goblin-warrior"]');
-  await gm.waitForSelector('#comp-det h3:text-is("Goblin Warrior")');
+  await gm.waitForSelector('#comp-det h3:has-text("Goblin Warrior")');
+  ok((await gm.textContent('#comp-det h3 .tag')) === 'in inglese', 'una voce non ancora tradotta ha il segno «in inglese»');
   ok(await gm.$$eval('#comp-det table.ct', x => x.length) === 1, 'le caratteristiche sono una tabella');
 
   // un tiro dal compendio finisce in chat con il nome della voce
@@ -69,7 +70,7 @@ const SHOTS = process.env.SHOTS;
   await pl.waitForSelector('#log [data-comp="monsters/goblin-warrior"]');
   ok(!(await pl.$('#btn-comp.on')), 'il giocatore non ha ancora il compendio aperto');
   await pl.click('#log [data-comp="monsters/goblin-warrior"]');
-  await pl.waitForSelector('#win-comp:not([hidden]) #comp-det h3:text-is("Goblin Warrior")');
+  await pl.waitForSelector('#win-comp:not([hidden]) #comp-det h3:has-text("Goblin Warrior")');
   ok(!(await pl.$('#comp-det [data-place]')), 'il giocatore non può mettere mostri sulla mappa');
 
   // ---- il giocatore aggiunge un incantesimo alla propria scheda ----
@@ -82,17 +83,19 @@ const SHOTS = process.env.SHOTS;
   await pl.click('#comp-cat button:has-text("Tutto")');
   await pl.waitForSelector('#comp-res [data-entry="spells/fireball"]');
   await pl.click('#comp-res [data-entry="spells/fireball"]');
-  await pl.waitForSelector('#comp-det h3:text-is("Fireball")');
+  await pl.waitForSelector('#comp-det h3:has-text("Palla di fuoco")');
+  ok((await pl.textContent('#comp-det h3 .orig')).includes('Fireball'), 'accanto al nome italiano c\'è quello originale');
+  ok((await pl.textContent('#comp-res [data-entry="spells/fireball"]')).includes('Invocazione di 3° livello'), 'anche il riassunto è in italiano');
   await pl.click('#comp-det [data-add]');
-  await pl.waitForSelector('.toast:has-text("Fireball aggiunto a Arianna")');
+  await pl.waitForSelector('.toast:has-text("Palla di fuoco aggiunto a Arianna")');
   await pl.click('#btn-sheets');
   await pl.click('#menu button:has-text("Arianna")');
-  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Fireball'));
-  ok(true, 'Fireball è nella lista degli incantesimi');
+  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
+  ok(true, 'Palla di fuoco è nella lista degli incantesimi, con il nome italiano');
   await pl.waitForTimeout(300);
   await pl.reload();
   await pl.waitForSelector('.sheet-win:not([hidden]) [data-list="spells"]', { state: 'attached' });
-  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Fireball'));
+  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
   ok(true, 'e ci resta dopo la ricarica');
 
   // ---- una classe: la riga del livello, poi "aggiungi alla scheda" con conferma ----

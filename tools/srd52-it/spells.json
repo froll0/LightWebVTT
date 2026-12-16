@@ -1,0 +1,2679 @@
+{
+ "acid-arrow": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Freccia acida",
+  "summary": "Invocazione di 2° livello · Mago"
+ },
+ "acid-splash": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Fiotto acido"
+ },
+ "aid": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Aiuto",
+  "summary": "Abiurazione di 2° livello · Bardo, Chierico, Druido, Paladino, Ranger"
+ },
+ "alarm": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Allarme",
+  "summary": "Abiurazione di 1° livello · Ranger, Mago"
+ },
+ "alter-self": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Alterare se stesso",
+  "summary": "Trasmutazione di 2° livello · Stregone, Mago"
+ },
+ "animal-friendship": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Amicizia con gli animali",
+  "summary": "Ammaliamento di 1° livello · Bardo, Druido, Ranger"
+ },
+ "animal-messenger": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Animale messaggero",
+  "summary": "Ammaliamento di 2° livello · Bardo, Druido, Ranger"
+ },
+ "animal-shapes": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Forme animali",
+  "summary": "Trasmutazione di 8° livello · Druido"
+ },
+ "animate-dead": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 minuto"
+  },
+  "name": "Animare morti",
+  "summary": "Necromanzia di 3° livello · Chierico, Mago"
+ },
+ "animate-objects": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Animare oggetti",
+  "summary": "Trasmutazione di 5° livello · Bardo, Stregone, Mago"
+ },
+ "antilife-shell": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Guscio anti-vita",
+  "summary": "Abiurazione di 5° livello · Druido"
+ },
+ "antimagic-field": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Campo anti-magia",
+  "summary": "Abiurazione di 8° livello · Chierico, Mago"
+ },
+ "antipathy-sympathy": {
+  "data": {
+   "range": "18 metri",
+   "time": "1 ora"
+  },
+  "name": "Antipatia/Simpatia",
+  "summary": "Ammaliamento di 8° livello · Bardo, Druido, Mago"
+ },
+ "arcane-eye": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Occhio arcano",
+  "summary": "Divinazione di 4° livello · Mago"
+ },
+ "arcane-hand": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Mano arcana",
+  "summary": "Invocazione di 5° livello · Stregone, Mago"
+ },
+ "arcane-lock": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Serratura arcana",
+  "summary": "Abiurazione di 2° livello · Mago"
+ },
+ "arcane-sword": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Spada arcana",
+  "summary": "Invocazione di 7° livello · Bardo, Mago"
+ },
+ "arcanists-magic-aura": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Aura magica dell'arcanista",
+  "summary": "Illusione di 2° livello · Mago"
+ },
+ "astral-projection": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 ora"
+  },
+  "name": "Proiezione astrale",
+  "summary": "Necromanzia di 9° livello · Chierico, Warlock, Mago"
+ },
+ "augury": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Presagio",
+  "summary": "Divinazione di 2° livello · Chierico, Druido, Mago"
+ },
+ "aura-of-life": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Aura di vita",
+  "summary": "Abiurazione di 4° livello · Chierico, Paladino"
+ },
+ "awaken": {
+  "data": {
+   "range": "Contatto",
+   "time": "8 ore"
+  },
+  "name": "Risveglio",
+  "summary": "Trasmutazione di 5° livello · Bardo, Druido"
+ },
+ "bane": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Anatema",
+  "summary": "Ammaliamento di 1° livello · Bardo, Chierico, Warlock"
+ },
+ "banishment": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Esilio",
+  "summary": "Abiurazione di 4° livello · Chierico, Paladino, Stregone, Warlock, Mago"
+ },
+ "barkskin": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione bonus"
+  },
+  "name": "Pelle coriacea",
+  "summary": "Trasmutazione di 2° livello · Druido, Ranger"
+ },
+ "beacon-of-hope": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Faro di speranza",
+  "summary": "Abiurazione di 3° livello · Chierico"
+ },
+ "befuddlement": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Confondere la mente",
+  "summary": "Ammaliamento di 8° livello · Bardo, Druido, Warlock, Mago"
+ },
+ "bestow-curse": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Scagliare maledizione",
+  "summary": "Necromanzia di 3° livello · Bardo, Chierico, Mago"
+ },
+ "black-tentacles": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Tentacoli neri",
+  "summary": "Evocazione di 4° livello · Mago"
+ },
+ "blade-barrier": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Barriera di lame",
+  "summary": "Invocazione di 6° livello · Chierico"
+ },
+ "bless": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Benedizione",
+  "summary": "Ammaliamento di 1° livello · Chierico, Paladino"
+ },
+ "blight": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Inaridire",
+  "summary": "Necromanzia di 4° livello · Druido, Stregone, Warlock, Mago"
+ },
+ "blindness-deafness": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Cecità/Sordità",
+  "summary": "Trasmutazione di 2° livello · Bardo, Chierico, Stregone, Mago"
+ },
+ "blink": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Intermittenza",
+  "summary": "Trasmutazione di 3° livello · Stregone, Mago"
+ },
+ "blur": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Sfocatura",
+  "summary": "Illusione di 2° livello · Stregone, Mago"
+ },
+ "burning-hands": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Mani brucianti",
+  "summary": "Invocazione di 1° livello · Stregone, Mago"
+ },
+ "call-lightning": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Invocare il fulmine",
+  "summary": "Evocazione di 3° livello · Druido"
+ },
+ "calm-emotions": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Calmare emozioni",
+  "summary": "Ammaliamento di 2° livello · Bardo, Chierico"
+ },
+ "chain-lightning": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Catena di fulmini",
+  "summary": "Invocazione di 6° livello · Stregone, Mago"
+ },
+ "charm-monster": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Charme sui mostri",
+  "summary": "Ammaliamento di 4° livello · Bardo, Druido, Stregone, Warlock, Mago"
+ },
+ "charm-person": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Charme su persone",
+  "summary": "Ammaliamento di 1° livello · Bardo, Druido, Stregone, Warlock, Mago"
+ },
+ "chill-touch": {
+  "name": "Tocco gelido"
+ },
+ "chromatic-orb": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Globo cromatico",
+  "summary": "Invocazione di 1° livello · Stregone, Mago"
+ },
+ "circle-of-death": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Cerchio di morte",
+  "summary": "Necromanzia di 6° livello · Stregone, Warlock, Mago"
+ },
+ "clairvoyance": {
+  "data": {
+   "range": "1,5 chilometri",
+   "time": "10 minuti"
+  },
+  "name": "Chiaroveggenza",
+  "summary": "Divinazione di 3° livello · Bardo, Chierico, Stregone, Mago"
+ },
+ "clone": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Clone",
+  "summary": "Necromanzia di 8° livello · Mago"
+ },
+ "cloudkill": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Nube mortale",
+  "summary": "Evocazione di 5° livello · Stregone, Mago"
+ },
+ "color-spray": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Spruzzo colorato",
+  "summary": "Illusione di 1° livello · Bardo, Stregone, Mago"
+ },
+ "command": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Comando",
+  "summary": "Ammaliamento di 1° livello · Bardo, Chierico, Paladino"
+ },
+ "commune": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Comunione",
+  "summary": "Divinazione di 5° livello · Chierico"
+ },
+ "commune-with-nature": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Comunione con la natura",
+  "summary": "Divinazione di 5° livello · Druido, Ranger"
+ },
+ "comprehend-languages": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Comprensione dei linguaggi",
+  "summary": "Divinazione di 1° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "compulsion": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Compulsione",
+  "summary": "Ammaliamento di 4° livello · Bardo"
+ },
+ "cone-of-cold": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Cono di freddo",
+  "summary": "Invocazione di 5° livello · Druido, Stregone, Mago"
+ },
+ "confusion": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Confusione",
+  "summary": "Ammaliamento di 4° livello · Bardo, Druido, Stregone, Mago"
+ },
+ "conjure-animals": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Evoca animali",
+  "summary": "Evocazione di 3° livello · Druido, Ranger"
+ },
+ "conjure-celestial": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Evoca celestiale",
+  "summary": "Evocazione di 7° livello · Chierico"
+ },
+ "conjure-elemental": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Evoca elementale",
+  "summary": "Evocazione di 5° livello · Druido, Mago"
+ },
+ "conjure-fey": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Evoca folletto",
+  "summary": "Evocazione di 6° livello · Druido"
+ },
+ "conjure-minor-elementals": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Evoca elementali minori",
+  "summary": "Evocazione di 4° livello · Druido, Mago"
+ },
+ "conjure-woodland-beings": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Evoca creature boschive",
+  "summary": "Evocazione di 4° livello · Druido, Ranger"
+ },
+ "contact-other-plane": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Contattare altri piani",
+  "summary": "Divinazione di 5° livello · Warlock, Mago"
+ },
+ "contagion": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Contagio",
+  "summary": "Necromanzia di 5° livello · Chierico, Druido"
+ },
+ "contingency": {
+  "data": {
+   "range": "Incantatore",
+   "time": "10 minuti"
+  },
+  "name": "Contingenza",
+  "summary": "Abiurazione di 6° livello · Mago"
+ },
+ "continual-flame": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Fiamma perenne",
+  "summary": "Invocazione di 2° livello · Chierico, Druido, Mago"
+ },
+ "control-water": {
+  "data": {
+   "range": "90 metri",
+   "time": "Azione"
+  },
+  "name": "Controllare acqua",
+  "summary": "Trasmutazione di 4° livello · Chierico, Druido, Mago"
+ },
+ "control-weather": {
+  "data": {
+   "range": "Incantatore",
+   "time": "10 minuti"
+  },
+  "name": "Controllare tempo atmosferico",
+  "summary": "Trasmutazione di 8° livello · Chierico, Druido, Mago"
+ },
+ "counterspell": {
+  "data": {
+   "range": "18 metri",
+   "time": "Reazione"
+  },
+  "name": "Controincantesimo",
+  "summary": "Abiurazione di 3° livello · Stregone, Warlock, Mago"
+ },
+ "create-food-and-water": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Creare cibo e acqua",
+  "summary": "Evocazione di 3° livello · Chierico, Paladino"
+ },
+ "create-or-destroy-water": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Creare o distruggere acqua",
+  "summary": "Trasmutazione di 1° livello · Chierico, Druido"
+ },
+ "create-undead": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 minuto"
+  },
+  "name": "Creare non morti",
+  "summary": "Necromanzia di 6° livello · Chierico, Warlock, Mago"
+ },
+ "creation": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Creazione",
+  "summary": "Illusione di 5° livello · Stregone, Mago"
+ },
+ "cure-wounds": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Cura ferite",
+  "summary": "Abiurazione di 1° livello · Bardo, Chierico, Druido, Paladino, Ranger"
+ },
+ "dancing-lights": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Luci danzanti"
+ },
+ "darkness": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Oscurità",
+  "summary": "Invocazione di 2° livello · Stregone, Warlock, Mago"
+ },
+ "darkvision": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Scurovisione",
+  "summary": "Trasmutazione di 2° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "daylight": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Luce diurna",
+  "summary": "Invocazione di 3° livello · Chierico, Druido, Paladino, Ranger, Stregone"
+ },
+ "death-ward": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Interdizione alla morte",
+  "summary": "Abiurazione di 4° livello · Chierico, Paladino"
+ },
+ "delayed-blast-fireball": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Palla di fuoco ritardata",
+  "summary": "Invocazione di 7° livello · Stregone, Mago"
+ },
+ "demiplane": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Semipiano",
+  "summary": "Evocazione di 8° livello · Stregone, Warlock, Mago"
+ },
+ "detect-evil-and-good": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Individuazione del bene e del male",
+  "summary": "Divinazione di 1° livello · Chierico, Paladino"
+ },
+ "detect-magic": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Individuazione del magico",
+  "summary": "Divinazione di 1° livello · Bardo, Chierico, Druido, Paladino, Ranger, Stregone, Warlock, Mago"
+ },
+ "detect-poison-and-disease": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Individuazione delle malattie e dei veleni",
+  "summary": "Divinazione di 1° livello · Chierico, Druido, Paladino, Ranger"
+ },
+ "detect-thoughts": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Individuazione dei pensieri",
+  "summary": "Divinazione di 2° livello · Bardo, Stregone, Mago"
+ },
+ "dimension-door": {
+  "data": {
+   "range": "150 metri",
+   "time": "Azione"
+  },
+  "name": "Porta dimensionale",
+  "summary": "Evocazione di 4° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "disguise-self": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Camuffare se stesso",
+  "summary": "Illusione di 1° livello · Bardo, Stregone, Mago"
+ },
+ "disintegrate": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Disintegrazione",
+  "summary": "Trasmutazione di 6° livello · Stregone, Mago"
+ },
+ "dispel-evil-and-good": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Dissolvi il bene e il male",
+  "summary": "Abiurazione di 5° livello · Chierico, Paladino"
+ },
+ "dispel-magic": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Dissolvi magie",
+  "summary": "Abiurazione di 3° livello · Bardo, Chierico, Druido, Paladino, Ranger, Stregone, Warlock, Mago"
+ },
+ "dissonant-whispers": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Sussurri dissonanti",
+  "summary": "Ammaliamento di 1° livello · Bardo"
+ },
+ "divination": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Divinazione",
+  "summary": "Divinazione di 4° livello · Chierico, Druido, Mago"
+ },
+ "divine-favor": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Favore divino",
+  "summary": "Trasmutazione di 1° livello · Paladino"
+ },
+ "divine-smite": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Punizione divina",
+  "summary": "Invocazione di 1° livello · Paladino"
+ },
+ "divine-word": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Parola divina",
+  "summary": "Invocazione di 7° livello · Chierico"
+ },
+ "dominate-beast": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Dominare bestie",
+  "summary": "Ammaliamento di 4° livello · Druido, Ranger, Stregone"
+ },
+ "dominate-monster": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Dominare mostri",
+  "summary": "Ammaliamento di 8° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "dominate-person": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Dominare persone",
+  "summary": "Ammaliamento di 5° livello · Bardo, Stregone, Mago"
+ },
+ "dragons-breath": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione bonus"
+  },
+  "name": "Soffio del drago",
+  "summary": "Trasmutazione di 2° livello · Stregone, Mago"
+ },
+ "dream": {
+  "data": {
+   "range": "Speciale",
+   "time": "1 minuto"
+  },
+  "name": "Sogno",
+  "summary": "Illusione di 5° livello · Bardo, Warlock, Mago"
+ },
+ "druidcraft": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Artificio druidico"
+ },
+ "earthquake": {
+  "data": {
+   "range": "150 metri",
+   "time": "Azione"
+  },
+  "name": "Terremoto",
+  "summary": "Trasmutazione di 8° livello · Chierico, Druido, Stregone"
+ },
+ "eldritch-blast": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Deflagrazione occulta"
+ },
+ "elementalism": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Elementalismo"
+ },
+ "enhance-ability": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Caratteristica potenziata",
+  "summary": "Trasmutazione di 2° livello · Bardo, Chierico, Druido, Ranger, Stregone, Mago"
+ },
+ "enlarge-reduce": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Ingrandire/Ridurre",
+  "summary": "Trasmutazione di 2° livello · Bardo, Druido, Stregone, Mago"
+ },
+ "ensnaring-strike": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Colpo intrappolante",
+  "summary": "Evocazione di 1° livello · Ranger"
+ },
+ "entangle": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Intralciare",
+  "summary": "Evocazione di 1° livello · Druido, Ranger"
+ },
+ "enthrall": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Estasiare",
+  "summary": "Ammaliamento di 2° livello · Bardo, Warlock"
+ },
+ "etherealness": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Forma eterea",
+  "summary": "Evocazione di 7° livello · Bardo, Chierico, Stregone, Warlock, Mago"
+ },
+ "expeditious-retreat": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Ritirata rapida",
+  "summary": "Trasmutazione di 1° livello · Stregone, Warlock, Mago"
+ },
+ "eyebite": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Sguardo penetrante",
+  "summary": "Necromanzia di 6° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "fabricate": {
+  "data": {
+   "range": "36 metri",
+   "time": "10 minuti"
+  },
+  "name": "Fabbricare",
+  "summary": "Trasmutazione di 4° livello · Mago"
+ },
+ "faerie-fire": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Luminescenza",
+  "summary": "Invocazione di 1° livello · Bardo, Druido"
+ },
+ "faithful-hound": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Segugio fedele",
+  "summary": "Evocazione di 4° livello · Mago"
+ },
+ "false-life": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Vita falsata",
+  "summary": "Necromanzia di 1° livello · Stregone, Mago"
+ },
+ "fear": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Paura",
+  "summary": "Illusione di 3° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "feather-fall": {
+  "data": {
+   "range": "18 metri",
+   "time": "Reazione"
+  },
+  "name": "Caduta morbida",
+  "summary": "Trasmutazione di 1° livello · Bardo, Stregone, Mago"
+ },
+ "find-familiar": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 ora"
+  },
+  "name": "Trova famiglio",
+  "summary": "Evocazione di 1° livello · Mago"
+ },
+ "find-steed": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Trova cavalcatura",
+  "summary": "Evocazione di 2° livello · Paladino"
+ },
+ "find-the-path": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Scopri il percorso",
+  "summary": "Divinazione di 6° livello · Bardo, Chierico, Druido"
+ },
+ "find-traps": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Scopri trappole",
+  "summary": "Divinazione di 2° livello · Chierico, Druido, Ranger"
+ },
+ "finger-of-death": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Dito della morte",
+  "summary": "Necromanzia di 7° livello · Stregone, Warlock, Mago"
+ },
+ "fire-bolt": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Dardo di fuoco"
+ },
+ "fire-shield": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Scudo di fuoco",
+  "summary": "Invocazione di 4° livello · Druido, Stregone, Mago"
+ },
+ "fire-storm": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Tempesta di fuoco",
+  "summary": "Invocazione di 7° livello · Chierico, Druido, Stregone"
+ },
+ "fireball": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Palla di fuoco",
+  "summary": "Invocazione di 3° livello · Stregone, Mago"
+ },
+ "flame-blade": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Lama infuocata",
+  "summary": "Invocazione di 2° livello · Druido, Stregone"
+ },
+ "flame-strike": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Colpo infuocato",
+  "summary": "Invocazione di 5° livello · Chierico"
+ },
+ "flaming-sphere": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Sfera infuocata",
+  "summary": "Evocazione di 2° livello · Druido, Stregone, Mago"
+ },
+ "flesh-to-stone": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Carne in pietra",
+  "summary": "Trasmutazione di 6° livello · Druido, Stregone, Mago"
+ },
+ "floating-disk": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Disco fluttuante",
+  "summary": "Evocazione di 1° livello · Mago"
+ },
+ "fly": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Volare",
+  "summary": "Trasmutazione di 3° livello · Stregone, Warlock, Mago"
+ },
+ "fog-cloud": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Nube di nebbia",
+  "summary": "Evocazione di 1° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "forbiddance": {
+  "data": {
+   "range": "Contatto",
+   "time": "10 minuti"
+  },
+  "name": "Proibizione",
+  "summary": "Abiurazione di 6° livello · Chierico"
+ },
+ "forcecage": {
+  "data": {
+   "range": "30 metri",
+   "time": "Azione"
+  },
+  "name": "Gabbia di forza",
+  "summary": "Invocazione di 7° livello · Bardo, Warlock, Mago"
+ },
+ "foresight": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Previsione",
+  "summary": "Divinazione di 9° livello · Bardo, Druido, Warlock, Mago"
+ },
+ "freedom-of-movement": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Libertà di movimento",
+  "summary": "Abiurazione di 4° livello · Bardo, Chierico, Druido, Ranger"
+ },
+ "freezing-sphere": {
+  "data": {
+   "range": "90 metri",
+   "time": "Azione"
+  },
+  "name": "Sfera congelante",
+  "summary": "Invocazione di 6° livello · Stregone, Mago"
+ },
+ "gaseous-form": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Forma gassosa",
+  "summary": "Trasmutazione di 3° livello · Stregone, Warlock, Mago"
+ },
+ "gate": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Portale",
+  "summary": "Evocazione di 9° livello · Chierico, Stregone, Warlock, Mago"
+ },
+ "geas": {
+  "data": {
+   "range": "18 metri",
+   "time": "1 minuto"
+  },
+  "name": "Costrizione",
+  "summary": "Ammaliamento di 5° livello · Bardo, Chierico, Druido, Paladino, Mago"
+ },
+ "gentle-repose": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Riposo inviolato",
+  "summary": "Necromanzia di 2° livello · Chierico, Paladino, Mago"
+ },
+ "giant-insect": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Insetto gigante",
+  "summary": "Evocazione di 4° livello · Druido"
+ },
+ "glibness": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Loquacità",
+  "summary": "Ammaliamento di 8° livello · Bardo, Warlock"
+ },
+ "globe-of-invulnerability": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Globo di invulnerabilità",
+  "summary": "Abiurazione di 6° livello · Stregone, Mago"
+ },
+ "glyph-of-warding": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Glifo di interdizione",
+  "summary": "Abiurazione di 3° livello · Bardo, Chierico, Mago"
+ },
+ "goodberry": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Bacche benefiche",
+  "summary": "Evocazione di 1° livello · Druido, Ranger"
+ },
+ "grease": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Unto",
+  "summary": "Evocazione di 1° livello · Stregone, Mago"
+ },
+ "greater-invisibility": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Invisibilità superiore",
+  "summary": "Illusione di 4° livello · Bardo, Stregone, Mago"
+ },
+ "greater-restoration": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Ristorare superiore",
+  "summary": "Abiurazione di 5° livello · Bardo, Chierico, Druido, Paladino, Ranger"
+ },
+ "guardian-of-faith": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Guardiano della fede",
+  "summary": "Evocazione di 4° livello · Chierico"
+ },
+ "guards-and-wards": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Vigilanza e interdizione",
+  "summary": "Abiurazione di 6° livello · Bardo, Mago"
+ },
+ "guidance": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Guida"
+ },
+ "guiding-bolt": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Dardo tracciante",
+  "summary": "Invocazione di 1° livello · Chierico"
+ },
+ "gust-of-wind": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Folata di vento",
+  "summary": "Invocazione di 2° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "hallow": {
+  "data": {
+   "range": "Contatto",
+   "time": "24 ore"
+  },
+  "name": "Santificare",
+  "summary": "Abiurazione di 5° livello · Chierico"
+ },
+ "hallucinatory-terrain": {
+  "data": {
+   "range": "90 metri",
+   "time": "10 minuti"
+  },
+  "name": "Terreno illusorio",
+  "summary": "Illusione di 4° livello · Bardo, Druido, Warlock, Mago"
+ },
+ "harm": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Ferire",
+  "summary": "Necromanzia di 6° livello · Chierico"
+ },
+ "haste": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Velocità",
+  "summary": "Trasmutazione di 3° livello · Stregone, Mago"
+ },
+ "heal": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Guarigione",
+  "summary": "Abiurazione di 6° livello · Chierico, Druido"
+ },
+ "healing-word": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Parola guaritrice",
+  "summary": "Abiurazione di 1° livello · Bardo, Chierico, Druido"
+ },
+ "heat-metal": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Riscaldare il metallo",
+  "summary": "Trasmutazione di 2° livello · Bardo, Druido"
+ },
+ "hellish-rebuke": {
+  "data": {
+   "range": "18 metri",
+   "time": "Reazione"
+  },
+  "name": "Intimorire infernale",
+  "summary": "Invocazione di 1° livello · Warlock"
+ },
+ "heroes-feast": {
+  "data": {
+   "range": "Incantatore",
+   "time": "10 minuti"
+  },
+  "name": "Banchetto degli eroi",
+  "summary": "Evocazione di 6° livello · Bardo, Chierico, Druido"
+ },
+ "heroism": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Eroismo",
+  "summary": "Ammaliamento di 1° livello · Bardo, Paladino"
+ },
+ "hex": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Maleficio",
+  "summary": "Ammaliamento di 1° livello · Warlock"
+ },
+ "hideous-laughter": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Risata incontenibile",
+  "summary": "Ammaliamento di 1° livello · Bardo, Warlock, Mago"
+ },
+ "hold-monster": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Blocca mostri",
+  "summary": "Ammaliamento di 5° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "hold-person": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Blocca persone",
+  "summary": "Ammaliamento di 2° livello · Bardo, Chierico, Druido, Stregone, Warlock, Mago"
+ },
+ "holy-aura": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Aura sacra",
+  "summary": "Abiurazione di 8° livello · Chierico"
+ },
+ "hunters-mark": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Marchio del cacciatore",
+  "summary": "Divinazione di 1° livello · Ranger"
+ },
+ "hypnotic-pattern": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Trama ipnotica",
+  "summary": "Illusione di 3° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "ice-knife": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Pugnale di ghiaccio",
+  "summary": "Evocazione di 1° livello · Druido, Stregone, Mago"
+ },
+ "ice-storm": {
+  "data": {
+   "range": "90 metri",
+   "time": "Azione"
+  },
+  "name": "Tempesta di ghiaccio",
+  "summary": "Invocazione di 4° livello · Druido, Stregone, Mago"
+ },
+ "identify": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Identificare",
+  "summary": "Divinazione di 1° livello · Bardo, Mago"
+ },
+ "illusory-script": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Scritto illusorio",
+  "summary": "Illusione di 1° livello · Bardo, Warlock, Mago"
+ },
+ "imprisonment": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Imprigionare",
+  "summary": "Abiurazione di 9° livello · Warlock, Mago"
+ },
+ "incendiary-cloud": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Nube incendiaria",
+  "summary": "Evocazione di 8° livello · Druido, Stregone, Mago"
+ },
+ "inflict-wounds": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Infliggi ferite",
+  "summary": "Necromanzia di 1° livello · Chierico"
+ },
+ "insect-plague": {
+  "data": {
+   "range": "90 metri",
+   "time": "Azione"
+  },
+  "name": "Piaga degli insetti",
+  "summary": "Evocazione di 5° livello · Chierico, Druido, Stregone"
+ },
+ "instant-summons": {
+  "name": "Evocazioni istantanee",
+  "summary": "Evocazione di 6° livello · Mago"
+ },
+ "invisibility": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Invisibilità",
+  "summary": "Illusione di 2° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "irresistible-dance": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Danza irresistibile",
+  "summary": "Ammaliamento di 6° livello · Bardo, Mago"
+ },
+ "jump": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione bonus"
+  },
+  "name": "Saltare",
+  "summary": "Trasmutazione di 1° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "knock": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Scassinare",
+  "summary": "Trasmutazione di 2° livello · Bardo, Stregone, Mago"
+ },
+ "legend-lore": {
+  "data": {
+   "range": "Incantatore",
+   "time": "10 minuti"
+  },
+  "name": "Conoscenza delle leggende",
+  "summary": "Divinazione di 5° livello · Bardo, Chierico, Mago"
+ },
+ "lesser-restoration": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione bonus"
+  },
+  "name": "Ristorare inferiore",
+  "summary": "Abiurazione di 2° livello · Bardo, Chierico, Druido, Paladino, Ranger"
+ },
+ "levitate": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Levitazione",
+  "summary": "Trasmutazione di 2° livello · Stregone, Mago"
+ },
+ "light": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Luce"
+ },
+ "lightning-bolt": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Fulmine",
+  "summary": "Invocazione di 3° livello · Stregone, Mago"
+ },
+ "locate-animals-or-plants": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Localizza animali o vegetali",
+  "summary": "Divinazione di 2° livello · Bardo, Druido, Ranger"
+ },
+ "locate-creature": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Localizza creatura",
+  "summary": "Divinazione di 4° livello · Bardo, Chierico, Druido, Paladino, Ranger, Mago"
+ },
+ "locate-object": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Localizza oggetto",
+  "summary": "Divinazione di 2° livello · Bardo, Chierico, Druido, Paladino, Ranger, Mago"
+ },
+ "longstrider": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Passo veloce",
+  "summary": "Trasmutazione di 1° livello · Bardo, Druido, Ranger, Mago"
+ },
+ "mage-armor": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Armatura magica",
+  "summary": "Abiurazione di 1° livello · Stregone, Mago"
+ },
+ "mage-hand": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Mano magica"
+ },
+ "magic-circle": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 minuto"
+  },
+  "name": "Cerchio magico",
+  "summary": "Abiurazione di 3° livello · Chierico, Paladino, Warlock, Mago"
+ },
+ "magic-jar": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Giara magica",
+  "summary": "Necromanzia di 6° livello · Mago"
+ },
+ "magic-missile": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Dardo incantato",
+  "summary": "Invocazione di 1° livello · Stregone, Mago"
+ },
+ "magic-mouth": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Bocca magica",
+  "summary": "Illusione di 2° livello · Bardo, Mago"
+ },
+ "magic-weapon": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione bonus"
+  },
+  "name": "Arma magica",
+  "summary": "Trasmutazione di 2° livello · Paladino, Ranger, Stregone, Mago"
+ },
+ "magnificent-mansion": {
+  "data": {
+   "range": "90 metri",
+   "time": "1 minuto"
+  },
+  "name": "Reggia meravigliosa",
+  "summary": "Evocazione di 7° livello · Bardo, Mago"
+ },
+ "major-image": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Immagine maggiore",
+  "summary": "Illusione di 3° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "mass-cure-wounds": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Cura ferite di massa",
+  "summary": "Abiurazione di 5° livello · Bardo, Chierico, Druido"
+ },
+ "mass-heal": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Guarigione di massa",
+  "summary": "Abiurazione di 9° livello · Chierico"
+ },
+ "mass-healing-word": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Parola guaritrice di massa",
+  "summary": "Abiurazione di 3° livello · Bardo, Chierico"
+ },
+ "mass-suggestion": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Suggestione di massa",
+  "summary": "Ammaliamento di 6° livello · Bardo, Stregone, Mago"
+ },
+ "maze": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Labirinto",
+  "summary": "Evocazione di 8° livello · Mago"
+ },
+ "meld-into-stone": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Fondersi nella pietra",
+  "summary": "Trasmutazione di 3° livello · Chierico, Druido, Ranger"
+ },
+ "mending": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Riparare"
+ },
+ "message": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Messaggio"
+ },
+ "meteor-swarm": {
+  "data": {
+   "range": "1,5 chilometri",
+   "time": "Azione"
+  },
+  "name": "Sciame di meteore",
+  "summary": "Invocazione di 9° livello · Stregone, Mago"
+ },
+ "mind-blank": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Vuoto mentale",
+  "summary": "Abiurazione di 8° livello · Bardo, Mago"
+ },
+ "mind-spike": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Aculeo mentale",
+  "summary": "Divinazione di 2° livello · Stregone, Warlock, Mago"
+ },
+ "minor-illusion": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Illusione minore"
+ },
+ "mirage-arcane": {
+  "data": {
+   "range": "Vista",
+   "time": "10 minuti"
+  },
+  "name": "Miraggio arcano",
+  "summary": "Illusione di 7° livello · Bardo, Druido, Mago"
+ },
+ "mirror-image": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Immagine speculare",
+  "summary": "Illusione di 2° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "mislead": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Fuorviare",
+  "summary": "Illusione di 5° livello · Bardo, Warlock, Mago"
+ },
+ "misty-step": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Passo velato",
+  "summary": "Evocazione di 2° livello · Stregone, Warlock, Mago"
+ },
+ "modify-memory": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Modificare memoria",
+  "summary": "Ammaliamento di 5° livello · Bardo, Mago"
+ },
+ "moonbeam": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Bagliore lunare",
+  "summary": "Invocazione di 2° livello · Druido"
+ },
+ "move-earth": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muovere il terreno",
+  "summary": "Trasmutazione di 6° livello · Druido, Stregone, Mago"
+ },
+ "nondetection": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Anti-individuazione",
+  "summary": "Abiurazione di 3° livello · Bardo, Ranger, Mago"
+ },
+ "pass-without-trace": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Passare senza tracce",
+  "summary": "Abiurazione di 2° livello · Druido, Ranger"
+ },
+ "passwall": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Passapareti",
+  "summary": "Trasmutazione di 5° livello · Mago"
+ },
+ "phantasmal-force": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Forza fantasmatica",
+  "summary": "Illusione di 2° livello · Bardo, Stregone, Mago"
+ },
+ "phantasmal-killer": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Allucinazione mortale",
+  "summary": "Illusione di 4° livello · Bardo, Mago"
+ },
+ "phantom-steed": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Destriero fantomatico",
+  "summary": "Illusione di 3° livello · Mago"
+ },
+ "planar-ally": {
+  "data": {
+   "range": "18 metri",
+   "time": "10 minuti"
+  },
+  "name": "Alleato planare",
+  "summary": "Evocazione di 6° livello · Chierico"
+ },
+ "planar-binding": {
+  "data": {
+   "range": "18 metri",
+   "time": "1 ora"
+  },
+  "name": "Legame planare",
+  "summary": "Abiurazione di 5° livello · Bardo, Chierico, Druido, Warlock, Mago"
+ },
+ "plane-shift": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Spostamento planare",
+  "summary": "Evocazione di 7° livello · Chierico, Druido, Stregone, Warlock, Mago"
+ },
+ "plant-growth": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione o 8 ore"
+  },
+  "name": "Crescita vegetale",
+  "summary": "Trasmutazione di 3° livello · Bardo, Druido, Ranger"
+ },
+ "poison-spray": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Spruzzo velenoso"
+ },
+ "polymorph": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Metamorfosi",
+  "summary": "Trasmutazione di 4° livello · Bardo, Druido, Stregone, Mago"
+ },
+ "power-word-heal": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Parola del potere guarire",
+  "summary": "Ammaliamento di 9° livello · Bardo, Chierico"
+ },
+ "power-word-kill": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Parola del potere uccidere",
+  "summary": "Ammaliamento di 9° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "power-word-stun": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Parola del potere stordire",
+  "summary": "Ammaliamento di 8° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "prayer-of-healing": {
+  "data": {
+   "range": "9 metri",
+   "time": "10 minuti"
+  },
+  "name": "Preghiera di guarigione",
+  "summary": "Abiurazione di 2° livello · Chierico, Paladino"
+ },
+ "prestidigitation": {
+  "data": {
+   "range": "3 metri",
+   "time": "Azione"
+  },
+  "name": "Prestidigitazione"
+ },
+ "prismatic-spray": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Spruzzo prismatico",
+  "summary": "Invocazione di 7° livello · Bardo, Stregone, Mago"
+ },
+ "prismatic-wall": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Muro prismatico",
+  "summary": "Abiurazione di 9° livello · Bardo, Mago"
+ },
+ "private-sanctum": {
+  "data": {
+   "range": "36 metri",
+   "time": "10 minuti"
+  },
+  "name": "Santuario privato",
+  "summary": "Abiurazione di 4° livello · Mago"
+ },
+ "produce-flame": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Produrre fiamma"
+ },
+ "programmed-illusion": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Illusione programmata",
+  "summary": "Illusione di 6° livello · Bardo, Mago"
+ },
+ "project-image": {
+  "data": {
+   "range": "750 chilometri",
+   "time": "Azione"
+  },
+  "name": "Immagine proiettata",
+  "summary": "Illusione di 7° livello · Bardo, Mago"
+ },
+ "protection-from-energy": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Protezione dall'energia",
+  "summary": "Abiurazione di 3° livello · Chierico, Druido, Ranger, Stregone, Mago"
+ },
+ "protection-from-evil-and-good": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Protezione dal bene e dal male",
+  "summary": "Abiurazione di 1° livello · Chierico, Druido, Paladino, Warlock, Mago"
+ },
+ "protection-from-poison": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Protezione dai veleni",
+  "summary": "Abiurazione di 2° livello · Chierico, Druido, Paladino, Ranger"
+ },
+ "purify-food-and-drink": {
+  "data": {
+   "range": "3 metri",
+   "time": "Azione"
+  },
+  "name": "Purificare cibo e bevande",
+  "summary": "Trasmutazione di 1° livello · Chierico, Druido, Paladino"
+ },
+ "raise-dead": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Rianimare morti",
+  "summary": "Necromanzia di 5° livello · Bardo, Chierico, Paladino"
+ },
+ "ray-of-enfeeblement": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Raggio di affaticamento",
+  "summary": "Necromanzia di 2° livello · Warlock, Mago"
+ },
+ "ray-of-frost": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Raggio di gelo"
+ },
+ "ray-of-sickness": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Raggio di malattia",
+  "summary": "Necromanzia di 1° livello · Stregone, Mago"
+ },
+ "regenerate": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Rigenerazione",
+  "summary": "Trasmutazione di 7° livello · Bardo, Chierico, Druido"
+ },
+ "reincarnate": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Reincarnazione",
+  "summary": "Necromanzia di 5° livello · Druido"
+ },
+ "remove-curse": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Rimuovi maledizione",
+  "summary": "Abiurazione di 3° livello · Chierico, Paladino, Warlock, Mago"
+ },
+ "resilient-sphere": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Sfera elastica",
+  "summary": "Abiurazione di 4° livello · Mago"
+ },
+ "resistance": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Resistenza"
+ },
+ "resurrection": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Resurrezione",
+  "summary": "Necromanzia di 7° livello · Bardo, Chierico"
+ },
+ "reverse-gravity": {
+  "data": {
+   "range": "30 metri",
+   "time": "Azione"
+  },
+  "name": "Inversione della gravità",
+  "summary": "Trasmutazione di 7° livello · Druido, Stregone, Mago"
+ },
+ "revivify": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Rinascita",
+  "summary": "Necromanzia di 3° livello · Chierico, Druido, Paladino, Ranger"
+ },
+ "rope-trick": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Trucco della corda",
+  "summary": "Trasmutazione di 2° livello · Mago"
+ },
+ "sacred-flame": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Fiamma sacra"
+ },
+ "sanctuary": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Santuario",
+  "summary": "Abiurazione di 1° livello · Chierico"
+ },
+ "scorching-ray": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Raggio rovente",
+  "summary": "Invocazione di 2° livello · Stregone, Mago"
+ },
+ "scrying": {
+  "data": {
+   "range": "Incantatore",
+   "time": "10 minuti"
+  },
+  "name": "Scrutare",
+  "summary": "Divinazione di 5° livello · Bardo, Chierico, Druido, Warlock, Mago"
+ },
+ "searing-smite": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Punizione rovente",
+  "summary": "Invocazione di 1° livello · Paladino"
+ },
+ "secret-chest": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Scrigno segreto",
+  "summary": "Evocazione di 4° livello · Mago"
+ },
+ "see-invisibility": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Vedere invisibilità",
+  "summary": "Divinazione di 2° livello · Bardo, Stregone, Mago"
+ },
+ "seeming": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Sembrare",
+  "summary": "Illusione di 5° livello · Bardo, Stregone, Mago"
+ },
+ "sending": {
+  "data": {
+   "range": "Illimitata",
+   "time": "Azione"
+  },
+  "name": "Inviare",
+  "summary": "Divinazione di 3° livello · Bardo, Chierico, Mago"
+ },
+ "sequester": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Celare",
+  "summary": "Trasmutazione di 7° livello · Mago"
+ },
+ "shapechange": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Trasformazione",
+  "summary": "Trasmutazione di 9° livello · Druido, Mago"
+ },
+ "shatter": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Frantumare",
+  "summary": "Invocazione di 2° livello · Bardo, Stregone, Mago"
+ },
+ "shield": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Reazione"
+  },
+  "name": "Scudo",
+  "summary": "Abiurazione di 1° livello · Stregone, Mago"
+ },
+ "shield-of-faith": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Scudo della fede",
+  "summary": "Abiurazione di 1° livello · Chierico, Paladino"
+ },
+ "shillelagh": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Randello incantato"
+ },
+ "shining-smite": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione bonus"
+  },
+  "name": "Punizione splendente",
+  "summary": "Trasmutazione di 2° livello · Paladino"
+ },
+ "shocking-grasp": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Stretta folgorante"
+ },
+ "silence": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Silenzio",
+  "summary": "Illusione di 2° livello · Bardo, Chierico, Ranger"
+ },
+ "silent-image": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Immagine silenziosa",
+  "summary": "Illusione di 1° livello · Bardo, Stregone, Mago"
+ },
+ "simulacrum": {
+  "data": {
+   "range": "Contatto",
+   "time": "12 ore"
+  },
+  "name": "Simulacro",
+  "summary": "Illusione di 7° livello · Mago"
+ },
+ "sleep": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Sonno",
+  "summary": "Ammaliamento di 1° livello · Bardo, Stregone, Mago"
+ },
+ "sleet-storm": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Tempesta di nevischio",
+  "summary": "Evocazione di 3° livello · Druido, Stregone, Mago"
+ },
+ "slow": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Lentezza",
+  "summary": "Trasmutazione di 3° livello · Bardo, Stregone, Mago"
+ },
+ "sorcerous-burst": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Scarica stregonesca"
+ },
+ "spare-the-dying": {
+  "data": {
+   "range": "4,5 metri",
+   "time": "Azione"
+  },
+  "name": "Salvare i morenti"
+ },
+ "speak-with-animals": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Parlare con gli animali",
+  "summary": "Divinazione di 1° livello · Bardo, Druido, Ranger, Warlock"
+ },
+ "speak-with-dead": {
+  "data": {
+   "range": "3 metri",
+   "time": "Azione"
+  },
+  "name": "Parlare con i morti",
+  "summary": "Necromanzia di 3° livello · Bardo, Chierico, Mago"
+ },
+ "speak-with-plants": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Parlare con i vegetali",
+  "summary": "Trasmutazione di 3° livello · Bardo, Druido, Ranger"
+ },
+ "spider-climb": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Movimenti del ragno",
+  "summary": "Trasmutazione di 2° livello · Stregone, Warlock, Mago"
+ },
+ "spike-growth": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Crescita di spine",
+  "summary": "Trasmutazione di 2° livello · Druido, Ranger"
+ },
+ "spirit-guardians": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Guardiani spirituali",
+  "summary": "Evocazione di 3° livello · Chierico"
+ },
+ "spiritual-weapon": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione bonus"
+  },
+  "name": "Arma spirituale",
+  "summary": "Invocazione di 2° livello · Chierico"
+ },
+ "starry-wisp": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Fuoco fatuo stellare"
+ },
+ "stinking-cloud": {
+  "data": {
+   "range": "27 metri",
+   "time": "Azione"
+  },
+  "name": "Nube maleodorante",
+  "summary": "Evocazione di 3° livello · Bardo, Stregone, Mago"
+ },
+ "stone-shape": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Scolpire pietra",
+  "summary": "Trasmutazione di 4° livello · Chierico, Druido, Mago"
+ },
+ "stoneskin": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Pelle di pietra",
+  "summary": "Trasmutazione di 4° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "storm-of-vengeance": {
+  "data": {
+   "range": "1,5 chilometri",
+   "time": "Azione"
+  },
+  "name": "Tempesta di vendetta",
+  "summary": "Evocazione di 9° livello · Druido"
+ },
+ "suggestion": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Suggestione",
+  "summary": "Ammaliamento di 2° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "summon-dragon": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Evoca drago",
+  "summary": "Evocazione di 5° livello · Mago"
+ },
+ "sunbeam": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Bagliore solare",
+  "summary": "Invocazione di 6° livello · Chierico, Druido, Stregone, Mago"
+ },
+ "sunburst": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Esplosione solare",
+  "summary": "Invocazione di 8° livello · Chierico, Druido, Stregone, Mago"
+ },
+ "symbol": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 minuto"
+  },
+  "name": "Simbolo",
+  "summary": "Abiurazione di 7° livello · Bardo, Chierico, Druido, Mago"
+ },
+ "telekinesis": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Telecinesi",
+  "summary": "Trasmutazione di 5° livello · Stregone, Mago"
+ },
+ "telepathic-bond": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Legame telepatico",
+  "summary": "Divinazione di 5° livello · Bardo, Mago"
+ },
+ "teleport": {
+  "data": {
+   "range": "3 metri",
+   "time": "Azione"
+  },
+  "name": "Teletrasporto",
+  "summary": "Evocazione di 7° livello · Bardo, Stregone, Mago"
+ },
+ "teleportation-circle": {
+  "data": {
+   "range": "3 metri",
+   "time": "1 minuto"
+  },
+  "name": "Cerchio di teletrasporto",
+  "summary": "Evocazione di 5° livello · Bardo, Stregone, Warlock, Mago"
+ },
+ "thaumaturgy": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Taumaturgia"
+ },
+ "thunderwave": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Onda tonante",
+  "summary": "Invocazione di 1° livello · Bardo, Druido, Stregone, Mago"
+ },
+ "time-stop": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Fermare il tempo",
+  "summary": "Trasmutazione di 9° livello · Stregone, Mago"
+ },
+ "tiny-hut": {
+  "data": {
+   "range": "Incantatore",
+   "time": "1 minuto"
+  },
+  "name": "Capanna",
+  "summary": "Invocazione di 3° livello · Bardo, Mago"
+ },
+ "tongues": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Linguaggi",
+  "summary": "Divinazione di 3° livello · Bardo, Chierico, Stregone, Warlock, Mago"
+ },
+ "transport-via-plants": {
+  "data": {
+   "range": "3 metri",
+   "time": "Azione"
+  },
+  "name": "Trasporto vegetale",
+  "summary": "Evocazione di 6° livello · Druido"
+ },
+ "tree-stride": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Traslazione arborea",
+  "summary": "Evocazione di 5° livello · Druido, Ranger"
+ },
+ "true-polymorph": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Metamorfosi pura",
+  "summary": "Trasmutazione di 9° livello · Bardo, Warlock, Mago"
+ },
+ "true-resurrection": {
+  "data": {
+   "range": "Contatto",
+   "time": "1 ora"
+  },
+  "name": "Resurrezione pura",
+  "summary": "Necromanzia di 9° livello · Chierico, Druido"
+ },
+ "true-seeing": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Visione del vero",
+  "summary": "Divinazione di 6° livello · Bardo, Chierico, Stregone, Warlock, Mago"
+ },
+ "true-strike": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Colpo accurato"
+ },
+ "tsunami": {
+  "data": {
+   "range": "1,5 chilometri",
+   "time": "1 minuto"
+  },
+  "name": "Tsunami",
+  "summary": "Evocazione di 8° livello · Druido"
+ },
+ "unseen-servant": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Servitore inosservato",
+  "summary": "Evocazione di 1° livello · Bardo, Warlock, Mago"
+ },
+ "vampiric-touch": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Tocco del vampiro",
+  "summary": "Necromanzia di 3° livello · Stregone, Warlock, Mago"
+ },
+ "vicious-mockery": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Beffa crudele"
+ },
+ "vitriolic-sphere": {
+  "data": {
+   "range": "45 metri",
+   "time": "Azione"
+  },
+  "name": "Sfera vetriolica",
+  "summary": "Invocazione di 4° livello · Stregone, Mago"
+ },
+ "wall-of-fire": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di fuoco",
+  "summary": "Invocazione di 4° livello · Druido, Stregone, Mago"
+ },
+ "wall-of-force": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di forza",
+  "summary": "Invocazione di 5° livello · Mago"
+ },
+ "wall-of-ice": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di ghiaccio",
+  "summary": "Invocazione di 6° livello · Mago"
+ },
+ "wall-of-stone": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di pietra",
+  "summary": "Invocazione di 5° livello · Druido, Stregone, Mago"
+ },
+ "wall-of-thorns": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di spine",
+  "summary": "Evocazione di 6° livello · Druido"
+ },
+ "warding-bond": {
+  "data": {
+   "range": "Contatto",
+   "time": "Azione"
+  },
+  "name": "Vincolo di interdizione",
+  "summary": "Abiurazione di 2° livello · Chierico, Paladino"
+ },
+ "water-breathing": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Respirare sott'acqua",
+  "summary": "Trasmutazione di 3° livello · Druido, Ranger, Stregone, Mago"
+ },
+ "water-walk": {
+  "data": {
+   "range": "9 metri",
+   "time": "Azione"
+  },
+  "name": "Camminare sull'acqua",
+  "summary": "Trasmutazione di 3° livello · Chierico, Druido, Ranger, Stregone"
+ },
+ "web": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Ragnatela",
+  "summary": "Evocazione di 2° livello · Stregone, Mago"
+ },
+ "weird": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Fatale",
+  "summary": "Illusione di 9° livello · Warlock, Mago"
+ },
+ "wind-walk": {
+  "data": {
+   "range": "9 metri",
+   "time": "1 minuto"
+  },
+  "name": "Camminare nel vento",
+  "summary": "Trasmutazione di 6° livello · Druido"
+ },
+ "wind-wall": {
+  "data": {
+   "range": "36 metri",
+   "time": "Azione"
+  },
+  "name": "Muro di vento",
+  "summary": "Invocazione di 3° livello · Druido, Ranger"
+ },
+ "wish": {
+  "data": {
+   "range": "Incantatore",
+   "time": "Azione"
+  },
+  "name": "Desiderio",
+  "summary": "Evocazione di 9° livello · Stregone, Mago"
+ },
+ "word-of-recall": {
+  "data": {
+   "range": "1,5 metri",
+   "time": "Azione"
+  },
+  "name": "Parola del ritiro",
+  "summary": "Evocazione di 6° livello · Chierico"
+ },
+ "zone-of-truth": {
+  "data": {
+   "range": "18 metri",
+   "time": "Azione"
+  },
+  "name": "Zona di verità",
+  "summary": "Ammaliamento di 2° livello · Bardo, Chierico, Paladino"
+ }
+}

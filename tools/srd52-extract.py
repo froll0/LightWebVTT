@@ -11,6 +11,9 @@ Il PDF si scarica da https://www.dndbeyond.com/srd (licenza CC-BY-4.0).
 Lo script legge testo e caratteri del PDF, riconosce titoli, blocchi
 statistiche, incantesimi e oggetti, e scrive un file JSON per raccolta.
 Non è usato dal programma: serve solo a rigenerare i dati.
+
+La traduzione italiana sta in tools/srd52-it/ (un file per raccolta, regole in
+GLOSSARIO.md): lo script la unisce al testo inglese, { "en": …, "it": … }.
 """
 import gzip
 import json
@@ -919,6 +922,45 @@ def link(colls):
         for e in c['entries']:
             e['text'] = re.sub(r'(?<!\*)\*([^*\[\]]+?)\*(?!\*)', lambda m: rep(m, e['id']), e['text'])
 
+# ---------------------------------------------------------------- traduzioni
+
+IT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'srd52-it')
+
+
+def translate(cid, entries):
+    """Unisce la traduzione italiana (tools/srd52-it/<raccolta>.json): ogni testo diventa {en, it}.
+
+    Una voce tradotta può avere name, summary, text, data (valori per chiave) e items
+    (i privilegi di apply, nello stesso ordine: name e text). Quello che manca resta in inglese.
+    """
+    path = os.path.join(IT_DIR, cid + '.json')
+    tr = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    unknown = set(tr) - {e['id'] for e in entries}
+    if unknown:
+        sys.exit(f'{path}: voci che non esistono: {sorted(unknown)[:10]}')
+    for e in entries:
+        t = tr.get(e['id'], {})
+        en_name = e['name']
+        both = lambda en, it: {'en': en, 'it': it} if it else {'en': en}
+        e['name'] = both(en_name, t.get('name'))
+        if e.get('summary'):
+            e['summary'] = both(e['summary'], t.get('summary'))
+        if e.get('text'):
+            e['text'] = both(e['text'], t.get('text'))
+        for k, v in list(e.get('data', {}).items()):
+            it = t.get('data', {}).get(k) or (t.get('name') if v == en_name else None)
+            if it:
+                e['data'][k] = {'en': v, 'it': it}
+        a = e.get('apply')
+        if a:
+            for k, v in list(a.get('set', {}).items()):
+                if v == en_name and t.get('name'):
+                    a['set'][k] = {'en': v, 'it': t['name']}
+            for item, ti in zip(a.get('items', []), t.get('items', [])):
+                item['name'] = both(item['name'], ti.get('name'))
+                if item.get('text'):
+                    item['text'] = both(item['text'], ti.get('text'))
+
 # ---------------------------------------------------------------- tutto insieme
 
 
@@ -961,6 +1003,8 @@ def main(pdf, out):
         for e in c['entries']:
             e.pop('group', None)
     link(colls)
+    for cid, c in colls.items():
+        translate(cid, c['entries'])
     os.makedirs(out, exist_ok=True)
     for cid, c in colls.items():
         data = json.dumps(c, ensure_ascii=False, separators=(',', ':')).encode() + b'\n'

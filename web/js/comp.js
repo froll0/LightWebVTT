@@ -21,6 +21,14 @@ const COMP = (() => {
   // testo localizzato di una voce (stringa o {lingua: testo})
   const loc = v => v == null ? '' : typeof v === 'string' ? v
     : v[I18N.lang] ?? v[mod?.languages?.[0]] ?? Object.values(v)[0] ?? '';
+  // lingua in cui loc mostra un testo per lingua ('' se il testo è uno solo)
+  const locLang = v => v == null || typeof v === 'string' ? '' : I18N.lang in v ? I18N.lang
+    : mod?.languages?.[0] in v ? mod.languages[0] : Object.keys(v)[0] || '';
+  // un valore di data: uno solo o uno per lingua
+  const locVal = v => v && typeof v === 'object' && !Array.isArray(v) ? loc(v) : v;
+  const locData = d => Object.fromEntries(Object.entries(d || {}).map(([k, v]) => [k, locVal(v)]));
+  // "in inglese" accanto a una voce che non c'è nella lingua dell'interfaccia
+  const untr = v => { const l = locLang(v); return l && l !== I18N.lang ? `<span class="tag">${t('comp.inLang', { lang: t('lname.' + l) })}</span>` : ''; };
   const coll = id => colls.find(c => c.id === id);
   const base = () => '/api/modules/' + encodeURIComponent(mod.id);
 
@@ -106,12 +114,12 @@ const COMP = (() => {
     if (!mod) return;
     searched = true;
     const n = ++seq, q = $('#comp-q').value.trim();
-    const url = `${base()}/search?q=${encodeURIComponent(q)}&c=${encodeURIComponent(cat)}` + (tag ? '&tag=' + encodeURIComponent(tag.id) : '');
+    const url = `${base()}/search?q=${encodeURIComponent(q)}&c=${encodeURIComponent(cat)}&lang=${encodeURIComponent(I18N.lang)}` + (tag ? '&tag=' + encodeURIComponent(tag.id) : '');
     LVTT.api(url).then(r => {
       if (n !== seq) return;
       const res = $('#comp-res');
       res.innerHTML = (tag ? `<p class="tagf">${esc(tag.label)}<button type="button" data-untag title="${t('comp.untag')}">×</button></p>` : '') + r.results.map(x => `<button type="button" data-entry="${esc(x.c)}/${esc(x.id)}" class="${cur && cur.c === x.c && cur.id === x.id ? 'on' : ''}">
-        ${esc(loc(x.name))}<small>${cat ? '' : esc(SHEETS.ml(coll(x.c)?.label)) + ' · '}${esc(loc(x.summary))}</small></button>`).join('') +
+        ${esc(loc(x.name))}${untr(x.name)}<small>${cat ? '' : esc(SHEETS.ml(coll(x.c)?.label)) + ' · '}${esc(loc(x.summary))}</small></button>`).join('') +
         (r.more ? `<p class="none">${t('comp.more')}</p>` : '') + (r.results.length ? '' : `<p class="none">${t('comp.none')}</p>`);
       res.scrollTop = 0;
     }, () => {});
@@ -138,7 +146,9 @@ const COMP = (() => {
     const place = ctx.isGM() && c.sheet && !list && !e.apply;
     const add = c.sheet && (list && e.data || e.apply);
     const name0 = mod.name?.[I18N.lang] || mod.name?.en || mod.id;
-    det.innerHTML = `<h3>${esc(name)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
+    // il nome originale accanto a quello tradotto: aiuta chi ha i manuali in un'altra lingua
+    const en = e.name && typeof e.name === 'object' && e.name.en && I18N.lang !== 'en' && e.name.en !== name ? `<span class="orig">· ${esc(e.name.en)}</span>` : '';
+    det.innerHTML = `<h3>${esc(name)} ${en}${untr(e.text)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
       <div class="acts">${place ? `<button type="button" class="primary" data-place>${t('comp.place')}</button>` : ''}${add ? `<button type="button" data-add>${t('comp.add')}</button>` : ''}<button type="button" data-chat>${t('comp.chat')}</button></div>
       ${asking ? askHTML() : ''}
       <div class="ctext">${render(loc(e.text), esc(name))}</div>
@@ -196,7 +206,7 @@ const COMP = (() => {
 
   function placeEntry() {
     const { c, id, e } = cur, p = ctx.center();
-    ctx.act('comp.place', { c, entry: id, x: p.x, y: p.y }).then(() => UI.toast(t('comp.placed', { name: loc(e.name) })), () => {});
+    ctx.act('comp.place', { c, entry: id, x: p.x, y: p.y, lang: I18N.lang }).then(() => UI.toast(t('comp.placed', { name: loc(e.name) })), () => {});
   }
   function addEntry(btn) {
     const { e } = cur, c = coll(cur.c), field = e.list || c.list;
@@ -204,7 +214,7 @@ const COMP = (() => {
     const go = sh => {
       // una classe chiede prima conferma, con le caselle di quello che scrive
       if (e.apply) { asking = sh.id; return renderDetail(); }
-      if (SHEETS.addRow(sh.id, field, Object.assign({}, e.data))) UI.toast(t('comp.added', { name: loc(e.name), sheet: sh.name }));
+      if (SHEETS.addRow(sh.id, field, locData(e.data))) UI.toast(t('comp.added', { name: loc(e.name), sheet: sh.name }));
     };
     if (!targets.length) return UI.toast(t('comp.noSheet'), true);
     if (targets.length === 1) return go(targets[0]);

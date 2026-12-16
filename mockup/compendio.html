@@ -42,7 +42,7 @@
     <button title="Riduci">—</button><button title="Chiudi">×</button>
   </header>
   <div class="search" data-note="La ricerca trova i nomi in italiano e in inglese: «fireball» trova Palla di fuoco, «hunter» trova Cacciatore. Chi ha i manuali in inglese, o gioca con amici che li hanno, si ritrova."><input id="comp-q" placeholder="Cerca in tutto il compendio… (prova «fireball» o «favored»)"></div>
-  <div class="chips" id="comp-cat" data-note="Nuova categoria Classi: le 12 classi dell'SRD, le loro 12 sottoclassi e le opzioni da scegliere (Invocazioni occulte, Metamagia). Le liste degli incantesimi di classe non sono voci a sé: sono un filtro degli incantesimi."></div>
+  <div class="chips" id="comp-cat" data-note="Nuova categoria Classi: le 12 classi dell'SRD, le loro 12 sottoclassi e le opzioni da scegliere (Suppliche occulte, Metamagia). Le liste degli incantesimi di classe non sono voci a sé: sono un filtro degli incantesimi."></div>
   <div class="comp"><div class="res" id="comp-res"></div><div class="det" id="comp-det"></div></div>
 </section>
 </div>
@@ -117,7 +117,7 @@ const entries = [
       <p><b>Uccisore di colossi.</b> Una volta per turno, quando colpisci una creatura che non ha tutti i suoi punti ferita, le infliggi ${R('1d8')} danni in più del tipo dell'arma.</p>
       <p><b>Uccisore di orde.</b> Una volta per turno, quando attacchi con un'arma, puoi attaccare un'altra creatura entro 1,5 metri dal bersaglio …</p>
       <h4>Livello 7: Tattiche difensive</h4><p>…</p>` },
-  { n: 'Incantesimo rapido', en: 'Quickened Spell', c: 'Classi', s: 'Opzione di Metamagia dello stregone · 2 punti stregoneria', note: 'Le opzioni da scegliere (Metamagia, Invocazioni occulte) sono voci a sé: così si aggiungono alla scheda una per una, come un talento.',
+  { n: 'Incantesimo rapido', en: 'Quickened Spell', c: 'Classi', s: 'Opzione di Metamagia dello stregone · 2 punti stregoneria', note: 'Le opzioni da scegliere (Metamagia, Suppliche occulte) sono voci a sé: così si aggiungono alla scheda una per una, come un talento.',
     h: () => `<p>Quando lanci un incantesimo con un tempo di lancio di un'azione, puoi spendere 2 punti stregoneria per cambiarlo in un'azione bonus per questo lancio. Non puoi usare questa opzione se nello stesso turno hai già lanciato un incantesimo di livello 1 o superiore, né lanciare un incantesimo di livello 1 o superiore nello stesso turno dopo averla usata.</p>` },
   { n: 'Palla di fuoco', en: 'Fireball', c: 'Incantesimi', s: 'Invocazione di 3° livello · Mago, Stregone',
     note: 'Una voce tradotta: nome italiano, sotto il nome originale inglese. Le distanze sono in metri, come nei manuali italiani (1 quadretto = 1,5 m). Termini come i nomi degli incantesimi seguono la traduzione ufficiale dell\'SRD 5.1 in italiano, anche questa con licenza CC-BY-4.0.',

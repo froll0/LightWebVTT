@@ -299,6 +299,8 @@ button.danger, .danger { color: var(--danger); }
 .det .acts { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0; }
 .det .acts button { font-size: 12px; padding: 5px 9px; }
 .ctext p { margin: 6px 0; }
+.det h3 .orig { color: var(--muted); font-size: 11px; font-weight: 400; }
+#win-comp .tag { display: inline-block; font-size: 10px; font-weight: 400; padding: 1px 6px; border-radius: 8px; background: var(--surface-2); color: var(--muted); vertical-align: 2px; margin-left: 4px; }
 .det .ask { background: var(--surface-2); border-radius: var(--r); padding: 10px; margin: 8px 0; font-size: 13px; }
 .det .ask label { display: flex; gap: 6px; align-items: flex-start; color: var(--text); font-size: 13px; margin: 6px 0 0; }
 .det .ask input { width: auto; margin-top: 3px; }

@@ -45,8 +45,9 @@ type compEntry struct {
 	Text    json.RawMessage            `json:"text"`
 	Apply   *compApply                 `json:"apply"` // "aggiungi alla scheda" per classi e simili
 
-	search []string // nomi in minuscolo, in tutte le lingue
-	raw    []byte   // la voce completa, già in JSON
+	search []string          // nomi in minuscolo, in tutte le lingue
+	names  map[string]string // nomi per lingua ("" se uno solo), in minuscolo
+	raw    []byte            // la voce completa, già in JSON
 }
 
 // compApply: cosa scrive nella scheda "Aggiungi alla mia scheda" su una voce come una
@@ -150,8 +151,12 @@ func (m *Module) checkCollection(c *Collection) error {
 		if err != nil {
 			return fmt.Errorf("voce %s: name %v", e.ID, err)
 		}
-		for _, n := range names {
-			e.search = append(e.search, strings.ToLower(n))
+		e.names = map[string]string{}
+		for l, n := range names {
+			e.names[l] = strings.ToLower(n)
+		}
+		for _, l := range sortedKeys(names) {
+			e.search = append(e.search, e.names[l])
 		}
 		if len(e.Summary) > 0 {
 			if _, err := localized(e.Summary); err != nil {
@@ -214,9 +219,12 @@ func checkEntryData(e *compEntry, c *Collection, def *SheetDef) error {
 				return fmt.Errorf("data: la colonna %q non esiste nella lista %s", k, list)
 			}
 		}
-		row, _ := json.Marshal([]any{e.Data})
-		if _, err := f.normalize(row); err != nil {
-			return fmt.Errorf("data: valori non validi per la lista %s", list)
+		// un valore può essere per lingua: si controlla la riga in ogni lingua
+		for _, lang := range dataLangs(e.Data) {
+			row, _ := json.Marshal([]any{pickLang(e.Data, lang)})
+			if _, err := f.normalize(row); err != nil {
+				return fmt.Errorf("data: valori non validi per la lista %s", list)
+			}
 		}
 		return nil
 	}
@@ -228,11 +236,80 @@ func checkEntryData(e *compEntry, c *Collection, def *SheetDef) error {
 		if f.Calc != "" {
 			return fmt.Errorf("data: il campo %q è calcolato", k)
 		}
-		if _, err := f.normalize(v); err != nil {
+		if err := checkLocValue(f, v); err != nil {
 			return fmt.Errorf("data: valore non valido per il campo %q", k)
 		}
 	}
 	return nil
+}
+
+// byLang legge un valore per lingua ({"it": …, "en": …}); nil se non lo è.
+func byLang(v json.RawMessage) map[string]json.RawMessage {
+	var m map[string]json.RawMessage
+	if json.Unmarshal(v, &m) != nil || len(m) == 0 {
+		return nil
+	}
+	for k := range m {
+		if !langRe.MatchString(k) {
+			return nil
+		}
+	}
+	return m
+}
+
+var langRe = regexp.MustCompile(`^[a-z]{2}(-[A-Z]{2})?$`)
+
+// checkLocValue controlla un valore di un campo, uno solo o uno per lingua.
+func checkLocValue(f *FieldDef, v json.RawMessage) error {
+	if m := byLang(v); m != nil {
+		for _, lv := range m {
+			if _, err := f.normalize(lv); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	_, err := f.normalize(v)
+	return err
+}
+
+// dataLangs: le lingue usate dai valori di data ("" se nessuno è per lingua).
+func dataLangs(data map[string]json.RawMessage) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, v := range data {
+		for l := range byLang(v) {
+			if !seen[l] {
+				seen[l] = true
+				out = append(out, l)
+			}
+		}
+	}
+	if len(out) == 0 {
+		out = []string{""}
+	}
+	return out
+}
+
+// pickLang: i valori di data in una lingua (o nella prima che c'è).
+func pickLang(data map[string]json.RawMessage, lang string) map[string]json.RawMessage {
+	out := map[string]json.RawMessage{}
+	for k, v := range data {
+		m := byLang(v)
+		if m == nil {
+			out[k] = v
+			continue
+		}
+		if lv, ok := m[lang]; ok {
+			out[k] = lv
+			continue
+		}
+		for _, lv := range m {
+			out[k] = lv
+			break
+		}
+	}
+	return out
 }
 
 // checkApply controlla "apply" con le regole della scheda, come checkEntryData.
@@ -251,15 +328,7 @@ func checkApply(a *compApply, def *SheetDef) error {
 		if f == nil || f.Calc != "" || f.Type == "list" {
 			return fmt.Errorf("set: %q non è un campo della scheda che si può scrivere", k)
 		}
-		// un valore, o un valore per lingua
-		var byLang map[string]json.RawMessage
-		if json.Unmarshal(v, &byLang) == nil && len(byLang) > 0 {
-			for _, lv := range byLang {
-				if _, err := f.normalize(lv); err != nil {
-					return fmt.Errorf("set: valore non valido per %q", k)
-				}
-			}
-		} else if _, err := f.normalize(v); err != nil {
+		if err := checkLocValue(f, v); err != nil {
 			return fmt.Errorf("set: valore non valido per %q", k)
 		}
 	}
@@ -304,9 +373,29 @@ type CompResult struct {
 
 const maxResults = 400
 
+func sortedKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// nameIn: il nome di una voce nella lingua data, o in quella che c'è.
+func (e *compEntry) nameIn(lang string) string {
+	for _, l := range []string{lang, "", "en"} {
+		if n, ok := e.names[l]; ok {
+			return n
+		}
+	}
+	return e.search[0]
+}
+
 // Search cerca nei nomi (in tutte le lingue) e nelle etichette. Una raccolta vuota cerca in tutte.
-// Prima i nomi che iniziano con il testo cercato, poi quelli che lo contengono.
-func (m *Module) Search(coll, q, tag string) ([]CompResult, bool) {
+// Prima i nomi che iniziano con il testo cercato, poi quelli che lo contengono; a pari merito
+// in ordine alfabetico del nome trovato, o del nome nella lingua di chi cerca.
+func (m *Module) Search(coll, q, tag, lang string) ([]CompResult, bool) {
 	q = strings.ToLower(strings.TrimSpace(q))
 	type hit struct {
 		rank int
@@ -323,22 +412,27 @@ func (m *Module) Search(coll, q, tag string) ([]CompResult, bool) {
 			if tag != "" && !containsStr(e.Tags, tag) {
 				continue
 			}
-			rank := -1
-			for _, n := range e.search {
-				switch {
-				case q == "" || strings.HasPrefix(n, q):
-					rank = 0
-				case rank < 0 && strings.Contains(n, q):
-					rank = 1
+			rank, key := -1, e.nameIn(lang)
+			if q != "" {
+				// il nome che corrisponde meglio: prima quello nella lingua di chi cerca
+				for _, n := range append([]string{e.nameIn(lang)}, e.search...) {
+					switch {
+					case strings.HasPrefix(n, q) && (rank != 0 || len(n) < len(key)):
+						rank, key = 0, n
+					case rank < 0 && strings.Contains(n, q):
+						rank, key = 1, n
+					}
 				}
-			}
-			if rank < 0 && q != "" && containsStr(e.Tags, q) {
-				rank = 2
+				if rank < 0 && containsStr(e.Tags, q) {
+					rank = 2
+				}
+			} else {
+				rank = 0
 			}
 			if rank < 0 {
 				continue
 			}
-			hits = append(hits, hit{rank, e.search[0], CompResult{C: c.ID, ID: e.ID, Name: e.Name, Summary: e.Summary}})
+			hits = append(hits, hit{rank, key, CompResult{C: c.ID, ID: e.ID, Name: e.Name, Summary: e.Summary}})
 		}
 	}
 	sort.SliceStable(hits, func(i, j int) bool {
@@ -374,13 +468,13 @@ func (m *Module) compEntry(coll, id string) (*Collection, *compEntry) {
 }
 
 // title è il nome che la voce dà alla scheda e al token: il campo titolo dei dati, o il nome della voce.
-func (e *compEntry) title(def *SheetDef) string {
+func (e *compEntry) title(def *SheetDef, data map[string]json.RawMessage, lang string) string {
 	var s string
-	if def != nil && def.Title != "" && json.Unmarshal(e.Data[def.Title], &s) == nil && s != "" {
+	if def != nil && def.Title != "" && json.Unmarshal(data[def.Title], &s) == nil && s != "" {
 		return s
 	}
 	names, _ := localized(e.Name)
-	for _, l := range []string{"", "en", "it"} {
+	for _, l := range []string{lang, "", "en", "it"} {
 		if names[l] != "" {
 			return names[l]
 		}
