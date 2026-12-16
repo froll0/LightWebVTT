@@ -36,6 +36,7 @@
     try {
       const c = await LVTT.api('/api/games/' + encodeURIComponent(code) + '/join', body);
       LVTT.remember(c);
+      try { localStorage.setItem('lvtt:system', $('#c-sys').value); } catch (er) { /* niente storage */ }
       location.href = '/t/' + c.code;
     } catch (er) { showErr($('#j-err'), er); }
   };
@@ -50,6 +51,7 @@
         system: $('#c-sys').value,
       });
       LVTT.remember(c);
+      try { localStorage.setItem('lvtt:system', $('#c-sys').value); } catch (er) { /* niente storage */ }
       location.href = '/t/' + c.code;
     } catch (er) { showErr($('#c-err'), er); }
   };
@@ -58,8 +60,14 @@
   LVTT.api('/api/modules').then(list => {
     const name = m => m.name[I18N.lang] || m.name.en || Object.values(m.name)[0] || m.id;
     const sel = $('#c-sys');
+    // prima i moduli inclusi, poi gli altri in ordine di nome
+    list.sort((a, b) => b.builtin - a.builtin || name(a).localeCompare(name(b)));
     sel.innerHTML = list.map(m => `<option value="${LVTT.esc(m.id)}">${LVTT.esc(name(m))}</option>`).join('') +
       `<option value="">${LVTT.esc(t('create.noSystem'))}</option>`;
+    // proposto: il sistema scelto l'ultima volta da questo browser, se c'è ancora
+    let last = null;
+    try { last = localStorage.getItem('lvtt:system'); } catch (er) { /* niente storage */ }
+    if (last !== null && [...sel.options].some(o => o.value === last)) sel.value = last;
     $('#c-sys-box').hidden = false;
   }).catch(() => {});
 
