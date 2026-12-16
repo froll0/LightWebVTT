@@ -310,9 +310,12 @@ func TestCompendium(t *testing.T) {
 	if err := json.Unmarshal(m.Entry("classes", "ranger"), &cl); err != nil {
 		t.Fatal(err)
 	}
-	if string(cl.Apply.Set["class"]) != `"Ranger"` || string(cl.Apply.Set["hitDie"]) != `"d10"` || cl.Apply.Append != "classFeatures" ||
+	if string(cl.Apply.Set["class"]) != `{"en":"Ranger","it":"Ranger"}` || string(cl.Apply.Set["hitDie"]) != `"d10"` || cl.Apply.Append != "classFeatures" ||
 		len(cl.Apply.Items) < 15 || cl.Apply.Items[0].Level != 1 || !strings.Contains(cl.Text["en"], "| 20 | +6 | Foe Slayer |") {
 		t.Fatalf("ranger: %+v", cl.Apply)
+	}
+	if n := string(cl.Apply.Items[1].Name); !strings.Contains(n, `"it":"Nemico prescelto"`) || !strings.Contains(cl.Text["it"], "#### Livello 1: Nemico prescelto") {
+		t.Fatalf("ranger tradotto: %s", n)
 	}
 	// i nomi italiani si cercano come quelli inglesi
 	if res, _ := m.Search("spells", "palla di fu", "", "it"); len(res) == 0 || res[0].ID != "fireball" {

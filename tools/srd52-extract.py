@@ -927,6 +927,30 @@ def link(colls):
 IT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'srd52-it')
 
 
+IT_FEAT_RE = re.compile(r'^#{3,4} Livello (\d+): (.+)$', re.M)
+
+
+def text_items(text, en_items, eid):
+    """I privilegi per la scheda dal testo tradotto: le sezioni "Livello N: Nome", come feature_items."""
+    heads = list(IT_FEAT_RE.finditer(text))
+    items = []
+    for i, m in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        md = re.split(r'^#{1,4} ', text[m.end():end], maxsplit=1, flags=re.M)[0].strip()
+        txt = plain(md)
+        first = re.split(r'(?<=[.!?])\s', txt, maxsplit=1)[0] if txt else ''
+        if re.search(r'(seguent[ei]|sotto)[^.]*[.:]$', first):
+            names = re.findall(r'^\*\*([^*]+?)\.?\*\*', md, flags=re.M)
+            if names:
+                first = first.rstrip('.:') + ': ' + ', '.join(names) + '.'
+        if len(first) > 220:
+            first = first[:217].rsplit(' ', 1)[0] + '…'
+        items.append({'level': int(m.group(1)), 'name': m.group(2), 'text': first})
+    if [i['level'] for i in items] != [i['level'] for i in en_items]:
+        sys.exit(f'{eid}: i privilegi tradotti non corrispondono: {[i["level"] for i in items]}')
+    return items
+
+
 def translate(cid, entries):
     """Unisce la traduzione italiana (tools/srd52-it/<raccolta>.json): ogni testo diventa {en, it}.
 
@@ -956,6 +980,8 @@ def translate(cid, entries):
             for k, v in list(a.get('set', {}).items()):
                 if v == en_name and t.get('name'):
                     a['set'][k] = {'en': v, 'it': t['name']}
+            if a.get('items') and t.get('text') and 'items' not in t:
+                t['items'] = text_items(t['text'], a['items'], e['id'])
             for item, ti in zip(a.get('items', []), t.get('items', [])):
                 item['name'] = both(item['name'], ti.get('name'))
                 if item.get('text'):

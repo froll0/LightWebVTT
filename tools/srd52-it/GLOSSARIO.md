@@ -158,6 +158,20 @@ come nell'SRD 5.1 italiano.
 | Fighting Style | Stile di combattimento |
 | Eldritch Invocation / Metamagic | Supplica occulta / Metamagia |
 | Pact Magic | Magia del patto |
+| Rage, Unarmored Defense, Reckless Attack | Ira, Difesa senza armatura, Attacco irruento |
+| Bardic Inspiration, Channel Divinity, Wild Shape | Ispirazione bardica, Incanalare divinità, Forma selvatica |
+| Second Wind, Action Surge, Indomitable | Recuperare energie, Azione impetuosa, Indomito |
+| Martial Arts, Focus Points, Stunning Strike | Arti marziali, punti concentrazione, Colpo stordente |
+| Lay On Hands, Divine Smite, Aura of Protection | Imposizione delle mani, Punizione divina, Aura di protezione |
+| Favored Enemy, Hunter's Mark | Nemico prescelto, Marchio del cacciatore |
+| Sneak Attack, Cunning Action, Uncanny Dodge | Attacco furtivo, Azione scaltra, Schivata prodigiosa |
+| Sorcery Points, Font of Magic | punti stregoneria, Fonte di magia |
+| Spellbook, Arcane Recovery | libro degli incantesimi, Recupero arcano |
+
+I titoli dei privilegi nel testo sono "#### Livello N: Nome" (classe) e
+"### Livello N: Nome" (sottoclasse): da lì l'estrattore prende i privilegi
+tradotti di "Aggiungi alla scheda", che devono coincidere per livello con
+quelli inglesi.
 
 ### Equipaggiamento e monete
 

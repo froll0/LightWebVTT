@@ -420,8 +420,10 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   - *Dove*: `tools/srd52-it/`, un file per raccolta, con le regole di stile e
     il glossario in `GLOSSARIO.md`; `tools/srd52-extract.py` unisce la
     traduzione al testo inglese.
-  - *Stato*: regole e condizioni tradotte per intero (155 voci); degli
-    incantesimi, nomi, riassunti e colonne della scheda.
+  - *Stato*: regole e condizioni (155 voci) e classi (62 voci: classi,
+    sottoclassi, suppliche occulte e opzioni di metamagia, con i privilegi
+    di "Aggiungi alla scheda") tradotte per intero; degli incantesimi, nomi,
+    riassunti e colonne della scheda.
 
 ## 8. Documentazione per chi sviluppa moduli
 
