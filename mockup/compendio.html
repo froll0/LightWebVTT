@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT — Compendio: classi e italiano (mockup)</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  body { background: #2a2d33; }
+  .demo { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); width: min(960px, 96vw); height: calc(100vh - 80px); }
+  .demo .win { position: static; width: 100%; height: 100%; display: flex; flex-direction: column; }
+  .comp { grid-template-columns: 30% 1fr; }
+  .det h4 { font-size: 13px; margin: 14px 0 2px; }
+  .det .en { color: var(--muted); font-size: 11px; font-style: normal; }
+  .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--surface-2); color: var(--muted); vertical-align: 2px; margin-left: 4px; }
+  .ctw { overflow-x: auto; margin: 6px 0; }
+  table.ct { border-collapse: collapse; font-size: 12px; width: 100%; }
+  table.ct th { text-align: left; color: var(--muted); font-weight: 600; padding: 3px 6px; border-bottom: 1px solid var(--surface-2); white-space: nowrap; }
+  table.ct td { padding: 3px 6px; border-bottom: 1px solid #ffffff0a; vertical-align: top; }
+  table.ct tr.me td { background: #f0b42922; }
+  table.ct td.n { text-align: center; font-variant-numeric: tabular-nums; }
+  .rl { background: none; padding: 0; color: var(--accent); text-decoration: underline dotted; cursor: pointer; font: inherit; }
+  .rl:hover { background: none; }
+  .ask { background: var(--surface-2); border-radius: var(--r); padding: 10px; margin: 8px 0; font-size: 13px; }
+  .ask .row { display: flex; gap: 6px; margin-top: 8px; }
+  .ask label { display: flex; gap: 6px; align-items: center; color: var(--text); font-size: 13px; margin: 4px 0; }
+  .ask input[type=checkbox] { width: auto; }
+  .langsw { position: absolute; right: 12px; top: 12px; z-index: 5; }
+  .langsw select { padding: 4px 8px; font-size: 12px; }
+</style>
+</head>
+<body data-page="compendio">
+
+<div class="langsw" data-note="Il compendio segue la lingua scelta nell'interfaccia (come oggi). Le voci tradotte compaiono in italiano; una voce non ancora tradotta compare in inglese con il segno «in inglese», così la traduzione può arrivare un pezzo alla volta.">
+  <select id="lang"><option value="it">Italiano</option><option value="en">English</option></select>
+</div>
+
+<div class="demo">
+<section class="float win" id="win-comp">
+  <header class="win-head">
+    <span class="grip"></span><b>Compendio · SRD 5.2</b>
+    <button title="Riduci">—</button><button title="Chiudi">×</button>
+  </header>
+  <div class="search" data-note="La ricerca trova i nomi in italiano e in inglese: «fireball» trova Palla di fuoco, «hunter» trova Cacciatore. Chi ha i manuali in inglese, o gioca con amici che li hanno, si ritrova."><input id="comp-q" placeholder="Cerca in tutto il compendio… (prova «fireball» o «favored»)"></div>
+  <div class="chips" id="comp-cat" data-note="Nuova categoria Classi: le 12 classi dell'SRD, le loro 12 sottoclassi e le opzioni da scegliere (Invocazioni occulte, Metamagia). Le liste degli incantesimi di classe non sono voci a sé: sono un filtro degli incantesimi."></div>
+  <div class="comp"><div class="res" id="comp-res"></div><div class="det" id="comp-det"></div></div>
+</section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let lang = 'it';
+const L = (it, en) => lang === 'it' ? it : en;
+const R = (x, lab) => `<button class="rl" title="Tira ${x}">${x}</button>`;
+const link = (n) => `<button class="rl" data-go="${n}">${n}</button>`;
+
+// Tabella dei livelli del Ranger: dai dati dell'SRD 5.2.1
+const rangerRows = [
+  [1, '+2', 'Incantesimi, Nemico prescelto, Maestria nelle armi', 2, 2, [2]],
+  [2, '+2', 'Esploratore abile, Stile di combattimento', 2, 3, [2]],
+  [3, '+2', 'Sottoclasse del ranger', 2, 4, [3]],
+  [4, '+2', 'Aumento dei punteggi di caratteristica', 2, 5, [3]],
+  [5, '+3', 'Attacco extra', 3, 6, [4, 2]],
+  [6, '+3', 'Vagabondo', 3, 6, [4, 2]],
+  [7, '+3', 'Privilegio della sottoclasse', 3, 7, [4, 3]],
+  [8, '+3', 'Aumento dei punteggi di caratteristica', 3, 7, [4, 3]],
+  [9, '+4', 'Maestria', 4, 9, [4, 3, 2]],
+  [10, '+4', 'Instancabile', 4, 9, [4, 3, 2]],
+  [11, '+4', 'Privilegio della sottoclasse', 4, 10, [4, 3, 3]],
+  [12, '+4', 'Aumento dei punteggi di caratteristica', 4, 10, [4, 3, 3]],
+  [13, '+5', 'Cacciatore implacabile', 5, 11, [4, 3, 3, 1]],
+  [14, '+5', 'Velo della natura', 5, 11, [4, 3, 3, 1]],
+  [15, '+5', 'Privilegio della sottoclasse', 5, 12, [4, 3, 3, 2]],
+  [16, '+5', 'Aumento dei punteggi di caratteristica', 5, 12, [4, 3, 3, 2]],
+  [17, '+6', 'Cacciatore preciso', 6, 14, [4, 3, 3, 3, 1]],
+  [18, '+6', 'Sensi ferini', 6, 14, [4, 3, 3, 3, 1]],
+  [19, '+6', 'Dono epico', 6, 15, [4, 3, 3, 3, 2]],
+  [20, '+6', 'Sterminatore di nemici', 6, 15, [4, 3, 3, 3, 2]],
+];
+const rangerTable = () => `<div class="ctw"><table class="ct">
+  <tr><th>Liv.</th><th>Comp.</th><th>Privilegi</th><th>Nemico pr.</th><th>Inc. prep.</th><th>1°</th><th>2°</th><th>3°</th><th>4°</th><th>5°</th></tr>
+  ${rangerRows.map(r => `<tr class="${r[0] === 3 ? 'me' : ''}"><td class="n">${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td>${[0, 1, 2, 3, 4].map(i => `<td class="n">${r[5][i] || '—'}</td>`).join('')}</tr>`).join('')}
+</table></div>`;
+
+const entries = [
+  { n: 'Ranger', en: 'Ranger', c: 'Classi', s: 'Classe · dado vita d10 · Destrezza e Saggezza', cls: true,
+    note: 'La voce della classe: tratti base, la tabella dei livelli (la riga del livello del tuo personaggio è evidenziata), poi i privilegi livello per livello. I nomi dei privilegi nella tabella portano al loro paragrafo; gli incantesimi e i talenti citati si aprono con un click.',
+    h: () => `<h4>Tratti base del ranger</h4>
+      <div class="ctw"><table class="ct">
+        <tr><td>Caratteristica primaria</td><td>Destrezza e Saggezza</td></tr>
+        <tr><td>Dado dei punti ferita</td><td>d10 per livello da ranger</td></tr>
+        <tr><td>Tiri salvezza</td><td>Forza e Destrezza</td></tr>
+        <tr><td>Abilità</td><td>scegline 3: Addestrare animali, Atletica, Intuizione, Indagare, Natura, Percezione, Furtività, Sopravvivenza</td></tr>
+        <tr><td>Armi</td><td>semplici e da guerra</td></tr>
+        <tr><td>Armature</td><td>leggere, medie e scudi</td></tr>
+        <tr><td>Equipaggiamento iniziale</td><td>scegli A o B: (A) armatura di cuoio borchiato, scimitarra, spada corta, arco lungo, 20 frecce, faretra, focus druidico (rametto di vischio), dotazione da esploratore e 7 MO; oppure (B) 150 MO</td></tr>
+      </table></div>
+      <h4>Privilegi del ranger</h4>${rangerTable()}
+      <h4>Livello 1: Nemico prescelto</h4>
+      <p>Hai sempre preparato l'incantesimo ${link('Marchio del cacciatore')}. Puoi lanciarlo due volte senza spendere uno slot e recuperi tutti gli usi spesi quando finisci un riposo lungo.</p>
+      <p>Il numero di volte che puoi lanciarlo senza slot aumenta a certi livelli da ranger, come mostra la colonna Nemico prescelto della tabella.</p>
+      <h4>Livello 1: Maestria nelle armi</h4>
+      <p>Il tuo addestramento ti permette di usare le proprietà di maestria di due tipi di armi da te scelti con cui hai competenza, per esempio archi lunghi e spade corte. …</p>
+      <h4>Livello 2: Esploratore abile</h4>
+      <p><b>Maestria.</b> Scegli una delle tue competenze in un'abilità in cui non hai maestria: ottieni maestria in quell'abilità.</p>
+      <p><b>Lingue.</b> Conosci due lingue a tua scelta. …</p>
+      <h4>Livello 3: Sottoclasse del ranger</h4>
+      <p>Ottieni una sottoclasse del ranger a tua scelta: nell'SRD c'è il ${link('Cacciatore')}.</p>
+      <h4>Livello 5: Attacco extra</h4><p>Puoi attaccare due volte, invece di una, quando effettui l'azione Attacco nel tuo turno.</p>
+      <h4>Livello 6: Vagabondo</h4><p>La tua velocità aumenta di 3 metri se non indossi un'armatura pesante. Hai anche una velocità di scalata e di nuoto pari alla tua velocità.</p>
+      <h4>Livello 10: Instancabile</h4><p><b>Punti ferita temporanei.</b> Con un'azione Magia puoi darti ${R('1d8')} + il tuo modificatore di Saggezza punti ferita temporanei. …</p>
+      <p style="color:var(--muted)">… fino al livello 20: Sterminatore di nemici.</p>` },
+  { n: 'Cacciatore', en: 'Hunter', c: 'Classi', s: 'Sottoclasse del ranger', note: 'Le sottoclassi sono voci a sé, collegate alla loro classe: si trovano anche cercando il nome della classe.',
+    h: () => `<p><i>Preda la natura e chi la minaccia.</i></p>
+      <h4>Livello 3: Conoscenze del cacciatore</h4><p>Quando una creatura è marchiata dal tuo ${link('Marchio del cacciatore')}, sai se ha immunità, resistenze o vulnerabilità e quali sono.</p>
+      <h4>Livello 3: Preda del cacciatore</h4><p>Scegli una opzione; puoi cambiarla quando finisci un riposo breve o lungo.</p>
+      <p><b>Uccisore di colossi.</b> Una volta per turno, quando colpisci una creatura che non ha tutti i suoi punti ferita, le infliggi ${R('1d8')} danni in più del tipo dell'arma.</p>
+      <p><b>Uccisore di orde.</b> Una volta per turno, quando attacchi con un'arma, puoi attaccare un'altra creatura entro 1,5 metri dal bersaglio …</p>
+      <h4>Livello 7: Tattiche difensive</h4><p>…</p>` },
+  { n: 'Incantesimo rapido', en: 'Quickened Spell', c: 'Classi', s: 'Opzione di Metamagia dello stregone · 2 punti stregoneria', note: 'Le opzioni da scegliere (Metamagia, Invocazioni occulte) sono voci a sé: così si aggiungono alla scheda una per una, come un talento.',
+    h: () => `<p>Quando lanci un incantesimo con un tempo di lancio di un'azione, puoi spendere 2 punti stregoneria per cambiarlo in un'azione bonus per questo lancio. Non puoi usare questa opzione se nello stesso turno hai già lanciato un incantesimo di livello 1 o superiore, né lanciare un incantesimo di livello 1 o superiore nello stesso turno dopo averla usata.</p>` },
+  { n: 'Palla di fuoco', en: 'Fireball', c: 'Incantesimi', s: 'Invocazione di 3° livello · Mago, Stregone',
+    note: 'Una voce tradotta: nome italiano, sotto il nome originale inglese. Le distanze sono in metri, come nei manuali italiani (1 quadretto = 1,5 m). Termini come i nomi degli incantesimi seguono la traduzione ufficiale dell\'SRD 5.1 in italiano, anche questa con licenza CC-BY-4.0.',
+    h: () => `<p><b>Tempo di lancio:</b> azione · <b>Gittata:</b> 45 metri · <b>Componenti:</b> V, S, M (una pallina di guano di pipistrello e zolfo) · <b>Durata:</b> istantanea</p>
+      <p>Una scia luminosa parte dal tuo dito ed esplode in un punto entro gittata. Ogni creatura in una sfera di 6 metri di raggio centrata in quel punto effettua un tiro salvezza su Destrezza: subisce ${R('8d6')} danni da fuoco se lo fallisce, la metà se lo supera.</p>
+      <p><b>Con uno slot di livello superiore.</b> I danni aumentano di ${R('1d6')} per ogni livello dello slot oltre il 3°.</p>` },
+  { n: 'Goblin guerriero', en: 'Goblin Warrior', c: 'Mostri', s: 'Umanoide piccolo (goblinoide) · GS 1/4',
+    h: () => `<div class="mini"><div>FOR<b>8</b></div><div>DES<b>15</b></div><div>COS<b>10</b></div><div>INT<b>10</b></div><div>SAG<b>8</b></div><div>CAR<b>8</b></div></div>
+      <p><b>CA</b> 15 · <b>PF</b> 10 (${R('3d6')}) · <b>Velocità</b> 9 m</p>
+      <p><b>Scimitarra.</b> <i>Tiro per colpire in mischia:</i> ${R('+4')}, portata 1,5 m. <i>Colpito:</i> ${R('1d6+2')} danni taglienti, più ${R('1d4')} se il goblin ha vantaggio.</p>` },
+  { n: 'Prono', en: 'Prone', c: 'Regole', s: 'Condizione',
+    h: () => `<p><b>Movimento limitato.</b> Le tue sole opzioni di movimento sono strisciare o spendere metà della tua velocità (arrotondata per difetto) per rialzarti e terminare la condizione. …</p>` },
+  { n: 'Storm Giant', en: 'Storm Giant', c: 'Mostri', s: 'Huge Giant · CR 13', untr: true,
+    note: 'Una voce non ancora tradotta, mentre la traduzione procede: resta in inglese, con il segno. Il programma funziona lo stesso.',
+    h: () => `<div class="mini"><div>STR<b>29</b></div><div>DEX<b>14</b></div><div>CON<b>23</b></div><div>INT<b>16</b></div><div>WIS<b>18</b></div><div>CHA<b>18</b></div></div>
+      <p><b>AC</b> 16 · <b>HP</b> 230 (${R('20d12+100')}) · <b>Speed</b> 50 ft., Fly 25 ft. (hover), Swim 50 ft.</p>` },
+];
+const cats = ['Tutto', 'Mostri', 'Incantesimi', 'Oggetti magici', 'Equipaggiamento', 'Classi', 'Origini', 'Talenti', 'Regole'];
+let cat = 'Tutto', cur = entries[0], asking = false;
+
+function render() {
+  const q = $('#comp-q').value.toLowerCase();
+  $('#comp-cat').innerHTML = cats.map(c => `<button class="${c === cat ? 'on' : ''}">${c}</button>`).join('');
+  const list = entries.filter(x => (cat === 'Tutto' || x.c === cat) &&
+    (x.n + ' ' + x.en + ' ' + x.s).toLowerCase().includes(q) || (q && x.h().toLowerCase().includes(q) && x.cls));
+  $('#comp-res').innerHTML = list.map(x => `<button class="${x === cur ? 'on' : ''}" data-go="${x.n}">${x.n}${x.untr ? '<span class="tag">in inglese</span>' : ''}<small>${x.c} · ${x.s.split(' · ')[0]}</small></button>`).join('') ||
+    '<p style="color:var(--muted);padding:6px">Niente trovato.</p>';
+  const d = $('#comp-det');
+  d.innerHTML = `<h3>${cur.n} ${cur.en !== cur.n ? `<span class="en">· ${cur.en}</span>` : ''}${cur.untr ? '<span class="tag">in inglese</span>' : ''}</h3>
+    <div class="sub">${cur.s}</div>
+    <div class="acts" ${cur.cls ? 'data-note="Aggiungi alla mia scheda, su una classe: scrive nella scheda classe e dadi vita, e aggiunge ai Privilegi di classe il testo dei privilegi fino al livello del personaggio (prima chiede conferma). Passando di livello si ripete: aggiunge solo i privilegi nuovi."' : ''}>
+      ${cur.c === 'Mostri' ? '<button class="primary">Metti sulla mappa</button>' : '<button data-add>Aggiungi alla mia scheda</button>'}<button>Mostra in chat</button>
+      ${cur.n === 'Ranger' ? '<button data-spells>Incantesimi del ranger</button>' : ''}
+    </div>
+    ${asking ? `<div class="ask"><b>Aggiungere il ranger alla scheda di Arianna?</b><br>Arianna è di 3° livello.
+      <label><input type="checkbox" checked> Classe: Ranger · dado vita d10</label>
+      <label><input type="checkbox" checked> Privilegi di classe fino al 3° livello: Incantesimi, Nemico prescelto, Maestria nelle armi, Esploratore abile, Stile di combattimento</label>
+      <label><input type="checkbox"> Sottoclasse: Cacciatore (livello 3)</label>
+      <div class="row"><button class="primary" data-ok>Aggiungi</button><button data-no>Annulla</button></div></div>` : ''}
+    ${cur.h()}
+    <div class="src">Fonte: SRD 5.2.1 di Wizards of the Coast · CC-BY-4.0${cur.untr ? '' : ' · traduzione italiana: LightWebVTT'}</div>`;
+  if (cur.note) d.querySelector('h3').setAttribute('data-note', cur.note);
+}
+$('#comp-cat').onclick = e => { if (e.target.tagName === 'BUTTON') { cat = e.target.textContent; render(); } };
+$('#comp-q').oninput = render;
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { cur = entries.find(x => x.n === g.dataset.go) || cur; asking = false; render(); return; }
+  if (e.target.closest('[data-add]')) { asking = cur.cls; render(); }
+  if (e.target.closest('[data-ok],[data-no]')) { asking = false; render(); }
+  if (e.target.closest('[data-spells]')) { cat = 'Incantesimi'; $('#comp-q').value = 'ranger'; render(); }
+});
+$('#lang').onchange = e => { lang = e.target.value; alert('Nel mockup il testo è solo in italiano: in inglese le stesse voci mostrano il testo originale dell\'SRD 5.2.1.'); };
+render();
+</script>
+<script src="mockup.js"></script>
+</body>
+</html>
