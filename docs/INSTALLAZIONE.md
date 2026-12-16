@@ -171,10 +171,10 @@ Il modulo compare nell'elenco e si può scegliere subito in **Sistema di gioco**
 
 - **Lo store** è l'elenco gratuito dei moduli scritti dalla comunità, che puoi sfogliare anche sul [sito dello store](https://froll0.github.io/LightWebVTT-modules/): lì scrivi l'indirizzo del tuo server e premi **Apri e installa** per arrivare alla scheda Store su quel modulo. Il server lo scarica solo quando apri la scheda, e controlla ogni file scaricato con la sua impronta (sha256): se non corrisponde, non installa nulla. Un modulo che richiede una versione più nuova di LightWebVTT è segnato **Richiede LightWebVTT …**: aggiorna prima il programma. Lo store serve al server un collegamento a Internet; senza, si usano gli `.zip`.
 - **Aggiornare**: nello store, **Aggiorna a …** compare quando c'è una versione nuova; oppure carica allo stesso modo lo `.zip` della versione nuova. Le partite aperte con quel modulo si ricaricano da sole; le schede conservano i valori.
-
-![Il sito dello store, con la pagina di un modulo e il pulsante Apri e installa](img/store-modulo.png)
 - **Rimuovere**: **Rimuovi** accanto al modulo. Le partite che lo usavano restano salvate e si aprono senza schede; se reinstalli il modulo tornano complete. Il modulo SRD 5.2 è incluso nel programma e non si rimuove.
 - Chiunque può aprire la pagina e vedere quali moduli ci sono; installare e rimuovere chiede la password per creare partite, se il server ne ha una. Senza quella password, come chiunque può creare partite, chiunque può gestire i moduli.
+
+![Il sito dello store, con la pagina di un modulo e il pulsante Apri e installa](img/store-modulo.png)
 
 Senza browser, il modo manuale: spegni il server, copia la cartella del modulo dentro `data/modules/` (per esempio `data/modules/mio-sistema/module.json`) e riaccendi. Nel terminale compare `modulo mio-sistema 1.0.0 (…)`, oppure il motivo per cui non è stato caricato.
 
