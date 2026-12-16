@@ -2,3 +2,4 @@
 /dist/
 /lightwebvtt
 /lightwebvtt.exe
+__pycache__/
