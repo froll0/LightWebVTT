@@ -138,14 +138,14 @@ const SHOTS = process.env.SHOTS;
   ok(true, 'danno sul token → PF nella scheda del giocatore');
 
   // ---- il master crea un mostro dal popup di un token ----
-  await gm.keyboard.press('t');
+  await gm.click('[data-tool="token"]'); // non il tasto T: il cursore può essere ancora nei PF del token
   await gm.mouse.click(900, 430);
   await gm.fill('.dialog input[name="name"]', 'Goblin');
   await gm.fill('.dialog input[name="hp"]', '7');
   await gm.fill('.dialog input[name="hpMax"]', '7');
   await gm.click('.dialog .primary');
   await gm.waitForSelector('.token title:text-is("Goblin")', { state: 'attached' });
-  await gm.keyboard.press('v');
+  await gm.click('[data-tool="move"]');
   const gb = await gm.$eval('.token:last-child', e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
   await gm.mouse.click(gb.x, gb.y);
   await gm.click('#pop button:has-text("Crea scheda: Mostro")');
