@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -13,11 +14,13 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 )
 
 type Server struct {
 	store          *Store
+	modules        *Registry
 	web            fs.FS
 	createPassword string // se non vuota, serve per creare nuove partite
 	maxUpload      int64
@@ -33,16 +36,18 @@ func (s *Server) Routes() http.Handler {
 			http.ServeFileFS(w, r, s.web, name)
 		}
 	}
-	mux.HandleFunc("GET /{$}", page("index.html"))
-	mux.HandleFunc("GET /p/{code}", page("index.html"))
-	mux.HandleFunc("GET /t/{code}", page("table.html"))
-	mux.Handle("GET /css/", noCache(files))
-	mux.Handle("GET /js/", noCache(files))
-	mux.Handle("GET /favicon.svg", files)
+	mux.Handle("GET /{$}", gzipped(page("index.html")))
+	mux.Handle("GET /p/{code}", gzipped(page("index.html")))
+	mux.Handle("GET /t/{code}", gzipped(page("table.html")))
+	mux.Handle("GET /css/", gzipped(noCache(files)))
+	mux.Handle("GET /js/", gzipped(noCache(files)))
+	mux.Handle("GET /favicon.svg", gzipped(files))
 	mux.HandleFunc("GET /img/{file}", s.image)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "ok") })
 
 	mux.HandleFunc("GET /api/info", s.info)
+	mux.Handle("GET /api/modules", gzipped(http.HandlerFunc(s.moduleList)))
+	mux.Handle("GET /api/modules/{id}", gzipped(http.HandlerFunc(s.module)))
 	mux.HandleFunc("POST /api/games", s.create)
 	mux.HandleFunc("GET /api/games/{code}", s.gameInfo)
 	mux.HandleFunc("POST /api/games/{code}/join", s.join)
@@ -58,6 +63,63 @@ func noCache(h http.Handler) http.Handler {
 		w.Header().Set("Cache-Control", "no-cache")
 		h.ServeHTTP(w, r)
 	})
+}
+
+// gzipped comprime le risposte per i browser che lo accettano: il codice del
+// client e le schede dei moduli scendono a circa un quarto.
+func gzipped(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Add("Vary", "Accept-Encoding")
+		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+			h.ServeHTTP(w, r)
+			return
+		}
+		r.Header.Del("Range") // le parti di un file compresso non avrebbero senso
+		g := &gzipWriter{ResponseWriter: w}
+		defer g.close()
+		h.ServeHTTP(g, r)
+	})
+}
+
+var gzipPool = sync.Pool{New: func() any { w, _ := gzip.NewWriterLevel(io.Discard, gzip.BestCompression); return w }}
+
+type gzipWriter struct {
+	http.ResponseWriter
+	gz          *gzip.Writer
+	wroteHeader bool
+}
+
+func (g *gzipWriter) WriteHeader(code int) {
+	if g.wroteHeader {
+		return
+	}
+	g.wroteHeader = true
+	h := g.Header()
+	// solo le risposte con un corpo: non i 304 né gli errori brevi
+	if code == http.StatusOK && h.Get("Content-Encoding") == "" {
+		h.Set("Content-Encoding", "gzip")
+		h.Del("Content-Length")
+		g.gz = gzipPool.Get().(*gzip.Writer)
+		g.gz.Reset(g.ResponseWriter)
+	}
+	g.ResponseWriter.WriteHeader(code)
+}
+
+func (g *gzipWriter) Write(b []byte) (int, error) {
+	if !g.wroteHeader {
+		g.WriteHeader(http.StatusOK)
+	}
+	if g.gz != nil {
+		return g.gz.Write(b)
+	}
+	return g.ResponseWriter.Write(b)
+}
+
+func (g *gzipWriter) close() {
+	if g.gz != nil {
+		g.gz.Close()
+		gzipPool.Put(g.gz)
+	}
 }
 
 func securityHeaders(h http.Handler) http.Handler {
@@ -132,6 +194,33 @@ func (s *Server) info(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]any{"version": version, "createLocked": s.createPassword != ""})
 }
 
+// moduleList elenca i sistemi di gioco installati (per la creazione di una partita).
+func (s *Server) moduleList(w http.ResponseWriter, r *http.Request) {
+	out := []map[string]any{}
+	for _, m := range s.modules.List() {
+		out = append(out, map[string]any{"id": m.ID, "name": m.Name, "description": m.Description,
+			"version": m.Version, "license": m.License, "authors": m.Authors, "languages": m.Languages, "builtin": m.Builtin})
+	}
+	writeJSON(w, out)
+}
+
+// module invia la definizione completa di un modulo: schede e testi.
+func (s *Server) module(w http.ResponseWriter, r *http.Request) {
+	m := s.modules.Get(r.PathValue("id"))
+	if m == nil {
+		fail(w, ErrNotFound)
+		return
+	}
+	w.Header().Set("ETag", m.etag)
+	w.Header().Set("Cache-Control", "no-cache")
+	if r.Header.Get("If-None-Match") == m.etag {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(m.payload)
+}
+
 type credentials struct {
 	Code   string `json:"code"`
 	Game   string `json:"game"`
@@ -147,7 +236,8 @@ func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 		Password       string `json:"password"`
 		GMName         string `json:"gmName"`
 		CreatePassword string `json:"createPassword"`
-		Scene          string `json:"scene"` // nome della prima scena, nella lingua di chi crea
+		Scene          string `json:"scene"`  // nome della prima scena, nella lingua di chi crea
+		System         string `json:"system"` // id del modulo, vuoto = nessun sistema
 	}
 	if err := readJSON(r, &req); err != nil {
 		fail(w, err)
@@ -161,7 +251,14 @@ func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 		fail(w, ErrBadInput)
 		return
 	}
-	room, gm, err := s.store.Create(req.Name, req.Password, req.GMName, req.Scene)
+	var mod *Module
+	if req.System != "" {
+		if mod = s.modules.Get(req.System); mod == nil {
+			fail(w, ErrBadInput)
+			return
+		}
+	}
+	room, gm, err := s.store.Create(req.Name, req.Password, req.GMName, req.Scene, mod)
 	if err != nil {
 		fail(w, err)
 		return
@@ -239,11 +336,16 @@ func (s *Server) act(w http.ResponseWriter, r *http.Request) {
 		fail(w, err)
 		return
 	}
-	if err := room.Do(p, &a); err != nil {
+	res, err := room.Do(p, &a)
+	if err != nil {
 		fail(w, err)
 		return
 	}
-	writeJSON(w, map[string]bool{"ok": true})
+	out := map[string]any{"ok": true}
+	if a.Type == "sheet.add" && res.Sheet != nil {
+		out["id"] = res.Sheet.ID
+	}
+	writeJSON(w, out)
 }
 
 // events tiene aperta una connessione Server-Sent Events con il giocatore.

@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strconv"
 	"syscall"
 	"time"
@@ -27,6 +28,11 @@ var version = "dev"
 
 //go:embed web
 var webFS embed.FS
+
+// moduli inclusi nel programma (es. SRD 5.2)
+//
+//go:embed modules
+var modulesFS embed.FS
 
 func env(key, def string) string {
 	if v := os.Getenv(key); v != "" {
@@ -49,7 +55,18 @@ func main() {
 		return
 	}
 
-	store, err := NewStore(*data)
+	builtin, err := fs.Sub(modulesFS, "modules")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(*data, "modules"), 0o755); err != nil {
+		log.Fatalf("cartella dati %q: %v", *data, err)
+	}
+	modules := LoadModules(builtin, filepath.Join(*data, "modules"))
+	for _, m := range modules.List() {
+		log.Printf("modulo %s %s (%s)", m.ID, m.Version, m.License)
+	}
+	store, err := NewStore(*data, modules)
 	if err != nil {
 		log.Fatalf("cartella dati %q: %v", *data, err)
 	}
@@ -57,7 +74,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	srv := &Server{store: store, web: web, createPassword: *createPw, maxUpload: int64(maxMB) << 20}
+	srv := &Server{store: store, modules: modules, web: web, createPassword: *createPw, maxUpload: int64(maxMB) << 20}
 
 	stop := make(chan struct{})
 	saved := make(chan struct{})

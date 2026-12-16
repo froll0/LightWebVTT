@@ -10,9 +10,10 @@ Questa guida spiega passo passo come preparare e giocare una partita. Se LightWe
 4. [Per i giocatori: entrare e giocare](#4-per-i-giocatori-entrare-e-giocare)
 5. [Gli strumenti](#5-gli-strumenti)
 6. [Chat e dadi](#6-chat-e-dadi)
-7. [Sistemare l'interfaccia](#7-sistemare-linterfaccia)
-8. [Scorciatoie da tastiera](#8-scorciatoie-da-tastiera)
-9. [Domande frequenti](#9-domande-frequenti)
+7. [Le schede dei personaggi](#7-le-schede-dei-personaggi)
+8. [Sistemare l'interfaccia](#8-sistemare-linterfaccia)
+9. [Scorciatoie da tastiera](#9-scorciatoie-da-tastiera)
+10. [Domande frequenti](#10-domande-frequenti)
 
 ---
 
@@ -31,9 +32,10 @@ Non ci sono account. Il browser si ricorda le partite in cui sei entrato: le tro
 
 1. Nella Home, nel riquadro **Crea una partita**, scrivi il **nome della partita** e una **password del master** (almeno 4 caratteri).
    La password serve solo a riprendere il ruolo di master da un altro PC o browser: annotala.
-2. Clicca **Crea partita**. Sei al tavolo, come master.
-3. Apri il **menu** (in alto a sinistra) e scegli **Copia link d'invito**.
-4. Manda il link ai giocatori (chat, e-mail, messaggio…). In alternativa basta il **codice della partita**, per esempio `BAKO-4821`: lo vedi nel link e nelle partite recenti.
+2. In **Sistema di gioco** scegli il regolamento: **SRD 5.2** porta al tavolo le schede dei personaggi e dei mostri della quinta edizione 2024; **Nessuno** lascia solo mappa, token e dadi, per qualsiasi gioco. Si sceglie una volta sola, alla creazione.
+3. Clicca **Crea partita**. Sei al tavolo, come master.
+4. Apri il **menu** (in alto a sinistra) e scegli **Copia link d'invito**.
+5. Manda il link ai giocatori (chat, e-mail, messaggio…). In alternativa basta il **codice della partita**, per esempio `BAKO-4821`: lo vedi nel link e nelle partite recenti.
 
 > Perché il link funzioni, i giocatori devono poter raggiungere il server: vedi [Far entrare i giocatori](INSTALLAZIONE.md#4-far-entrare-i-giocatori).
 
@@ -69,20 +71,21 @@ Senza immagine la mappa è una griglia vuota: con **Griglia…** scegli quante c
 ### 3.3 Aggiungere i token
 
 1. Scegli lo strumento **Aggiungi token** (il cerchio con il +, tasto `T`) e clicca sulla mappa dove metterlo.
-2. Compila la scheda:
+2. Compila i campi:
    - **Nome** e **Colore**;
    - **Dimensione**: 1 casella, oppure 2×2, 3×3, 4×4 per le creature grandi;
    - **PF** e **PF massimi**: se li lasci a 0 il token non mostra la barra dei punti ferita;
    - **Chi può muoverlo**: scegli un giocatore per il suo personaggio, oppure **Solo il master** per i PNG;
    - **Immagine**: carica un ritratto; senza immagine il token mostra le iniziali;
-   - **Nascosto ai giocatori**: il token c'è ma i giocatori non lo vedono, finché non lo mostri.
+   - **Nascosto ai giocatori**: il token c'è ma i giocatori non lo vedono, finché non lo mostri;
+   - **Scheda collegata** (solo se la partita ha un sistema di gioco): la scheda del personaggio o del mostro che il token rappresenta. Vedi [Le schede dei personaggi](#7-le-schede-dei-personaggi).
 3. Clicca **Salva**.
 
-![La scheda di un token](img/token.png)
+![La finestra di un token](img/token.png)
 
 Durante il gioco:
 
-- **click su un token** apre la sua scheda rapida: punti ferita, **Modifica**, **Nascondi/Mostra**, **Elimina**;
+- **click su un token** apre il suo riquadro rapido: punti ferita, **Modifica**, **Nascondi/Mostra**, **Elimina** e, se c'è un sistema di gioco, **Scheda**;
 - nel campo dei PF scrivi un numero e premi Invio: `12` imposta 12, `-5` toglie 5, `+3` aggiunge 3;
 - nella finestra Scena, sezione **Token**, clicca un nome per centrare la vista su quel token; l'**occhio** lo nasconde o lo mostra.
 
@@ -118,7 +121,7 @@ Gli strumenti sono nella barra verticale a sinistra. Quello attivo è evidenziat
 
 | Strumento | Tasto | Come si usa |
 |---|:-:|---|
-| **Seleziona e muovi** | `V` | Trascina un token per spostarlo (si aggancia alla griglia). Trascina lo sfondo per spostare la vista. Click su un token per la scheda rapida. |
+| **Seleziona e muovi** | `V` | Trascina un token per spostarlo (si aggancia alla griglia). Trascina lo sfondo per spostare la vista. Click su un token per il riquadro rapido. |
 | **Misura** | `M` | Trascina dalla casella di partenza a quella di arrivo: vedi la distanza in caselle e in metri (o nell'unità scelta). Ogni passo, anche in diagonale, vale una casella. |
 | **Disegna** | `D` | Disegna a mano libera con il tuo colore. I disegni restano finché non vengono cancellati. |
 | **Ping** | `P` | Clicca un punto: tutti lo vedono lampeggiare con il tuo nome. |
@@ -150,7 +153,44 @@ I tiri sono calcolati **dal server**: nessuno può falsarli. Comandi:
 
 Nel risultato vedi ogni dado; quelli scartati da `kh`/`kl` sono barrati.
 
-## 7. Sistemare l'interfaccia
+## 7. Le schede dei personaggi
+
+Le schede ci sono se la partita è stata creata con un **sistema di gioco** (per esempio SRD 5.2). Il pulsante con la **figura** nella barra degli strumenti (tasto `K`) apre il menu delle schede: sopra quelle che puoi vedere, sotto **Nuova scheda**.
+
+![La scheda di un personaggio SRD 5.2](img/scheda.png)
+
+### 7.1 Creare una scheda
+
+- **Giocatore**: menu schede → **Nuova scheda: Personaggio**, scrivi il nome e clicca **Salva**. La scheda è tua.
+- **Master**: allo stesso modo può creare personaggi e mostri. Le schede del master non hanno proprietario finché non le assegna a un giocatore.
+- **Da un token**: clicca il token e scegli **Crea scheda: …**. La scheda nasce collegata al token, con il suo nome e i suoi punti ferita. Il master può farlo con qualsiasi token, un giocatore con i propri.
+
+### 7.2 Usare la scheda
+
+- Scrivi nei campi: il valore si salva quando esci dal campo (o premi Invio). I valori calcolati si aggiornano da soli: con DES 17 il modificatore diventa +3, e con lui Acrobazia, Furtività e iniziativa.
+- I **pallini** si cliccano. Quelli delle competenze hanno tre stati: vuoto, competenza, maestria (doppio).
+- **Clicca un valore** (una caratteristica, un tiro salvezza, un'abilità, l'iniziativa) per tirare il dado: il tiro va in chat con il modificatore giusto e il nome del tiro.
+- Nelle tabelle (armi, incantesimi, equipaggiamento) **+ Aggiungi riga** aggiunge una riga e **×** la toglie. Nelle colonne con il dado puoi scrivere un valore o una formula, per esempio `@dexMod+@pb` per l'attacco e `1d8+@dexMod` per i danni: il dado accanto tira quella formula.
+- Le linguette sotto l'intestazione (Caratteristiche, Armi e azioni, Incantesimi…) mostrano una parte della scheda per volta.
+
+Le schede sono finestre come le altre: si spostano, si ridimensionano, si riducono; il pulsante con le quattro frecce le ingrandisce. Puoi tenerne aperte più di una. Le schede aperte si riaprono quando torni al tavolo.
+
+### 7.3 Chi vede una scheda
+
+Il master vede e modifica tutte le schede. In cima a ogni scheda decide:
+
+- **Proprietario**: il giocatore a cui appartiene. Il proprietario la vede e la modifica sempre.
+- **Chi la vede**: **Privata** (solo proprietario e master), **Visibile a tutti, sola lettura**, oppure **Modificabile da tutti**.
+
+Una scheda che un giocatore non può vedere non arriva nemmeno al suo browser. **Elimina scheda** la cancella: lo può fare il proprietario o il master.
+
+### 7.4 Schede e token
+
+Quando una scheda è collegata a un token, il token prende il **nome** e i **punti ferita** della scheda e li tiene allineati: un danno scritto sul token (`-5` nel riquadro rapido) cambia i PF della scheda, e un cambio nella scheda cambia la barra del token. Per collegare una scheda esistente: **Modifica** sul token → **Scheda collegata**.
+
+Altri sistemi di gioco si aggiungono con i **moduli**: vedi [Installare un modulo](INSTALLAZIONE.md#installare-un-modulo) e, per crearne uno, [Sviluppare un modulo](SVILUPPARE-MODULI.md).
+
+## 8. Sistemare l'interfaccia
 
 Tutto quello che sta sopra la mappa si può spostare:
 
@@ -161,7 +201,7 @@ La disposizione resta salvata nel tuo browser. Per rimettere tutto al proprio po
 
 Dal **menu** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal tavolo.
 
-## 8. Scorciatoie da tastiera
+## 9. Scorciatoie da tastiera
 
 | Tasto | Azione |
 |:-:|---|
@@ -174,13 +214,14 @@ Dal **menu** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal
 | `T` | Aggiungi token (master) |
 | `C` | Apri o chiudi la chat |
 | `S` | Apri o chiudi la finestra Scena (master) |
+| `K` | Menu delle schede (se la partita ha un sistema di gioco) |
 | `Invio` | Scrivi in chat |
 | `Spazio` + trascina | Sposta la vista |
-| `Esc` | Chiude la scheda del token, i menu e i dialoghi |
+| `Esc` | Chiude il riquadro del token, i menu e i dialoghi |
 
 Le scorciatoie non si attivano mentre scrivi in un campo di testo: clicca sulla mappa per tornare a usarle.
 
-## 9. Domande frequenti
+## 10. Domande frequenti
 
 **Le partite restano salvate se spengo il server?**
 Sì. Ogni modifica viene scritta su disco entro un secondo e, allo spegnimento, il server salva tutto prima di uscire.
@@ -195,4 +236,7 @@ Giocatore: entra con il codice della partita e lo stesso nome di prima. Master: 
 No. Il server non invia ai giocatori i token nascosti, quelli sotto la nebbia e i tiri segreti.
 
 **LightWebVTT gestisce le regole del mio gioco?**
-No, di proposito: è un tavolo, non un regolamento. Va bene per qualsiasi gioco di ruolo; i dadi coprono i casi più comuni.
+In parte. Senza sistema di gioco è un tavolo per qualsiasi gioco di ruolo, e i dadi coprono i casi più comuni. Con un modulo, come SRD 5.2, le schede calcolano modificatori e bonus e tirano i dadi giusti; le decisioni (colpito o mancato, effetti, condizioni) restano al tavolo.
+
+**Posso usare le schede di un altro gioco?**
+Sì, con un modulo per quel gioco: chiunque può crearne uno seguendo [Sviluppare un modulo](SVILUPPARE-MODULI.md).

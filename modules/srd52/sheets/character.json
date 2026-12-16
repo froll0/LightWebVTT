@@ -1,0 +1,1414 @@
+{
+ "label": "kind.character",
+ "title": "name",
+ "players": true,
+ "token": {
+  "name": "name",
+  "hp": "hp",
+  "hpMax": "hpMax"
+ },
+ "fields": {
+  "name": {
+   "type": "text",
+   "label": "f.name"
+  },
+  "class": {
+   "type": "text",
+   "label": "f.class"
+  },
+  "subclass": {
+   "type": "text",
+   "label": "f.subclass"
+  },
+  "level": {
+   "type": "number",
+   "label": "f.level",
+   "default": 1,
+   "min": 1,
+   "max": 20
+  },
+  "species": {
+   "type": "text",
+   "label": "f.species"
+  },
+  "background": {
+   "type": "text",
+   "label": "f.background"
+  },
+  "xp": {
+   "type": "number",
+   "label": "f.xp",
+   "default": 0,
+   "min": 0
+  },
+  "inspiration": {
+   "type": "check",
+   "label": "f.inspiration"
+  },
+  "ac": {
+   "type": "number",
+   "label": "f.ac",
+   "default": 10,
+   "min": 0
+  },
+  "shield": {
+   "type": "check",
+   "label": "f.shield"
+  },
+  "hp": {
+   "type": "number",
+   "label": "f.hp",
+   "default": 10
+  },
+  "hpMax": {
+   "type": "number",
+   "label": "f.hpMax",
+   "default": 10,
+   "min": 0
+  },
+  "hpTemp": {
+   "type": "number",
+   "label": "f.hpTemp",
+   "default": 0,
+   "min": 0
+  },
+  "hitDie": {
+   "type": "text",
+   "label": "f.hitDie",
+   "default": "d8",
+   "maxLen": 10
+  },
+  "hdSpent": {
+   "type": "track",
+   "label": "f.hdSpent",
+   "max": "@level"
+  },
+  "deathOk": {
+   "type": "track",
+   "label": "f.deathOk",
+   "max": 3
+  },
+  "deathKo": {
+   "type": "track",
+   "label": "f.deathKo",
+   "max": 3
+  },
+  "initBonus": {
+   "type": "number",
+   "label": "f.initBonus",
+   "default": 0
+  },
+  "speed": {
+   "type": "text",
+   "label": "f.speed",
+   "default": "d.speed",
+   "maxLen": 20
+  },
+  "size": {
+   "type": "text",
+   "label": "f.size",
+   "default": "d.size",
+   "maxLen": 20
+  },
+  "exhaustion": {
+   "type": "track",
+   "label": "f.exhaustion",
+   "max": 6
+  },
+  "conditions": {
+   "type": "text",
+   "label": "f.conditions"
+  },
+  "pb": {
+   "calc": "2 + floor((@level - 1) / 4)",
+   "signed": true
+  },
+  "init": {
+   "calc": "@dexMod + @initBonus",
+   "signed": true
+  },
+  "passive": {
+   "calc": "10 + @perception"
+  },
+  "str": {
+   "type": "number",
+   "label": "abil.str",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "strMod": {
+   "calc": "floor((@str - 10) / 2)",
+   "signed": true
+  },
+  "strSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "strSave": {
+   "calc": "@strMod + @pb * @strSaveProf",
+   "signed": true
+  },
+  "athleticsProf": {
+   "type": "prof",
+   "label": "skill.athletics"
+  },
+  "athletics": {
+   "calc": "@strMod + @pb * @athleticsProf",
+   "signed": true
+  },
+  "dex": {
+   "type": "number",
+   "label": "abil.dex",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "dexMod": {
+   "calc": "floor((@dex - 10) / 2)",
+   "signed": true
+  },
+  "dexSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "dexSave": {
+   "calc": "@dexMod + @pb * @dexSaveProf",
+   "signed": true
+  },
+  "acrobaticsProf": {
+   "type": "prof",
+   "label": "skill.acrobatics"
+  },
+  "acrobatics": {
+   "calc": "@dexMod + @pb * @acrobaticsProf",
+   "signed": true
+  },
+  "sleightOfHandProf": {
+   "type": "prof",
+   "label": "skill.sleightOfHand"
+  },
+  "sleightOfHand": {
+   "calc": "@dexMod + @pb * @sleightOfHandProf",
+   "signed": true
+  },
+  "stealthProf": {
+   "type": "prof",
+   "label": "skill.stealth"
+  },
+  "stealth": {
+   "calc": "@dexMod + @pb * @stealthProf",
+   "signed": true
+  },
+  "con": {
+   "type": "number",
+   "label": "abil.con",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "conMod": {
+   "calc": "floor((@con - 10) / 2)",
+   "signed": true
+  },
+  "conSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "conSave": {
+   "calc": "@conMod + @pb * @conSaveProf",
+   "signed": true
+  },
+  "int": {
+   "type": "number",
+   "label": "abil.int",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "intMod": {
+   "calc": "floor((@int - 10) / 2)",
+   "signed": true
+  },
+  "intSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "intSave": {
+   "calc": "@intMod + @pb * @intSaveProf",
+   "signed": true
+  },
+  "arcanaProf": {
+   "type": "prof",
+   "label": "skill.arcana"
+  },
+  "arcana": {
+   "calc": "@intMod + @pb * @arcanaProf",
+   "signed": true
+  },
+  "historyProf": {
+   "type": "prof",
+   "label": "skill.history"
+  },
+  "history": {
+   "calc": "@intMod + @pb * @historyProf",
+   "signed": true
+  },
+  "investigationProf": {
+   "type": "prof",
+   "label": "skill.investigation"
+  },
+  "investigation": {
+   "calc": "@intMod + @pb * @investigationProf",
+   "signed": true
+  },
+  "natureProf": {
+   "type": "prof",
+   "label": "skill.nature"
+  },
+  "nature": {
+   "calc": "@intMod + @pb * @natureProf",
+   "signed": true
+  },
+  "religionProf": {
+   "type": "prof",
+   "label": "skill.religion"
+  },
+  "religion": {
+   "calc": "@intMod + @pb * @religionProf",
+   "signed": true
+  },
+  "wis": {
+   "type": "number",
+   "label": "abil.wis",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "wisMod": {
+   "calc": "floor((@wis - 10) / 2)",
+   "signed": true
+  },
+  "wisSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "wisSave": {
+   "calc": "@wisMod + @pb * @wisSaveProf",
+   "signed": true
+  },
+  "animalHandlingProf": {
+   "type": "prof",
+   "label": "skill.animalHandling"
+  },
+  "animalHandling": {
+   "calc": "@wisMod + @pb * @animalHandlingProf",
+   "signed": true
+  },
+  "insightProf": {
+   "type": "prof",
+   "label": "skill.insight"
+  },
+  "insight": {
+   "calc": "@wisMod + @pb * @insightProf",
+   "signed": true
+  },
+  "medicineProf": {
+   "type": "prof",
+   "label": "skill.medicine"
+  },
+  "medicine": {
+   "calc": "@wisMod + @pb * @medicineProf",
+   "signed": true
+  },
+  "perceptionProf": {
+   "type": "prof",
+   "label": "skill.perception"
+  },
+  "perception": {
+   "calc": "@wisMod + @pb * @perceptionProf",
+   "signed": true
+  },
+  "survivalProf": {
+   "type": "prof",
+   "label": "skill.survival"
+  },
+  "survival": {
+   "calc": "@wisMod + @pb * @survivalProf",
+   "signed": true
+  },
+  "cha": {
+   "type": "number",
+   "label": "abil.cha",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "chaMod": {
+   "calc": "floor((@cha - 10) / 2)",
+   "signed": true
+  },
+  "chaSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "chaSave": {
+   "calc": "@chaMod + @pb * @chaSaveProf",
+   "signed": true
+  },
+  "deceptionProf": {
+   "type": "prof",
+   "label": "skill.deception"
+  },
+  "deception": {
+   "calc": "@chaMod + @pb * @deceptionProf",
+   "signed": true
+  },
+  "intimidationProf": {
+   "type": "prof",
+   "label": "skill.intimidation"
+  },
+  "intimidation": {
+   "calc": "@chaMod + @pb * @intimidationProf",
+   "signed": true
+  },
+  "performanceProf": {
+   "type": "prof",
+   "label": "skill.performance"
+  },
+  "performance": {
+   "calc": "@chaMod + @pb * @performanceProf",
+   "signed": true
+  },
+  "persuasionProf": {
+   "type": "prof",
+   "label": "skill.persuasion"
+  },
+  "persuasion": {
+   "calc": "@chaMod + @pb * @persuasionProf",
+   "signed": true
+  },
+  "armorLight": {
+   "type": "check",
+   "label": "f.armorLight"
+  },
+  "armorMedium": {
+   "type": "check",
+   "label": "f.armorMedium"
+  },
+  "armorHeavy": {
+   "type": "check",
+   "label": "f.armorHeavy"
+  },
+  "armorShields": {
+   "type": "check",
+   "label": "f.armorShields"
+  },
+  "weaponProfs": {
+   "type": "text",
+   "label": "f.weaponProfs"
+  },
+  "toolProfs": {
+   "type": "text",
+   "label": "f.toolProfs"
+  },
+  "languages": {
+   "type": "text",
+   "label": "f.languages"
+  },
+  "weapons": {
+   "type": "list",
+   "label": "f.weapons",
+   "columns": [
+    {
+     "key": "name",
+     "label": "c.name",
+     "width": 2
+    },
+    {
+     "key": "atk",
+     "label": "c.atk",
+     "roll": "1d20+{}",
+     "width": 1
+    },
+    {
+     "key": "dmg",
+     "label": "c.dmg",
+     "roll": "{}",
+     "width": 1
+    },
+    {
+     "key": "type",
+     "label": "c.dtype",
+     "width": 1
+    },
+    {
+     "key": "notes",
+     "label": "c.notes",
+     "width": 3
+    }
+   ]
+  },
+  "classFeatures": {
+   "type": "textarea",
+   "label": "f.classFeatures"
+  },
+  "speciesTraits": {
+   "type": "textarea",
+   "label": "f.speciesTraits"
+  },
+  "feats": {
+   "type": "textarea",
+   "label": "f.feats"
+  },
+  "castAb": {
+   "type": "choice",
+   "label": "f.castAb",
+   "default": 4,
+   "options": [
+    {
+     "value": 0,
+     "label": "abil.str"
+    },
+    {
+     "value": 1,
+     "label": "abil.dex"
+    },
+    {
+     "value": 2,
+     "label": "abil.con"
+    },
+    {
+     "value": 3,
+     "label": "abil.int"
+    },
+    {
+     "value": 4,
+     "label": "abil.wis"
+    },
+    {
+     "value": 5,
+     "label": "abil.cha"
+    }
+   ]
+  },
+  "castMod": {
+   "calc": "pick(@castAb, @strMod, @dexMod, @conMod, @intMod, @wisMod, @chaMod)",
+   "signed": true
+  },
+  "spellDC": {
+   "calc": "8 + @pb + @castMod"
+  },
+  "spellAtk": {
+   "calc": "@pb + @castMod",
+   "signed": true
+  },
+  "slots1Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots1": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots1Max"
+  },
+  "slots2Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots2": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots2Max"
+  },
+  "slots3Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots3": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots3Max"
+  },
+  "slots4Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots4": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots4Max"
+  },
+  "slots5Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots5": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots5Max"
+  },
+  "slots6Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots6": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots6Max"
+  },
+  "slots7Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots7": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots7Max"
+  },
+  "slots8Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots8": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots8Max"
+  },
+  "slots9Max": {
+   "type": "number",
+   "label": "f.slotsMax",
+   "default": 0,
+   "min": 0,
+   "max": 9
+  },
+  "slots9": {
+   "type": "track",
+   "label": "f.slotsUsed",
+   "max": "@slots9Max"
+  },
+  "spells": {
+   "type": "list",
+   "label": "f.spells",
+   "columns": [
+    {
+     "key": "level",
+     "label": "c.level",
+     "type": "number",
+     "width": 0.4
+    },
+    {
+     "key": "name",
+     "label": "c.name",
+     "width": 2
+    },
+    {
+     "key": "time",
+     "label": "c.time",
+     "width": 1
+    },
+    {
+     "key": "range",
+     "label": "c.range",
+     "width": 1
+    },
+    {
+     "key": "conc",
+     "label": "c.conc",
+     "type": "check",
+     "width": 0.3
+    },
+    {
+     "key": "ritual",
+     "label": "c.ritual",
+     "type": "check",
+     "width": 0.3
+    },
+    {
+     "key": "mat",
+     "label": "c.mat",
+     "type": "check",
+     "width": 0.3
+    },
+    {
+     "key": "notes",
+     "label": "c.notes",
+     "roll": "{}",
+     "width": 2
+    }
+   ]
+  },
+  "equipment": {
+   "type": "list",
+   "label": "f.equipment",
+   "columns": [
+    {
+     "key": "name",
+     "label": "c.name",
+     "width": 3
+    },
+    {
+     "key": "qty",
+     "label": "c.qty",
+     "type": "number",
+     "width": 0.5
+    },
+    {
+     "key": "notes",
+     "label": "c.notes",
+     "width": 2
+    }
+   ]
+  },
+  "cp": {
+   "type": "number",
+   "label": "coin.cp",
+   "default": 0,
+   "min": 0
+  },
+  "sp": {
+   "type": "number",
+   "label": "coin.sp",
+   "default": 0,
+   "min": 0
+  },
+  "ep": {
+   "type": "number",
+   "label": "coin.ep",
+   "default": 0,
+   "min": 0
+  },
+  "gp": {
+   "type": "number",
+   "label": "coin.gp",
+   "default": 0,
+   "min": 0
+  },
+  "pp": {
+   "type": "number",
+   "label": "coin.pp",
+   "default": 0,
+   "min": 0
+  },
+  "attune1": {
+   "type": "text",
+   "label": "f.attune1"
+  },
+  "attune2": {
+   "type": "text",
+   "label": "f.attune2"
+  },
+  "attune3": {
+   "type": "text",
+   "label": "f.attune3"
+  },
+  "alignment": {
+   "type": "text",
+   "label": "f.alignment"
+  },
+  "appearance": {
+   "type": "textarea",
+   "label": "f.appearance"
+  },
+  "backstory": {
+   "type": "textarea",
+   "label": "f.backstory"
+  },
+  "notes": {
+   "type": "textarea",
+   "label": "f.notes"
+  }
+ },
+ "header": [
+  {
+   "type": "fields",
+   "items": [
+    {
+     "field": "name",
+     "w": 2
+    },
+    "class",
+    "subclass",
+    {
+     "field": "level",
+     "w": 0.5
+    },
+    {
+     "field": "species",
+     "w": 1.5
+    },
+    "background",
+    {
+     "field": "xp",
+     "w": 0.8
+    },
+    {
+     "field": "inspiration",
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "items": [
+    {
+     "label": "f.ac",
+     "fields": [
+      "ac",
+      "shield"
+     ]
+    },
+    {
+     "label": "f.hp",
+     "fields": [
+      "hp",
+      {
+       "field": "hpMax",
+       "prefix": "/"
+      },
+      "hpTemp"
+     ],
+     "w": 2
+    },
+    {
+     "label": "s.hitDice",
+     "fields": [
+      "hdSpent",
+      "hitDie"
+     ],
+     "stack": true
+    },
+    {
+     "label": "s.death",
+     "fields": [
+      "deathOk",
+      "deathKo"
+     ],
+     "stack": true
+    },
+    {
+     "label": "s.init",
+     "value": "@init",
+     "signed": true,
+     "roll": "1d20+@init"
+    },
+    {
+     "label": "f.speed",
+     "fields": [
+      "speed"
+     ]
+    },
+    {
+     "label": "f.size",
+     "fields": [
+      "size"
+     ]
+    },
+    {
+     "label": "s.passive",
+     "value": "@passive"
+    },
+    {
+     "label": "s.pb",
+     "value": "@pb",
+     "signed": true
+    },
+    {
+     "label": "f.exhaustion",
+     "fields": [
+      "exhaustion"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "fields",
+   "items": [
+    "conditions"
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "label": "tab.abilities",
+   "blocks": [
+    {
+     "type": "abilities",
+     "items": [
+      {
+       "label": "abil.str",
+       "score": "str",
+       "mod": "strMod",
+       "roll": "1d20+@strMod",
+       "rollLabel": "roll.check.str",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "strSaveProf",
+         "value": "@strSave",
+         "roll": "1d20+@strSave",
+         "rollLabel": "roll.save.str"
+        },
+        {
+         "label": "skill.athletics",
+         "prof": "athleticsProf",
+         "value": "@athletics",
+         "roll": "1d20+@athletics"
+        }
+       ]
+      },
+      {
+       "label": "abil.dex",
+       "score": "dex",
+       "mod": "dexMod",
+       "roll": "1d20+@dexMod",
+       "rollLabel": "roll.check.dex",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "dexSaveProf",
+         "value": "@dexSave",
+         "roll": "1d20+@dexSave",
+         "rollLabel": "roll.save.dex"
+        },
+        {
+         "label": "skill.acrobatics",
+         "prof": "acrobaticsProf",
+         "value": "@acrobatics",
+         "roll": "1d20+@acrobatics"
+        },
+        {
+         "label": "skill.sleightOfHand",
+         "prof": "sleightOfHandProf",
+         "value": "@sleightOfHand",
+         "roll": "1d20+@sleightOfHand"
+        },
+        {
+         "label": "skill.stealth",
+         "prof": "stealthProf",
+         "value": "@stealth",
+         "roll": "1d20+@stealth"
+        }
+       ]
+      },
+      {
+       "label": "abil.con",
+       "score": "con",
+       "mod": "conMod",
+       "roll": "1d20+@conMod",
+       "rollLabel": "roll.check.con",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "conSaveProf",
+         "value": "@conSave",
+         "roll": "1d20+@conSave",
+         "rollLabel": "roll.save.con"
+        }
+       ]
+      },
+      {
+       "label": "abil.int",
+       "score": "int",
+       "mod": "intMod",
+       "roll": "1d20+@intMod",
+       "rollLabel": "roll.check.int",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "intSaveProf",
+         "value": "@intSave",
+         "roll": "1d20+@intSave",
+         "rollLabel": "roll.save.int"
+        },
+        {
+         "label": "skill.arcana",
+         "prof": "arcanaProf",
+         "value": "@arcana",
+         "roll": "1d20+@arcana"
+        },
+        {
+         "label": "skill.history",
+         "prof": "historyProf",
+         "value": "@history",
+         "roll": "1d20+@history"
+        },
+        {
+         "label": "skill.investigation",
+         "prof": "investigationProf",
+         "value": "@investigation",
+         "roll": "1d20+@investigation"
+        },
+        {
+         "label": "skill.nature",
+         "prof": "natureProf",
+         "value": "@nature",
+         "roll": "1d20+@nature"
+        },
+        {
+         "label": "skill.religion",
+         "prof": "religionProf",
+         "value": "@religion",
+         "roll": "1d20+@religion"
+        }
+       ]
+      },
+      {
+       "label": "abil.wis",
+       "score": "wis",
+       "mod": "wisMod",
+       "roll": "1d20+@wisMod",
+       "rollLabel": "roll.check.wis",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "wisSaveProf",
+         "value": "@wisSave",
+         "roll": "1d20+@wisSave",
+         "rollLabel": "roll.save.wis"
+        },
+        {
+         "label": "skill.animalHandling",
+         "prof": "animalHandlingProf",
+         "value": "@animalHandling",
+         "roll": "1d20+@animalHandling"
+        },
+        {
+         "label": "skill.insight",
+         "prof": "insightProf",
+         "value": "@insight",
+         "roll": "1d20+@insight"
+        },
+        {
+         "label": "skill.medicine",
+         "prof": "medicineProf",
+         "value": "@medicine",
+         "roll": "1d20+@medicine"
+        },
+        {
+         "label": "skill.perception",
+         "prof": "perceptionProf",
+         "value": "@perception",
+         "roll": "1d20+@perception"
+        },
+        {
+         "label": "skill.survival",
+         "prof": "survivalProf",
+         "value": "@survival",
+         "roll": "1d20+@survival"
+        }
+       ]
+      },
+      {
+       "label": "abil.cha",
+       "score": "cha",
+       "mod": "chaMod",
+       "roll": "1d20+@chaMod",
+       "rollLabel": "roll.check.cha",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "chaSaveProf",
+         "value": "@chaSave",
+         "roll": "1d20+@chaSave",
+         "rollLabel": "roll.save.cha"
+        },
+        {
+         "label": "skill.deception",
+         "prof": "deceptionProf",
+         "value": "@deception",
+         "roll": "1d20+@deception"
+        },
+        {
+         "label": "skill.intimidation",
+         "prof": "intimidationProf",
+         "value": "@intimidation",
+         "roll": "1d20+@intimidation"
+        },
+        {
+         "label": "skill.performance",
+         "prof": "performanceProf",
+         "value": "@performance",
+         "roll": "1d20+@performance"
+        },
+        {
+         "label": "skill.persuasion",
+         "prof": "persuasionProf",
+         "value": "@persuasion",
+         "roll": "1d20+@persuasion"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "note.prof"
+    },
+    {
+     "type": "fields",
+     "title": "t.training",
+     "items": [
+      {
+       "field": "armorLight",
+       "w": 0.6
+      },
+      {
+       "field": "armorMedium",
+       "w": 0.6
+      },
+      {
+       "field": "armorHeavy",
+       "w": 0.6
+      },
+      {
+       "field": "armorShields",
+       "w": 0.6
+      },
+      {
+       "field": "weaponProfs",
+       "w": 3
+      },
+      {
+       "field": "toolProfs",
+       "w": 3
+      },
+      {
+       "field": "languages",
+       "w": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "tab.actions",
+   "blocks": [
+    {
+     "type": "list",
+     "field": "weapons"
+    },
+    {
+     "type": "note",
+     "text": "note.weapons"
+    }
+   ]
+  },
+  {
+   "label": "tab.features",
+   "blocks": [
+    {
+     "type": "grid",
+     "blocks": [
+      {
+       "type": "fields",
+       "items": [
+        "classFeatures"
+       ]
+      },
+      {
+       "type": "fields",
+       "items": [
+        "speciesTraits"
+       ]
+      },
+      {
+       "type": "fields",
+       "items": [
+        "feats"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "field": "initBonus",
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "tab.spells",
+   "blocks": [
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "f.castAb",
+       "fields": [
+        "castAb"
+       ],
+       "w": 1.5
+      },
+      {
+       "label": "s.castMod",
+       "value": "@castMod",
+       "signed": true
+      },
+      {
+       "label": "s.spellDC",
+       "value": "@spellDC"
+      },
+      {
+       "label": "s.spellAtk",
+       "value": "@spellAtk",
+       "signed": true,
+       "roll": "1d20+@spellAtk"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "title": "t.slots",
+     "items": [
+      {
+       "label": "slot.1",
+       "fields": [
+        {
+         "field": "slots1Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots1",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.2",
+       "fields": [
+        {
+         "field": "slots2Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots2",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.3",
+       "fields": [
+        {
+         "field": "slots3Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots3",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.4",
+       "fields": [
+        {
+         "field": "slots4Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots4",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.5",
+       "fields": [
+        {
+         "field": "slots5Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots5",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.6",
+       "fields": [
+        {
+         "field": "slots6Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots6",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.7",
+       "fields": [
+        {
+         "field": "slots7Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots7",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.8",
+       "fields": [
+        {
+         "field": "slots8Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots8",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      },
+      {
+       "label": "slot.9",
+       "fields": [
+        {
+         "field": "slots9Max",
+         "prefix": ""
+        },
+        {
+         "field": "slots9",
+         "prefix": ""
+        }
+       ],
+       "stack": true
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "field": "spells"
+    },
+    {
+     "type": "note",
+     "text": "note.spells"
+    }
+   ]
+  },
+  {
+   "label": "tab.equipment",
+   "blocks": [
+    {
+     "type": "grid",
+     "blocks": [
+      {
+       "type": "list",
+       "field": "equipment"
+      },
+      {
+       "type": "column",
+       "blocks": [
+        {
+         "type": "fields",
+         "title": "t.coins",
+         "items": [
+          "cp",
+          "sp",
+          "ep",
+          "gp",
+          "pp"
+         ]
+        },
+        {
+         "type": "fields",
+         "title": "t.attune",
+         "items": [
+          {
+           "field": "attune1",
+           "w": 3
+          },
+          {
+           "field": "attune2",
+           "w": 3
+          },
+          {
+           "field": "attune3",
+           "w": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "tab.character",
+   "blocks": [
+    {
+     "type": "grid",
+     "blocks": [
+      {
+       "type": "fields",
+       "items": [
+        {
+         "field": "alignment",
+         "w": 3
+        },
+        {
+         "field": "appearance",
+         "w": 3
+        }
+       ]
+      },
+      {
+       "type": "fields",
+       "items": [
+        "backstory"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      "notes"
+     ]
+    }
+   ]
+  }
+ ]
+}

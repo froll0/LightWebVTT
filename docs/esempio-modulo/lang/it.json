@@ -1,0 +1,10 @@
+{
+  "k.eroe": "Eroe",
+  "f.nome": "Nome", "f.forza": "Forza", "f.astuzia": "Astuzia",
+  "f.pf": "Punti ferita", "f.pfMax": "Punti ferita massimi",
+  "f.esperto": "Esperto", "f.ferite": "Ferite gravi", "f.armi": "Armi", "f.note": "Note",
+  "c.nome": "Nome", "c.danni": "Danni",
+  "s.bonus": "Bonus", "r.prova": "Prova di forza",
+  "t.scheda": "Scheda", "t.note": "Note",
+  "n.aiuto": "Clicca il bonus o i danni di un'arma per tirare."
+}

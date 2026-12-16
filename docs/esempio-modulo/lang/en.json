@@ -1,0 +1,10 @@
+{
+  "k.eroe": "Hero",
+  "f.nome": "Name", "f.forza": "Might", "f.astuzia": "Wits",
+  "f.pf": "Hit points", "f.pfMax": "Max hit points",
+  "f.esperto": "Expert", "f.ferite": "Serious wounds", "f.armi": "Weapons", "f.note": "Notes",
+  "c.nome": "Name", "c.danni": "Damage",
+  "s.bonus": "Bonus", "r.prova": "Might test",
+  "t.scheda": "Sheet", "t.note": "Notes",
+  "n.aiuto": "Click the bonus or a weapon's damage to roll."
+}

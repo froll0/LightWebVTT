@@ -1,0 +1,16 @@
+{
+ "id": "srd52",
+ "name": { "it": "SRD 5.2", "en": "SRD 5.2" },
+ "description": {
+  "it": "Quinta edizione 2024 (System Reference Document 5.2.1): schede del personaggio e del mostro.",
+  "en": "Fifth edition 2024 (System Reference Document 5.2.1): character and monster sheets."
+ },
+ "version": "0.2.0",
+ "lvtt": ">=0.2.0",
+ "authors": ["LightWebVTT"],
+ "license": "CC-BY-4.0",
+ "attribution": "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "languages": ["it", "en"],
+ "homepage": "https://github.com/froll0/LightWebVTT",
+ "sheets": { "character": "sheets/character.json", "monster": "sheets/monster.json" }
+}

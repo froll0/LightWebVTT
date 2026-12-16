@@ -22,51 +22,54 @@ const UI = (() => {
     save();
   }
 
+  // Prepara un elemento flottante: posizione salvata, trascinamento, pulsanti della finestra.
+  function setupFloat(el) {
+    const s = layout[el.id];
+    if (s) {
+      if (el.classList.contains('bar')) el.classList.toggle('vertical', !!s.v);
+      if (el.classList.contains('win') && s.hidden != null) el.hidden = s.hidden;
+      if (s.w) { el.style.width = s.w + 'px'; el.style.height = s.h + 'px'; }
+      requestAnimationFrame(() => place(el, s.x, s.y));
+    }
+    el.addEventListener('pointerdown', () => { el.style.zIndex = ++z; });
+    el.querySelectorAll('.grip, .win-head b').forEach(h => h.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      el.classList.add('dragging');
+      const move = ev => place(el, ev.clientX - dx, ev.clientY - dy);
+      const up = () => {
+        el.classList.remove('dragging');
+        removeEventListener('pointermove', move);
+        removeEventListener('pointerup', up);
+        remember(el);
+      };
+      addEventListener('pointermove', move);
+      addEventListener('pointerup', up);
+    }));
+    if (el.classList.contains('bar')) {
+      el.querySelector('.grip').addEventListener('dblclick', () => {
+        el.classList.toggle('vertical');
+        requestAnimationFrame(() => { const r = el.getBoundingClientRect(); place(el, r.left, r.top); remember(el); });
+      });
+    }
+    if (el.classList.contains('win')) {
+      el.querySelector('[data-close]').onclick = () => showWin(el, false);
+      el.querySelector('[data-min]').onclick = () => el.classList.toggle('min');
+      el.querySelector('.win-head b').ondblclick = () => el.classList.toggle('min');
+      let t;
+      new ResizeObserver(() => {
+        clearTimeout(t);
+        t = setTimeout(() => { if (!el.hidden && !el.classList.contains('min')) remember(el); }, 300);
+      }).observe(el);
+    }
+  }
+
   // Rende trascinabili barre e finestre e ripristina la disposizione salvata.
   function initFloats(key) {
     layoutKey = key;
     try { layout = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { layout = {}; }
-    document.querySelectorAll('.float').forEach(el => {
-      const s = layout[el.id];
-      if (s) {
-        if (el.classList.contains('bar')) el.classList.toggle('vertical', !!s.v);
-        if (el.classList.contains('win') && s.hidden != null) el.hidden = s.hidden;
-        if (s.w) { el.style.width = s.w + 'px'; el.style.height = s.h + 'px'; }
-        requestAnimationFrame(() => place(el, s.x, s.y));
-      }
-      el.addEventListener('pointerdown', () => { el.style.zIndex = ++z; });
-      el.querySelectorAll('.grip, .win-head b').forEach(h => h.addEventListener('pointerdown', e => {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-        el.classList.add('dragging');
-        const move = ev => place(el, ev.clientX - dx, ev.clientY - dy);
-        const up = () => {
-          el.classList.remove('dragging');
-          removeEventListener('pointermove', move);
-          removeEventListener('pointerup', up);
-          remember(el);
-        };
-        addEventListener('pointermove', move);
-        addEventListener('pointerup', up);
-      }));
-      if (el.classList.contains('bar')) {
-        el.querySelector('.grip').addEventListener('dblclick', () => {
-          el.classList.toggle('vertical');
-          requestAnimationFrame(() => { const r = el.getBoundingClientRect(); place(el, r.left, r.top); remember(el); });
-        });
-      }
-      if (el.classList.contains('win')) {
-        el.querySelector('[data-close]').onclick = () => showWin(el, false);
-        el.querySelector('[data-min]').onclick = () => el.classList.toggle('min');
-        el.querySelector('.win-head b').ondblclick = () => el.classList.toggle('min');
-        let t;
-        new ResizeObserver(() => {
-          clearTimeout(t);
-          t = setTimeout(() => { if (!el.hidden && !el.classList.contains('min')) remember(el); }, 300);
-        }).observe(el);
-      }
-    });
+    document.querySelectorAll('.float').forEach(setupFloat);
     document.querySelectorAll('[data-win]').forEach(b => {
       const win = document.getElementById(b.dataset.win);
       b.classList.toggle('on', !win.hidden);
@@ -164,5 +167,10 @@ const UI = (() => {
     hintT = setTimeout(() => { hint.style.opacity = 0; }, 4000);
   }
 
-  return { initFloats, showWin, onWin, resetLayout, openMenu, closeMenu, dialog, toast, showHint, place };
+  // finestre create dopo l'avvio (es. le schede)
+  const addFloat = setupFloat;
+  const raise = el => { el.style.zIndex = ++z; };
+  const wasOpen = id => layout[id] ? layout[id].hidden === false : false;
+
+  return { initFloats, addFloat, raise, wasOpen, showWin, onWin, resetLayout, openMenu, closeMenu, dialog, toast, showHint, place };
 })();

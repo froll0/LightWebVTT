@@ -1,6 +1,12 @@
-# Moduli: progettazione (bozza)
+# Moduli: progettazione
 
-> Stato: **proposta da approvare**. Niente di questo è ancora sviluppato.
+> Stato: **approvata, in sviluppo**. La versione 0.2 contiene il motore dei
+> moduli, le schede e il modulo SRD 5.2 con le schede di personaggio e
+> mostro. Il riferimento di quello che funziona oggi, per chi crea un
+> modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
+> pagina e quella differiscono, vale quella. Compendio, pagina dei moduli
+> del server e store arriveranno con le versioni successive.
+>
 > Le schermate sono nel mockup: `mockup/tavolo.html` (finestre Scheda e
 > Compendio), `mockup/home.html` (scelta del sistema), `mockup/admin.html`
 > (moduli del server), `mockup/store.html` (sito dello store).
@@ -117,6 +123,12 @@ Regole:
   licenza lo richiede (CC-BY lo richiede).
 
 ### 3.2 Schede
+
+> Questa è la proposta iniziale. Nello sviluppo alcuni nomi sono cambiati
+> (per esempio `resource` è diventato un campo `number` per il valore più
+> uno per il massimo, i pallini da segnare sono il tipo di campo `track`,
+> le competenze il tipo `prof`): la sintassi definitiva è in
+> [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md).
 
 Una scheda è un elenco di **campi** e una **disposizione** in schede
 (tab). I campi possono essere valori inseriti a mano o **calcolati** da
@@ -322,7 +334,11 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
 
 ## 8. Documentazione per chi sviluppa moduli
 
-Da scrivere insieme al codice, in `docs/SVILUPPARE-MODULI.md`:
+Scritta insieme al codice: [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md),
+con un modulo di esempio in [`esempio-modulo`](esempio-modulo). Oggi copre
+i punti 1, 2 (schede) e 5; il compendio, la pubblicazione nello store e
+l'opzione `-dev-module` arriveranno con le versioni successive. Contenuto
+previsto:
 
 1. un modulo minimo funzionante in 5 minuti (una scheda con 3 campi);
 2. riferimento completo di manifesto, campi, formule, blocchi, compendio;
@@ -341,7 +357,7 @@ Da scrivere insieme al codice, in `docs/SVILUPPARE-MODULI.md`:
 
 ## 10. Piano di lavoro proposto
 
-1. **v0.2** Motore dei moduli: manifesto, schede dichiarative, formule,
+1. ~~**v0.2**~~ (fatto) Motore dei moduli: manifesto, schede dichiarative, formule,
    finestra Scheda, schede collegate ai token, campo "Sistema di gioco".
 2. **v0.3** Compendio: indice e ricerca lato server, finestra Compendio,
    mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2 incluso

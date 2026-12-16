@@ -63,7 +63,9 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 
 **Prima versione (MVP)**: partite, scene, mappa con griglia, token con PF, movimento sincronizzato, nebbia di guerra a rettangoli, righello, disegno, ping, chat, dadi, persistenza, link d'invito.
 
-**Esplicitamente escluso** (per restare leggeri): schede personaggio di un sistema specifico, illuminazione dinamica/linea di vista, audio/video, plugin, account utente. LightWebVTT è agnostico rispetto al sistema di gioco.
+**Moduli** (dalla 0.2): le schede di un sistema di gioco arrivano da un modulo, una cartella di file JSON senza codice; il tavolo resta agnostico. Vedi [MODULI.md](MODULI.md) e [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md).
+
+**Esplicitamente escluso** (per restare leggeri): illuminazione dinamica/linea di vista, audio/video, codice nei moduli, account utente.
 
 **Possibili aggiunte future**: iniziativa/turni, note condivise, esportazione/importazione partita.
 
@@ -92,9 +94,12 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | `game.go` | Modello dei dati, azioni con i controlli dei permessi, vista filtrata per ogni giocatore. |
 | `store.go` | Partite in memoria, salvataggio su disco, invio degli aggiornamenti ai client. |
 | `dice.go` | Interprete e lancio dei dadi. |
+| `module.go` | Caricamento e controllo dei moduli: manifesto, schede, formule, tiri, valori. |
+| `modules/srd52/` | Il modulo SRD 5.2, incluso nell'eseguibile. |
 | `web/` | Interfaccia: `index.html` (Home), `table.html` (Tavolo), `css/app.css`, `js/`. |
 | `web/js/i18n.js` | Tutti i testi in italiano e inglese. |
-| `lvtt_test.go`, `test/e2e.js` | Test del server e test nel browser. |
+| `web/js/sheet.js` | Finestre delle schede: disegno dei blocchi, formule, tiri. |
+| `lvtt_test.go`, `module_test.go`, `test/e2e.js`, `test/e2e-sheets.js` | Test del server e test nel browser. |
 
 ### Scelte
 
@@ -111,7 +116,8 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | | |
 |---|---|
 | Eseguibile del server | ~6 MB, nessuna dipendenza |
-| Codice scaricato dal browser | ~87 KB non compressi, nessuna libreria |
+| Codice scaricato dal browser | ~34 KB compressi (118 KB non compressi), nessuna libreria |
+| Schede del modulo SRD 5.2 | ~6 KB compressi, solo nelle partite che lo usano |
 | Memoria del server | circa 10 MB più le partite aperte |
 
 ## 5. Modello dati
@@ -136,11 +142,16 @@ Un file per partita, `dati/games/<CODICE>.json` (campi principali):
   }],
   "chat": [{ "id": "m7", "time": 1765880000, "authorId": "p3", "author": "Arianna", "color": "#5cb85c",
              "roll": { "expr": "1d20+4", "label": "Percezione", "total": 17, "parts": [] }, "secret": false }],
+  "system": "srd52",
+  "sheets": [{ "id": "c11", "kind": "character", "name": "Arianna", "owner": "p3", "access": "private",
+               "values": { "name": "Arianna", "dex": 17, "level": 3, "stealthProf": 2 } }],
   "nextId": 12
 }
 ```
 
 `fog.cells` è una stringa di `0` e `1` lunga `cols × rows` (`1` = coperto). La chat conserva gli ultimi 300 messaggi.
+
+`system` è l'id del modulo scelto alla creazione (vuoto: nessuno). Una scheda conserva solo i valori scritti, non quelli calcolati. Un token collegato a una scheda ha `"sheet": "c11"`. Se il modulo manca, la partita si apre senza schede e i dati restano nel file.
 
 ## 6. Azioni
 
@@ -155,15 +166,21 @@ Ogni azione è un `POST /api/games/{codice}/act` con le intestazioni `X-Player` 
 | `game.rename` | master | `name` |
 | `scene.add` / `scene.switch` / `scene.rename` / `scene.delete` | master | `id`, `name` |
 | `scene.map` | master | `map` (vedi modello dati) |
-| `token.add` | master | `name`, `color`, `image`, `x`, `y`, `size`, `hp`, `hpMax`, `owner`, `hidden` |
+| `token.add` | master | `name`, `color`, `image`, `x`, `y`, `size`, `hp`, `hpMax`, `owner`, `hidden`, `sheet` |
 | `token.update` | master; il proprietario solo `x`, `y`, `hp` | `id` più i campi da cambiare |
 | `token.delete` | master | `id` |
 | `fog.toggle` / `fog.all` / `fog.rect` | master | `on`; `cover`; `x`, `y`, `w`, `h`, `cover` |
 | `draw.add` | tutti | `points`, `width` |
 | `draw.delete` | autore o master | `id` |
 | `draw.clear` | tutti (il master cancella tutto, gli altri i propri) | |
+| `sheet.add` | master; i giocatori per i tipi con `players: true` (al massimo 10 schede a testa) | `kind`, `name`, `owner`, `token` |
+| `sheet.update` | chi può modificarla | `id`, `values` (campo → valore; `null` torna al predefinito) |
+| `sheet.set` | master | `id`, `owner`, `access` (`private`, `read`, `edit`) |
+| `sheet.delete` | proprietario o master | `id` |
 
-Eventi inviati su `/events`: `state` (vista della scena), `chat-history`, `chat`, `ping`, `kicked`.
+Eventi inviati su `/events`: `state` (vista della scena, con l'indice delle schede visibili), `chat-history`, `chat`, `ping`, `kicked`, `sheets` (tutte le schede visibili, all'ingresso), `sheet` (una scheda cambiata), `sheet-gone` (una scheda eliminata o non più visibile).
+
+I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (schede e testi, con ETag).
 
 ## 7. Decisioni prese
 
@@ -181,6 +198,9 @@ Eventi inviati su `/events`: `state` (vista della scena), `chat-history`, `chat`
 5. ~~Nebbia, righello, disegno, ping.~~
 6. ~~Guide di installazione e d'uso.~~
 7. ~~Prima versione pubblicata (0.1.0).~~
-8. **Moduli** (sistemi di gioco: schede, compendio, store gratuito): in progettazione, vedi [MODULI.md](MODULI.md).
+8. **Moduli** (sistemi di gioco), vedi [MODULI.md](MODULI.md):
+   - ~~v0.2 motore dei moduli e schede, modulo SRD 5.2 con le schede di personaggio e mostro;~~
+   - v0.3 compendio e contenuti completi dell'SRD 5.2;
+   - v0.4 moduli del server, store gratuito.
 
 **Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.

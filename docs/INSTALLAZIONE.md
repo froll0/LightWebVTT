@@ -142,7 +142,7 @@ Ogni opzione si può dare come parametro o come variabile d'ambiente.
 | Parametro | Variabile d'ambiente | Predefinito | A cosa serve |
 |---|---|---|---|
 | `-addr` | `LVTT_ADDR` | `:8080` | Indirizzo e porta. `:9000` per usare la porta 9000; `127.0.0.1:8080` per accettare solo connessioni dallo stesso PC. |
-| `-data` | `LVTT_DATA` | `data` | Cartella in cui salvare partite e immagini. |
+| `-data` | `LVTT_DATA` | `data` | Cartella in cui salvare partite, immagini e moduli. |
 | `-create-password` | `LVTT_CREATE_PASSWORD` | vuota | Se impostata, solo chi la conosce può **creare** nuove partite. Utile su un server raggiungibile da Internet. |
 | `-max-upload-mb` | `LVTT_MAX_UPLOAD_MB` | `25` | Dimensione massima di un'immagine caricata, in MB. |
 | `-version` | | | Mostra la versione ed esce. |
@@ -154,6 +154,16 @@ Esempio:
 ```
 
 Su Windows, per dare delle opzioni crea nella stessa cartella un file `avvia.bat` con dentro, per esempio, `lightwebvtt.exe -addr :9000`, e avvia quello.
+
+### Installare un modulo
+
+Un **modulo** aggiunge le schede di un sistema di gioco. LightWebVTT include già il modulo **SRD 5.2** (la quinta edizione 2024 del gioco di ruolo più diffuso). Per aggiungerne un altro:
+
+1. spegni il server;
+2. copia la cartella del modulo dentro `data/modules/` (per esempio `data/modules/mio-sistema/module.json`);
+3. riaccendi il server: nel terminale compare `modulo mio-sistema 1.0.0 (…)`, oppure il motivo per cui non è stato caricato.
+
+Da quel momento il modulo si può scegliere in **Sistema di gioco** quando si crea una partita. Per crearne uno vedi [Sviluppare un modulo](SVILUPPARE-MODULI.md).
 
 ## 6. Docker
 
@@ -216,7 +226,8 @@ Per vedere i messaggi del server: `journalctl -u lightwebvtt -f`.
 **Backup**: copia la cartella `data`. Contiene:
 
 - `data/games/` un file `.json` per ogni partita (il nome è il codice della partita);
-- `data/img/` le immagini caricate.
+- `data/img/` le immagini caricate;
+- `data/modules/` i moduli dei sistemi di gioco installati a mano (il modulo SRD 5.2 è già dentro il programma e non compare qui).
 
 Si può copiare anche a server acceso: ogni salvataggio scrive prima un file temporaneo e poi lo sostituisce, quindi un file di partita non resta mai scritto a metà.
 

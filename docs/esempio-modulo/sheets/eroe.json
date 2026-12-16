@@ -1,0 +1,42 @@
+{
+  "label": "k.eroe",
+  "title": "nome",
+  "players": true,
+  "token": { "name": "nome", "hp": "pf", "hpMax": "pfMax" },
+  "fields": {
+    "nome":     { "type": "text", "label": "f.nome" },
+    "forza":    { "type": "number", "label": "f.forza", "default": 2, "min": 0, "max": 6 },
+    "astuzia":  { "type": "number", "label": "f.astuzia", "default": 2, "min": 0, "max": 6 },
+    "pf":       { "type": "number", "label": "f.pf", "default": 10 },
+    "pfMax":    { "type": "number", "label": "f.pfMax", "default": 10 },
+    "esperto":  { "type": "prof", "label": "f.esperto" },
+    "bonus":    { "calc": "@forza + @esperto * 2", "signed": true },
+    "ferite":   { "type": "track", "label": "f.ferite", "max": 3 },
+    "armi":     { "type": "list", "label": "f.armi", "columns": [
+      { "key": "nome", "label": "c.nome", "width": 3 },
+      { "key": "danni", "label": "c.danni", "roll": "{}", "width": 2 }
+    ] },
+    "note":     { "type": "textarea", "label": "f.note" }
+  },
+  "header": [
+    { "type": "fields", "items": ["nome"] },
+    { "type": "stats", "items": [
+      { "label": "f.pf", "fields": ["pf", { "field": "pfMax", "prefix": "/" }], "w": 2 },
+      { "label": "s.bonus", "value": "@bonus", "signed": true, "roll": "2d6+@bonus" },
+      { "label": "f.ferite", "fields": ["ferite"] }
+    ] }
+  ],
+  "tabs": [
+    { "label": "t.scheda", "blocks": [
+      { "type": "rows", "title": "f.forza", "rows": [
+        { "label": "r.prova", "prof": "esperto", "value": "@bonus", "roll": "2d6+@bonus" }
+      ] },
+      { "type": "fields", "items": ["forza", "astuzia"] },
+      { "type": "list", "field": "armi" }
+    ] },
+    { "label": "t.note", "blocks": [
+      { "type": "fields", "items": ["note"] },
+      { "type": "note", "text": "n.aiuto" }
+    ] }
+  ]
+}

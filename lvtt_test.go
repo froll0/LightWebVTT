@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -60,7 +61,7 @@ func TestParseRoll(t *testing.T) {
 }
 
 func TestPermissionsAndVisibility(t *testing.T) {
-	g, gm := NewGame("BAKO-1234", "Prova", "segreta", "Mara")
+	g, gm := NewGame("BAKO-1234", "Prova", "segreta", "Mara", nil)
 	if !g.CheckPassword("segreta") || g.CheckPassword("altra") {
 		t.Fatal("password check")
 	}
@@ -186,7 +187,7 @@ func TestHTTPFlow(t *testing.T) {
 	dir := t.TempDir()
 	web := fstest.MapFS{"index.html": {Data: []byte("home")}, "table.html": {Data: []byte("table")}}
 	newServer := func() (*Store, *httptest.Server) {
-		st, err := NewStore(dir)
+		st, err := NewStore(dir, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -334,4 +335,53 @@ func TestHTTPFlow(t *testing.T) {
 			t.Fatalf("state after restart: %d tokens, %d messages", len(g.Active().Tokens), len(g.Chat))
 		}
 	})
+}
+
+// TestGzip: il codice del client viaggia compresso, ma solo a chi lo accetta, e un 304 resta senza corpo.
+func TestGzip(t *testing.T) {
+	js := strings.Repeat("console.log('LightWebVTT');\n", 200)
+	web := fstest.MapFS{"index.html": {Data: []byte("home")}, "js/app.js": {Data: []byte(js), ModTime: time.Unix(1e9, 0)}}
+	st, err := NewStore(t.TempDir(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ts := httptest.NewServer((&Server{store: st, web: web, maxUpload: 1 << 20}).Routes())
+	defer ts.Close()
+	get := func(enc, etag string) *http.Response {
+		req, _ := http.NewRequest("GET", ts.URL+"/js/app.js", nil)
+		req.Header.Set("Accept-Encoding", enc) // impostandolo a mano, il client non decomprime da solo
+		if etag != "" {
+			req.Header.Set("If-Modified-Since", etag)
+		}
+		res, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return res
+	}
+	res := get("gzip, br", "")
+	if res.Header.Get("Content-Encoding") != "gzip" {
+		t.Fatalf("atteso gzip, avuto %q", res.Header.Get("Content-Encoding"))
+	}
+	zr, err := gzip.NewReader(res.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(zr)
+	res.Body.Close()
+	if string(body) != js {
+		t.Fatal("contenuto decompresso diverso")
+	}
+	res = get("identity", "")
+	body, _ = io.ReadAll(res.Body)
+	res.Body.Close()
+	if res.Header.Get("Content-Encoding") != "" || string(body) != js {
+		t.Fatal("senza gzip il file deve arrivare così com'è")
+	}
+	res = get("gzip", time.Now().UTC().Format(http.TimeFormat))
+	body, _ = io.ReadAll(res.Body)
+	res.Body.Close()
+	if res.StatusCode != http.StatusNotModified || len(body) != 0 || res.Header.Get("Content-Encoding") != "" {
+		t.Fatalf("304 atteso senza corpo: %d %d %q", res.StatusCode, len(body), res.Header.Get("Content-Encoding"))
+	}
 }

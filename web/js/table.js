@@ -54,6 +54,9 @@
       es.addEventListener('chat', e => addMessage(JSON.parse(e.data)));
       es.addEventListener('ping', e => showPing(JSON.parse(e.data)));
       es.addEventListener('kicked', () => leave(t('table.kicked')));
+      es.addEventListener('sheets', e => SHEETS.setAll(JSON.parse(e.data)));
+      es.addEventListener('sheet', e => SHEETS.set(JSON.parse(e.data)));
+      es.addEventListener('sheet-gone', e => SHEETS.remove(JSON.parse(e.data)));
     }
     function leave(msg) {
       es?.close();
@@ -81,6 +84,8 @@
       $('#people').innerHTML = players().map(p =>
         `<i style="background:${esc(p.color)};color:${ink(p.color)}" class="${p.online ? '' : 'off'}" title="${esc(p.name)}${p.gm ? ' (' + t('role.gm') + ')' : ''}${p.online ? '' : ' · offline'}">${esc(initials(p.name))}</i>`).join('');
       if (v.gm) renderScenePanel();
+      $('#btn-sheets').hidden = !v.system;
+      SHEETS.state(v);
       if (fittedScene !== S.id) { fittedScene = S.id; fit(); }
       if (drag && drag.mode === 'token') pendingRender = true;
       else render();
@@ -391,6 +396,7 @@
         `<div class="row"><b style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(tk.name)}</b><small style="color:var(--muted)">${own ? esc(own.name) : t('token.npc')}</small></div>` +
         (showHP ? `<div class="row" style="margin-top:8px">${t('token.hp')} <div class="hp"><b style="width:${Math.max(0, Math.min(100, 100 * tk.hp / tk.hpMax))}%"></b></div>` +
           (editHP ? `<input id="pop-hp" value="${tk.hp}" inputmode="numeric" title="${t('token.hpHelp')}"> / ${tk.hpMax}` : `${tk.hp}/${tk.hpMax}`) + `</div>` : '') +
+        sheetActs(tk) +
         (isGM() ? `<div class="acts"><button data-a="edit">${t('token.edit')}</button><button data-a="hide">${t(tk.hidden ? 'token.show' : 'token.hide')}</button><button data-a="del" class="danger">${t('token.delete')}</button></div>` : '');
       pop.hidden = false;
       pop.style.left = Math.min(e.clientX + 14, innerWidth - 220) + 'px';
@@ -408,11 +414,22 @@
       pop.onclick = ev => {
         const a = ev.target.dataset.a;
         if (a === 'edit') { closePop(); tokenDialog(tk); }
+        if (a === 'sheet') { closePop(); SHEETS.open(tk.sheet); }
+        if (a === 'newsheet') { closePop(); newSheet(ev.target.dataset.kind, tk); }
         if (a === 'hide') act('token.update', { id: tk.id, hidden: !tk.hidden }).then(closePop, () => {});
         if (a === 'del' && confirm(t('token.deleteConfirm', { name: tk.name }))) act('token.delete', { id: tk.id }).then(closePop, () => {});
       };
       renderTokens();
     }
+    // pulsanti della scheda nel popup del token: apri la scheda collegata, oppure creane una
+    function sheetActs(tk) {
+      if (!V.system || !SHEETS.ready()) return '';
+      if (tk.sheet && SHEETS.has(tk.sheet)) return `<div class="acts"><button data-a="sheet">${t('token.openSheet')}</button></div>`;
+      if (tk.sheet || !(isGM() || tk.owner === V.me)) return '';
+      const kinds = SHEETS.kinds().filter(k => isGM() || k.players);
+      return kinds.length ? `<div class="acts">${kinds.map(k => `<button data-a="newsheet" data-kind="${esc(k.kind)}">${esc(t('sheet.newFor', { kind: k.label }))}</button>`).join('')}</div>` : '';
+    }
+
     function closePop() {
       if (!selected && pop.hidden) return;
       selected = null;
@@ -462,6 +479,8 @@
         </div>
         <label>${t('token.owner')}</label>
         <select name="owner">${opt('', t('token.noOwner'), !tk.owner)}${players().filter(p => !p.gm).map(p => opt(p.id, p.name, p.id === tk.owner)).join('')}</select>
+        ${V.system && SHEETS.ready() ? `<label>${t('token.sheet')}</label>
+        <select name="sheet">${opt('', t('token.noSheet'), !tk.sheet)}${V.sheets.map(sh => opt(sh.id, sh.name, sh.id === tk.sheet)).join('')}</select>` : ''}
         <label>${t('token.image')}</label>
         <div class="row2"><button type="button" data-img>${t('token.upload')}</button><button type="button" data-noimg>${t('token.noImage')}</button></div>
         <p data-imgname>${image ? t('token.hasImage') : t('token.initials')}</p>
@@ -472,6 +491,7 @@
           name: f.name.value, color: f.color.value, size: +f.size.value, hp: parseInt(f.hp.value, 10) || 0,
           hpMax: parseInt(f.hpMax.value, 10) || 0, owner: f.owner.value, hidden: f.hidden.checked, image,
         };
+        if (f.sheet && f.sheet.value !== (tk.sheet || '')) data.sheet = f.sheet.value;
         if (isNew) return act('token.add', Object.assign(data, pos)).then(() => true, () => false);
         return act('token.update', Object.assign(data, { id: tk.id })).then(() => true, () => false);
       });
@@ -580,10 +600,38 @@
     };
     const newScene = () => textDialog(t('scene.new'), '', v => act('scene.add', { name: v }));
 
+    // ---------------- Schede (dal modulo della partita) ----------------
+    function sheetsMenu(anchor) {
+      if (!V?.system) return;
+      if (!SHEETS.ready()) return UI.toast(t('sheet.loading'));
+      const list = V.sheets.map(sh => ({
+        label: sh.name + (sh.owner === V.me ? '' : sh.owner && player(sh.owner) ? ' · ' + player(sh.owner).name : '') +
+          (isGM() || sh.owner === V.me || sh.access === 'edit' ? '' : ' · ' + t('sheet.readonly')),
+        act: () => SHEETS.open(sh.id),
+      }));
+      const kinds = SHEETS.kinds().filter(k => isGM() || k.players);
+      UI.openMenu(anchor, [
+        ...(list.length ? list : [{ label: t('sheet.none') }]),
+        ...(kinds.length ? [{ sep: true }] : []),
+        ...kinds.map(k => ({ label: t('sheet.new', { kind: k.label }), act: () => newSheet(k.kind) })),
+      ]);
+    }
+    function newSheet(kind, tk) {
+      const k = SHEETS.kinds().find(x => x.kind === kind);
+      textDialog(t('sheet.new', { kind: k ? k.label : kind }), tk ? tk.name : (isGM() ? '' : player(V.me)?.name || ''), name =>
+        act('sheet.add', { kind, name, token: tk ? tk.id : '' }).then(r => {
+          // la scheda arriva subito dopo con l'evento "sheet": la apriamo appena c'è
+          const tryOpen = (n = 0) => { if (!SHEETS.open(r.id) && n < 20) setTimeout(() => tryOpen(n + 1), 100); };
+          tryOpen();
+        }));
+    }
+    $('#btn-sheets').onclick = e => sheetsMenu(e.currentTarget);
+
     function setLang(l) {
       I18N.set(l);
       if (V) onState(V);
       renderChat();
+      SHEETS.relabel();
     }
 
     // ---------------- Finestra Scena (master) ----------------
@@ -695,10 +743,15 @@
       if (keys[k]) setTool(keys[k]);
       if (k === 'c') UI.showWin($('#win-chat'), $('#win-chat').hidden);
       if (k === 's' && isGM()) UI.showWin($('#win-scene'), $('#win-scene').hidden);
+      if (k === 'k') sheetsMenu($('#btn-sheets'));
       if (k === 'enter') { UI.showWin($('#win-chat'), true); $('#say-in').focus(); e.preventDefault(); }
     });
     addEventListener('keyup', e => { if (e.key === ' ') spaceDown = false; });
 
+    SHEETS.init({
+      act, me: () => V?.me, isGM, players,
+      roll: (expr, label) => act('chat', { text: `/r ${expr} # ${label}` }).catch(() => {}),
+    });
     I18N.apply();
     renderChat();
     connect();

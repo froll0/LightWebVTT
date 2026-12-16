@@ -47,11 +47,21 @@
       const c = await LVTT.api('/api/games', {
         name: $('#c-name').value, password: $('#c-pw').value, createPassword: $('#c-lock').value,
         scene: t('scene.first'),
+        system: $('#c-sys').value,
       });
       LVTT.remember(c);
       location.href = '/t/' + c.code;
     } catch (er) { showErr($('#c-err'), er); }
   };
+
+  // sistemi di gioco installati sul server
+  LVTT.api('/api/modules').then(list => {
+    const name = m => m.name[I18N.lang] || m.name.en || Object.values(m.name)[0] || m.id;
+    const sel = $('#c-sys');
+    sel.innerHTML = list.map(m => `<option value="${LVTT.esc(m.id)}">${LVTT.esc(name(m))}</option>`).join('') +
+      `<option value="">${LVTT.esc(t('create.noSystem'))}</option>`;
+    $('#c-sys-box').hidden = false;
+  }).catch(() => {});
 
   LVTT.api('/api/info').then(i => {
     $('#version').textContent = i.version;

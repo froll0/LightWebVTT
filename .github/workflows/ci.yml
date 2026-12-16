@@ -25,3 +25,4 @@ jobs:
           go run . -addr 127.0.0.1:8099 -data "$RUNNER_TEMP/lvtt" &
           sleep 3
           node test/e2e.js
+          node test/e2e-sheets.js

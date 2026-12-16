@@ -1,0 +1,11 @@
+{
+  "id": "esempio",
+  "name": { "it": "Esempio", "en": "Example" },
+  "description": { "it": "Un modulo minimo da copiare", "en": "A minimal module to copy" },
+  "version": "1.0.0",
+  "lvtt": ">=0.2.0",
+  "authors": ["Il tuo nome"],
+  "license": "CC0-1.0",
+  "languages": ["it", "en"],
+  "sheets": { "eroe": "sheets/eroe.json" }
+}

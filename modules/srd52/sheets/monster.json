@@ -1,0 +1,499 @@
+{
+ "label": "kind.monster",
+ "title": "name",
+ "players": false,
+ "token": {
+  "name": "name",
+  "hp": "hp",
+  "hpMax": "hpMax"
+ },
+ "fields": {
+  "name": {
+   "type": "text",
+   "label": "f.name"
+  },
+  "kind": {
+   "type": "text",
+   "label": "f.mkind",
+   "maxLen": 120
+  },
+  "ac": {
+   "type": "number",
+   "label": "f.ac",
+   "default": 10,
+   "min": 0
+  },
+  "initBonus": {
+   "type": "number",
+   "label": "f.initBonus",
+   "default": 0
+  },
+  "hp": {
+   "type": "number",
+   "label": "f.hp",
+   "default": 10
+  },
+  "hpMax": {
+   "type": "number",
+   "label": "f.hpMax",
+   "default": 10,
+   "min": 0
+  },
+  "hpRoll": {
+   "type": "text",
+   "label": "f.hpRoll",
+   "default": "2d8",
+   "maxLen": 30
+  },
+  "speed": {
+   "type": "text",
+   "label": "f.speed",
+   "maxLen": 60,
+   "default": "d.speed"
+  },
+  "pb": {
+   "type": "number",
+   "label": "s.pb",
+   "default": 2,
+   "min": 0,
+   "max": 10
+  },
+  "str": {
+   "type": "number",
+   "label": "abil.str",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "strMod": {
+   "calc": "floor((@str - 10) / 2)",
+   "signed": true
+  },
+  "strSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "strSave": {
+   "calc": "@strMod + @pb * @strSaveProf",
+   "signed": true
+  },
+  "dex": {
+   "type": "number",
+   "label": "abil.dex",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "dexMod": {
+   "calc": "floor((@dex - 10) / 2)",
+   "signed": true
+  },
+  "dexSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "dexSave": {
+   "calc": "@dexMod + @pb * @dexSaveProf",
+   "signed": true
+  },
+  "con": {
+   "type": "number",
+   "label": "abil.con",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "conMod": {
+   "calc": "floor((@con - 10) / 2)",
+   "signed": true
+  },
+  "conSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "conSave": {
+   "calc": "@conMod + @pb * @conSaveProf",
+   "signed": true
+  },
+  "int": {
+   "type": "number",
+   "label": "abil.int",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "intMod": {
+   "calc": "floor((@int - 10) / 2)",
+   "signed": true
+  },
+  "intSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "intSave": {
+   "calc": "@intMod + @pb * @intSaveProf",
+   "signed": true
+  },
+  "wis": {
+   "type": "number",
+   "label": "abil.wis",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "wisMod": {
+   "calc": "floor((@wis - 10) / 2)",
+   "signed": true
+  },
+  "wisSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "wisSave": {
+   "calc": "@wisMod + @pb * @wisSaveProf",
+   "signed": true
+  },
+  "cha": {
+   "type": "number",
+   "label": "abil.cha",
+   "default": 10,
+   "min": 1,
+   "max": 30
+  },
+  "chaMod": {
+   "calc": "floor((@cha - 10) / 2)",
+   "signed": true
+  },
+  "chaSaveProf": {
+   "type": "check",
+   "label": "f.saveProf"
+  },
+  "chaSave": {
+   "calc": "@chaMod + @pb * @chaSaveProf",
+   "signed": true
+  },
+  "init": {
+   "calc": "@dexMod + @initBonus",
+   "signed": true
+  },
+  "skills": {
+   "type": "text",
+   "label": "m.skills",
+   "maxLen": 300
+  },
+  "resist": {
+   "type": "text",
+   "label": "m.resist",
+   "maxLen": 300
+  },
+  "senses": {
+   "type": "text",
+   "label": "m.senses",
+   "maxLen": 300
+  },
+  "languages": {
+   "type": "text",
+   "label": "f.languages",
+   "maxLen": 300
+  },
+  "cr": {
+   "type": "text",
+   "label": "m.cr",
+   "default": "1",
+   "maxLen": 10
+  },
+  "xp": {
+   "type": "number",
+   "label": "f.xp",
+   "default": 0,
+   "min": 0
+  },
+  "attacks": {
+   "type": "list",
+   "label": "m.attacks",
+   "columns": [
+    {
+     "key": "name",
+     "label": "c.name",
+     "width": 2
+    },
+    {
+     "key": "atk",
+     "label": "c.hit",
+     "roll": "1d20+{}",
+     "width": 1
+    },
+    {
+     "key": "dmg",
+     "label": "c.dmg",
+     "roll": "{}",
+     "width": 1
+    },
+    {
+     "key": "notes",
+     "label": "c.notes",
+     "width": 3
+    }
+   ]
+  },
+  "traits": {
+   "type": "textarea",
+   "label": "m.traits"
+  },
+  "actions": {
+   "type": "textarea",
+   "label": "m.actions"
+  },
+  "bonus": {
+   "type": "textarea",
+   "label": "m.bonus"
+  },
+  "reactions": {
+   "type": "textarea",
+   "label": "m.reactions"
+  },
+  "legendary": {
+   "type": "textarea",
+   "label": "m.legendary"
+  },
+  "gmNotes": {
+   "type": "textarea",
+   "label": "m.gmNotes"
+  }
+ },
+ "header": [
+  {
+   "type": "fields",
+   "items": [
+    {
+     "field": "name",
+     "w": 1.2
+    },
+    {
+     "field": "kind",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "items": [
+    {
+     "label": "f.ac",
+     "fields": [
+      "ac"
+     ]
+    },
+    {
+     "label": "s.init",
+     "value": "@init",
+     "signed": true,
+     "roll": "1d20+@init"
+    },
+    {
+     "label": "f.hp",
+     "fields": [
+      "hp",
+      {
+       "field": "hpMax",
+       "prefix": "/"
+      }
+     ],
+     "w": 1.5
+    },
+    {
+     "label": "f.hpRoll",
+     "fields": [
+      "hpRoll"
+     ],
+     "roll": "{hpRoll}"
+    },
+    {
+     "label": "f.speed",
+     "fields": [
+      "speed"
+     ],
+     "w": 1.5
+    },
+    {
+     "label": "m.cr",
+     "fields": [
+      "cr",
+      "xp"
+     ]
+    },
+    {
+     "label": "s.pb",
+     "fields": [
+      "pb"
+     ]
+    }
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "label": "tab.statblock",
+   "blocks": [
+    {
+     "type": "abilities",
+     "compact": true,
+     "items": [
+      {
+       "label": "abil.str",
+       "score": "str",
+       "mod": "strMod",
+       "roll": "1d20+@strMod",
+       "rollLabel": "roll.check.str",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "strSaveProf",
+         "value": "@strSave",
+         "roll": "1d20+@strSave",
+         "rollLabel": "roll.save.str"
+        }
+       ]
+      },
+      {
+       "label": "abil.dex",
+       "score": "dex",
+       "mod": "dexMod",
+       "roll": "1d20+@dexMod",
+       "rollLabel": "roll.check.dex",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "dexSaveProf",
+         "value": "@dexSave",
+         "roll": "1d20+@dexSave",
+         "rollLabel": "roll.save.dex"
+        }
+       ]
+      },
+      {
+       "label": "abil.con",
+       "score": "con",
+       "mod": "conMod",
+       "roll": "1d20+@conMod",
+       "rollLabel": "roll.check.con",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "conSaveProf",
+         "value": "@conSave",
+         "roll": "1d20+@conSave",
+         "rollLabel": "roll.save.con"
+        }
+       ]
+      },
+      {
+       "label": "abil.int",
+       "score": "int",
+       "mod": "intMod",
+       "roll": "1d20+@intMod",
+       "rollLabel": "roll.check.int",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "intSaveProf",
+         "value": "@intSave",
+         "roll": "1d20+@intSave",
+         "rollLabel": "roll.save.int"
+        }
+       ]
+      },
+      {
+       "label": "abil.wis",
+       "score": "wis",
+       "mod": "wisMod",
+       "roll": "1d20+@wisMod",
+       "rollLabel": "roll.check.wis",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "wisSaveProf",
+         "value": "@wisSave",
+         "roll": "1d20+@wisSave",
+         "rollLabel": "roll.save.wis"
+        }
+       ]
+      },
+      {
+       "label": "abil.cha",
+       "score": "cha",
+       "mod": "chaMod",
+       "roll": "1d20+@chaMod",
+       "rollLabel": "roll.check.cha",
+       "rows": [
+        {
+         "label": "row.save",
+         "prof": "chaSaveProf",
+         "value": "@chaSave",
+         "roll": "1d20+@chaSave",
+         "rollLabel": "roll.save.cha"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "fields",
+     "items": [
+      {
+       "field": "skills",
+       "w": 3
+      },
+      {
+       "field": "resist",
+       "w": 3
+      },
+      {
+       "field": "senses",
+       "w": 3
+      },
+      {
+       "field": "languages",
+       "w": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "field": "attacks"
+    },
+    {
+     "type": "fields",
+     "items": [
+      "traits",
+      "actions"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "tab.more",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      "bonus",
+      "reactions",
+      "legendary"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "m.gmNotes",
+   "blocks": [
+    {
+     "type": "fields",
+     "items": [
+      "gmNotes"
+     ]
+    }
+   ]
+  }
+ ]
+}

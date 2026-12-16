@@ -18,10 +18,12 @@ import (
 //
 //	dati/games/<CODICE>.json   una partita
 //	dati/img/<sha256>.<ext>    immagini caricate (mappe e token)
+//	dati/modules/<id>/         moduli installati (sistemi di gioco)
 type Store struct {
-	dir   string
-	mu    sync.Mutex
-	rooms map[string]*Room
+	dir     string
+	modules *Registry
+	mu      sync.Mutex
+	rooms   map[string]*Room
 }
 
 // Room è una partita aperta, con i client connessi in tempo reale.
@@ -40,13 +42,13 @@ type Client struct {
 
 var codeRe = regexp.MustCompile(`^[A-Z]{4}-[0-9]{4}$`)
 
-func NewStore(dir string) (*Store, error) {
-	for _, d := range []string{"games", "img"} {
+func NewStore(dir string, modules *Registry) (*Store, error) {
+	for _, d := range []string{"games", "img", "modules"} {
 		if err := os.MkdirAll(filepath.Join(dir, d), 0o755); err != nil {
 			return nil, err
 		}
 	}
-	return &Store{dir: dir, rooms: map[string]*Room{}}, nil
+	return &Store{dir: dir, modules: modules, rooms: map[string]*Room{}}, nil
 }
 
 func (st *Store) gamePath(code string) string {
@@ -83,6 +85,7 @@ func (st *Store) Get(code string) (*Room, error) {
 	if err := json.Unmarshal(b, g); err != nil {
 		return nil, err
 	}
+	g.SetModule(st.modules)
 	if len(g.Scenes) == 0 {
 		g.Scenes = append(g.Scenes, g.newScene("1"))
 	}
@@ -92,7 +95,7 @@ func (st *Store) Get(code string) (*Room, error) {
 }
 
 // Create crea una nuova partita con un codice libero.
-func (st *Store) Create(name, password, gmName, scene string) (*Room, *Player, error) {
+func (st *Store) Create(name, password, gmName, scene string, mod *Module) (*Room, *Player, error) {
 	st.mu.Lock()
 	defer st.mu.Unlock()
 	for range 100 {
@@ -103,7 +106,7 @@ func (st *Store) Create(name, password, gmName, scene string) (*Room, *Player, e
 		if _, err := os.Stat(st.gamePath(code)); err == nil {
 			continue
 		}
-		g, gm := NewGame(code, name, password, gmName)
+		g, gm := NewGame(code, name, password, gmName, mod)
 		if n := cleanName(scene); n != "" {
 			g.Scenes[0].Name = n
 		}
@@ -215,6 +218,18 @@ func (c *Client) send(msg []byte) {
 	}
 }
 
+// broadcastSheet manda la scheda a chi la può vedere e la toglie agli altri. Richiede r.mu.
+func (r *Room) broadcastSheet(sh *Sheet) {
+	full, gone := sse("sheet", sh), sse("sheet-gone", sh.ID)
+	for c := range r.clients {
+		if p := r.game.Player(c.player); p != nil && sh.CanSee(p) {
+			c.send(full)
+		} else {
+			c.send(gone)
+		}
+	}
+}
+
 // broadcastState invia a ogni client la propria vista filtrata. Richiede r.mu.
 func (r *Room) broadcastState() {
 	for c := range r.clients {
@@ -227,18 +242,27 @@ func (r *Room) broadcastState() {
 }
 
 // Do esegue un'azione e avvisa i client.
-func (r *Room) Do(p *Player, a *Action) error {
+func (r *Room) Do(p *Player, a *Action) (Result, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	res, err := r.game.Apply(p, a)
 	if err != nil {
-		return err
+		return res, err
 	}
-	if res.State || res.Chat != nil {
+	if res.State || res.Chat != nil || res.Sheet != nil || res.SheetGone != "" {
 		r.dirty = true
 	}
 	if res.State {
 		r.broadcastState()
+	}
+	if res.Sheet != nil {
+		r.broadcastSheet(res.Sheet)
+	}
+	if res.SheetGone != "" {
+		msg := sse("sheet-gone", res.SheetGone)
+		for c := range r.clients {
+			c.send(msg)
+		}
 	}
 	if m := res.Chat; m != nil {
 		msg := sse("chat", m)
@@ -254,7 +278,7 @@ func (r *Room) Do(p *Player, a *Action) error {
 			c.send(msg)
 		}
 	}
-	return nil
+	return res, nil
 }
 
 // Attach registra una nuova connessione e le invia stato e chat iniziali.
@@ -265,6 +289,7 @@ func (r *Room) Attach(p *Player) *Client {
 	wasOnline := r.online(p.ID)
 	r.clients[c] = true
 	c.send(sse("chat-history", r.game.ChatFor(p)))
+	c.send(sse("sheets", r.game.VisibleSheets(p)))
 	if wasOnline {
 		c.send(sse("state", r.game.ViewFor(p, r.online)))
 	} else {
