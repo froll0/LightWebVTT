@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT — Home (mockup)</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body data-page="home">
+<main class="home">
+  <div class="home-inner">
+    <div class="brand">
+      <h1>Light<b>Web</b>VTT</h1>
+      <span>il tavolo virtuale leggero</span>
+    </div>
+
+    <div class="cards">
+      <section class="card" data-note="Entrare: basta il codice (o il link d'invito, che lo precompila) e un nome. Nessun account, nessuna registrazione.">
+        <h2>Entra in una partita</h2>
+        <p>Il master ti ha dato un codice o un link.</p>
+        <label for="code">Codice partita</label>
+        <input id="code" placeholder="es. LUPO-4821">
+        <label for="nick">Il tuo nome</label>
+        <input id="nick" placeholder="es. Arianna">
+        <button class="primary" onclick="location.href='tavolo.html?ruolo=giocatore'">Entra</button>
+      </section>
+
+      <section class="card" data-note="Creare: nome della partita + password del master. La password serve solo a riprendere il ruolo di master da un altro PC/browser.">
+        <h2>Crea una partita</h2>
+        <p>Diventi il master. La partita resta salvata sul server.</p>
+        <label for="game">Nome della partita</label>
+        <input id="game" placeholder="es. La Cripta di Ossidiana">
+        <label for="pwd">Password del master</label>
+        <input id="pwd" type="password" placeholder="per riprendere il controllo">
+        <button onclick="location.href='tavolo.html?ruolo=master'">Crea partita</button>
+      </section>
+    </div>
+
+    <div class="recent" data-note="Partite recenti: ricordate solo da questo browser (localStorage). Un click e si rientra con lo stesso nome e ruolo.">
+      <h3>Le tue partite recenti</h3>
+      <ul>
+        <li>
+          <span class="t">La Cripta di Ossidiana <small>· LUPO-4821 · ieri</small></span>
+          <span class="role gm">master</span>
+          <button onclick="location.href='tavolo.html?ruolo=master'">Riprendi</button>
+        </li>
+        <li>
+          <span class="t">Venti dell'Est <small>· CORVO-1177 · 3 giorni fa</small></span>
+          <span class="role">giocatore</span>
+          <button onclick="location.href='tavolo.html?ruolo=giocatore'">Riprendi</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</main>
+<script src="mockup.js"></script>
+</body>
+</html>
