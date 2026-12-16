@@ -179,6 +179,7 @@ Eventi inviati su `/events`: `state` (vista della scena), `chat-history`, `chat`
 4. ~~Chat e dadi.~~
 5. ~~Nebbia, righello, disegno, ping.~~
 6. ~~Guide di installazione e d'uso.~~
-7. Prima versione pubblicata (0.1.0): tag `v0.1.0`, che crea gli eseguibili con GitHub Actions.
+7. ~~Prima versione pubblicata (0.1.0).~~
+8. **Moduli** (sistemi di gioco: schede, compendio, store gratuito): in progettazione, vedi [MODULI.md](MODULI.md).
 
 **Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.

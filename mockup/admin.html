@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT — Amministrazione (mockup)</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body data-page="admin">
+<main class="admin">
+  <h1 data-note="Amministrazione del server: una pagina sola, raggiungibile da /admin, protetta da una password del server (diversa da quella del master di una partita). Chi ospita LightWebVTT decide quali sistemi di gioco offrire.">Amministrazione del server</h1>
+  <p class="lead">Sistemi di gioco installati su questo server. Chi crea una partita sceglie tra questi.</p>
+
+  <div class="tabs-top" id="tabs">
+    <button class="on" data-t="inst">Installati · 2</button>
+    <button data-t="store">Store gratuito</button>
+  </div>
+
+  <!-- INSTALLATI -->
+  <section data-t="inst">
+    <div class="bar-top"><h2>Moduli installati</h2></div>
+    <div class="mods">
+      <div class="mod" data-note="SRD 5.2 è incluso in LightWebVTT: è il modulo di riferimento, con schede, compendio completo dell'SRD 5.2.1 e licenza CC-BY-4.0. Non si chiama «D&amp;D»: il marchio non è concesso dalla licenza.">
+        <span class="ic" style="background:#f0b429">5.2</span>
+        <div><b>SRD 5.2</b> <small style="color:var(--muted)">v1.0.0 · incluso</small>
+          <p>Quinta edizione 2024: schede, mostri, incantesimi, oggetti, classi, specie, regole.</p>
+          <div class="meta"><span>LightWebVTT</span><span>CC-BY-4.0</span><span>it · en</span><span>4 partite</span><span class="ok">aggiornato</span></div>
+        </div>
+        <div class="acts"><button>Dettagli</button></div>
+      </div>
+      <div class="mod" data-note="Un modulo della comunità installato dallo store. Rimuoverlo non cancella i dati delle partite: restano salvati e tornano visibili se lo si reinstalla.">
+        <span class="ic" style="background:#7fb8d9">L&amp;L</span>
+        <div><b>Lame &amp; Lanterne</b> <small style="color:var(--muted)">v0.3.1 → <b style="color:var(--accent)">v0.4.0</b></small>
+          <p>Gioco dark fantasy con dadi a pool d6. Schede e lista di poteri.</p>
+          <div class="meta"><span>Giulia R.</span><span>CC-BY-SA-4.0</span><span>it</span><span>1 partita</span></div>
+        </div>
+        <div class="acts"><button class="primary">Aggiorna</button><button style="color:var(--danger)">Rimuovi</button></div>
+      </div>
+    </div>
+    <div class="drop" data-note="Installazione manuale: si carica il file .zip del modulo (per chi lo sviluppa o per server senza internet). In alternativa basta copiare la cartella del modulo in data/modules/ e riavviare.">
+      Trascina qui un modulo (.zip) per installarlo, oppure <button class="roll-link">scegli il file</button>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:18px">Vuoi creare un modulo per il tuo gioco? Leggi la <a href="#" style="color:var(--accent)">guida per sviluppare moduli</a>.</p>
+  </section>
+
+  <!-- STORE -->
+  <section data-t="store" hidden>
+    <div class="bar-top" data-note="Store: un elenco pubblico e gratuito di moduli (un indice su GitHub). Il server lo scarica solo quando apri questa scheda. Ogni modulo dichiara autore, licenza e versione di LightWebVTT con cui funziona; il file scaricato è verificato con la sua impronta sha256.">
+      <h2>Store gratuito</h2>
+      <input placeholder="Cerca un gioco…">
+    </div>
+    <div class="mods">
+      <div class="mod">
+        <span class="ic" style="background:#f0b429">5.2</span>
+        <div><b>SRD 5.2</b> <small style="color:var(--muted)">v1.0.0</small>
+          <p>Quinta edizione 2024 dal System Reference Document 5.2.1.</p>
+          <div class="meta"><span>LightWebVTT</span><span>CC-BY-4.0</span><span>it · en</span></div>
+        </div>
+        <div class="acts"><button disabled>Installato</button></div>
+      </div>
+      <div class="mod">
+        <span class="ic" style="background:#b48ad9">51</span>
+        <div><b>SRD 5.1</b> <small style="color:var(--muted)">v1.2.0</small>
+          <p>Quinta edizione 2014, per chi gioca con le regole precedenti.</p>
+          <div class="meta"><span>Marco T.</span><span>CC-BY-4.0</span><span>en</span><span>1.240 installazioni</span></div>
+        </div>
+        <div class="acts"><button class="primary">Installa</button></div>
+      </div>
+      <div class="mod">
+        <span class="ic" style="background:#7fd99a">PF</span>
+        <div><b>Pathfinder 2e (ORC)</b> <small style="color:var(--muted)">v0.9.2</small>
+          <p>Regole di base rilasciate sotto licenza ORC.</p>
+          <div class="meta"><span>Comunità PF</span><span>ORC</span><span>en</span><span>860 installazioni</span></div>
+        </div>
+        <div class="acts"><button class="primary">Installa</button></div>
+      </div>
+      <div class="mod">
+        <span class="ic" style="background:#d97f7f">CoC</span>
+        <div><b>Indagatori dell'ignoto</b> <small style="color:var(--muted)">v0.2.0</small>
+          <p>Scheda generica per gdr a percentuale (d100). Senza compendio.</p>
+          <div class="meta"><span>Sara L.</span><span>MIT</span><span>it · en</span><span>312 installazioni</span></div>
+        </div>
+        <div class="acts"><button class="primary">Installa</button></div>
+      </div>
+      <div class="mod" style="opacity:.55" data-note="Un modulo scritto per una versione più nuova di LightWebVTT non si può installare: lo store lo dice prima, invece di rompere le partite.">
+        <span class="ic" style="background:#999">FT</span>
+        <div><b>Fate Core</b> <small style="color:var(--muted)">v2.0.0</small>
+          <p>Dadi Fate, aspetti e stress.</p>
+          <div class="meta"><span>Luca P.</span><span>CC-BY-3.0</span><span>en</span><span>richiede LightWebVTT 0.4</span></div>
+        </div>
+        <div class="acts"><button disabled>Non compatibile</button></div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:18px" data-note="Pubblicare un modulo: si apre una richiesta (pull request) al repository pubblico dello store con il link al modulo. Nessun pagamento, nessun account LightWebVTT: lo store è e resterà gratuito.">Hai creato un modulo? <a href="#" style="color:var(--accent)">Pubblicalo nello store</a>: è gratuito.</p>
+  </section>
+</main>
+<script>
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section[data-t]').forEach(s => s.hidden = s.dataset.t !== b.dataset.t);
+});
+</script>
+<script src="mockup.js"></script>
+</body>
+</html>

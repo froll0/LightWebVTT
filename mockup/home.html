@@ -32,6 +32,14 @@
         <input id="game" placeholder="es. La Cripta di Ossidiana">
         <label for="pwd">Password del master</label>
         <input id="pwd" type="password" placeholder="per riprendere il controllo">
+        <div data-note="Sistema di gioco: si sceglie quando si crea la partita, tra i moduli installati sul server. «Nessuno» è il tavolo di oggi, senza schede né compendio.">
+          <label for="sys">Sistema di gioco</label>
+          <select id="sys" style="width:100%">
+            <option>SRD 5.2 · quinta edizione 2024</option>
+            <option>Nessuno: solo mappa, token e dadi</option>
+            <option>Lame &amp; Lanterne (modulo della comunità)</option>
+          </select>
+        </div>
         <button onclick="location.href='tavolo.html?ruolo=master'">Crea partita</button>
       </section>
     </div>

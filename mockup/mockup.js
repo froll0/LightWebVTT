@@ -9,6 +9,7 @@
     ['home.html', 'Home', page === 'home'],
     ['tavolo.html?ruolo=master', 'Tavolo · Master', page === 'tavolo' && ruolo === 'master'],
     ['tavolo.html?ruolo=giocatore', 'Tavolo · Giocatore', page === 'tavolo' && ruolo === 'giocatore'],
+    ['admin.html', 'Amministrazione', page === 'admin'],
   ];
   const bar = document.createElement('div');
   bar.className = 'mock-bar';
