@@ -5,8 +5,9 @@
 > mostro; la 0.3 aggiunge il compendio, con tutto l'SRD 5.2 tranne le
 > classi. Nella 0.4, in sviluppo, ci sono già la pagina dei moduli del
 > server (installazione da `.zip`, aggiornamento, rimozione) e la scheda
-> Store che legge l'indice; il repository e il sito dello store sono in
-> preparazione. Il riferimento di quello che funziona oggi, per chi crea un
+> Store che legge l'indice, e il repository dello store
+> ([LightWebVTT-modules](https://github.com/froll0/LightWebVTT-modules))
+> con il sito e la pubblicazione. Il riferimento di quello che funziona oggi, per chi crea un
 > modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
 > pagina e quella differiscono, vale quella.
 >
@@ -290,11 +291,14 @@ Un **sito statico**, gratuito per sempre e senza server da mantenere:
   viene verificato con l'impronta.
 - **Pubblicare**: dal sito, "Pubblica un modulo": si incolla il link allo
   zip (per esempio un rilascio su GitHub del proprio progetto). Il sito
-  legge il `module.json`, controlla zip, licenza, formule e unicità dell'id,
-  e prepara la **pull request** al repository dello store (serve solo un
-  account GitHub). Una verifica automatica la ricontrolla; un revisore
-  della comunità la approva e il modulo compare sul sito e in tutti i
-  server. Aggiornare = stessa cosa con la nuova versione.
+  legge id, versione e impronta dallo zip, se chi lo ospita lo permette al
+  browser (altrimenti si scrivono a mano, dall'uscita di `lightwebvtt
+  -check-module`), e prepara il file `modules/<id>.json` aprendo GitHub per
+  la **pull request** (serve solo un account GitHub). La verifica automatica
+  (`tools/build.py` con GitHub Actions) scarica lo zip, controlla impronta,
+  id, versione e il modulo con `-check-module`; un revisore della comunità
+  controlla licenza e contenuti e approva. Il modulo compare sul sito e in
+  tutti i server. Aggiornare = stessa cosa con la nuova versione.
 - Chi ospita LightWebVTT può indicare un altro indice (`-store-url`) o
   nessuno.
 
@@ -311,7 +315,7 @@ Formato di `index.json` (versione 1), come lo legge LightWebVTT
       "name": { "it": "Esempio", "en": "Example" },
       "description": { "it": "…", "en": "…" },
       "authors": ["…"], "license": "CC0-1.0", "languages": ["it", "en"],
-      "homepage": "https://…", "category": "generico",
+      "homepage": "https://…", "category": "generic",
       "versions": [
         { "version": "1.0.0", "lvtt": ">=0.3.0", "url": "https://…/esempio-1.0.0.zip",
           "sha256": "16b7632d…", "size": 3827, "date": "2026-12-16" }
@@ -320,6 +324,9 @@ Formato di `index.json` (versione 1), come lo legge LightWebVTT
   ]
 }
 ```
+
+`category` è uno fra `fantasy`, `scifi`, `horror`, `historical`,
+`modern`, `generic`, `other`.
 
 Il server sceglie la versione più recente compatibile con sé (`lvtt`),
 scarica lo zip (al massimo 32 MB), controlla l'impronta e che lo zip

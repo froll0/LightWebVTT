@@ -23,6 +23,7 @@ riferimento di quello che funziona oggi, nella versione 0.4.
 11. [Il compendio](#11-il-compendio)
 12. [Limiti e controlli](#12-limiti-e-controlli)
 13. [Licenza dei contenuti](#13-licenza-dei-contenuti)
+14. [Pubblicare nello store](#14-pubblicare-nello-store)
 
 ---
 
@@ -125,7 +126,8 @@ per lo store: {"version":"1.0.0","lvtt":">=0.3.0","url":"https://…/mio-modulo.
 ```
 
 Se c'è un errore la riga inizia con `ERRORE:` e il comando esce con il
-codice 1. L'ultima riga serve per pubblicare il modulo nello store.
+codice 1. L'ultima riga serve per pubblicare il modulo nello store (vedi
+[Pubblicare nello store](#14-pubblicare-nello-store)).
 
 Nello `.zip` sono ammessi solo file `.json`, `.json.gz`, immagini `.png`,
 `.jpg` e `.webp`, testi `.md` e `.txt` e i file `LICENSE`, `NOTICE`,
@@ -572,3 +574,41 @@ l'SRD 5.2.1 (CC-BY-4.0). Se la licenza chiede un'attribuzione, scrivila
 in `attribution` e metti il testo della licenza in un file `LICENSE`
 nella cartella del modulo. Non usare marchi registrati nel nome del
 modulo: per questo il modulo incluso si chiama "SRD 5.2".
+
+## 14. Pubblicare nello store
+
+Lo [store gratuito](https://froll0.github.io/LightWebVTT-modules/) elenca
+i moduli della comunità: da lì chi ospita LightWebVTT li installa con un
+clic, dalla scheda **Store** di **Moduli del server**. Lo store conserva
+solo il link al tuo `.zip` e la sua impronta: il modulo resta tuo. Serve
+un account GitHub.
+
+1. **Controlla** lo `.zip` con `./lightwebvtt -check-module mio-modulo.zip`
+   (vedi [Come provarlo](#2-come-provarlo)): deve stampare `OK`.
+2. **Mettilo online** a un indirizzo `https://` che non cambierà, per
+   esempio come file di un rilascio (Release) di un tuo repository GitHub.
+   Ogni versione ha il suo file: non sostituire uno `.zip` già pubblicato,
+   perché l'impronta non corrisponderebbe più e i server lo rifiuterebbero.
+3. **Compila** la pagina
+   [Pubblica un modulo](https://froll0.github.io/LightWebVTT-modules/#/pubblica)
+   del sito: incolla il link e premi **Leggi il file**. Se il sito che
+   ospita lo `.zip` non lascia leggere il file al browser, scrivi a mano
+   id, versione e impronta, presi dall'ultima riga di `-check-module`.
+   Scegli il genere e premi **Prepara la richiesta su GitHub**: GitHub si
+   apre con il file `modules/<id>.json` già scritto; conferma e crea la
+   *pull request*.
+4. **Aspetta l'approvazione.** Una verifica automatica scarica lo `.zip`,
+   controlla impronta, `id`, versione e il modulo intero (come
+   `-check-module`); poi un revisore della comunità controlla licenza e
+   contenuti e approva. Il modulo compare sul sito e in ogni server.
+
+Per una **nuova versione** cambia `version` nel `module.json`, metti online
+il nuovo `.zip` e ripeti dal punto 3: il sito aggiunge la versione a quelle
+già pubblicate. Ogni server installa la versione più recente che può usare
+(vedi `lvtt` in [Il manifesto](#3-il-manifesto-modulejson)) e mostra
+**Aggiorna a …** a chi ha quella vecchia.
+
+Nome, descrizione, autori, licenza e lingue lo store li legge dal tuo
+`module.json`: per cambiarli pubblica una nuova versione. Il formato del
+file `modules/<id>.json` e le regole della revisione sono nel
+[README dello store](https://github.com/froll0/LightWebVTT-modules#readme).
