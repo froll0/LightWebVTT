@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<!-- MAPPA A TUTTO SCHERMO -->
+<main class="stage tool-move" id="stage">
+  <svg class="map" id="map" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" patternUnits="userSpaceOnUse"><path id="grid-path" fill="none" stroke="#0005" stroke-width="1"/></pattern>
+      <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="12" height="12" fill="#0007"/><path d="M0 0V12" stroke="#fff1" stroke-width="2"/>
+      </pattern>
+      <clipPath id="clip-token" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".44"/></clipPath>
+    </defs>
+    <g id="l-map"></g>
+    <rect id="l-grid" fill="url(#grid)"/>
+    <g id="l-draw"></g>
+    <g id="l-tokens"></g>
+    <g id="l-fog"></g>
+    <g id="l-fx"></g>
+  </svg>
+  <div class="token-pop" id="pop" hidden></div>
+</main>
+<div class="empty-map" id="loading" data-i18n="table.loading">Connessione al tavolo…</div>
+<div class="hint" id="hint" style="opacity:0"></div>
+<div class="offline" id="offline" hidden data-i18n="table.offline">Connessione persa, riprovo…</div>
+
+<!-- BARRA PARTITA -->
+<div class="float bar" id="bar-info" style="left:12px;top:12px">
+  <span class="grip" data-i18n-title="ui.grip"></span>
+  <button id="btn-menu" data-i18n-title="menu.title">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="txt label" id="btn-scene"><span id="game-name"></span> <small>· <span id="scene-name"></span><span class="gm-only"> ▾</span></small></button>
+  <span class="sep"></span>
+  <span class="people" id="people"></span>
+</div>
+
+<!-- BARRA STRUMENTI -->
+<div class="float bar vertical" id="bar-tools" style="left:12px;top:72px">
+  <span class="grip" data-i18n-title="ui.grip"></span>
+  <button class="on" data-tool="move" data-i18n-title="tool.move">
+    <svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg></button>
+  <button data-tool="ruler" data-i18n-title="tool.ruler">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button data-tool="draw" data-i18n-title="tool.draw">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
+  <button data-tool="ping" data-i18n-title="tool.ping">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
+  <button data-tool="erase" data-i18n-title="tool.erase">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  <span class="sep gm-only"></span>
+  <button class="gm-only" data-tool="fog" data-i18n-title="tool.fog">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12M7 5h9"/></svg></button>
+  <button class="gm-only" data-tool="token" data-i18n-title="tool.token">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <span class="sep"></span>
+  <button data-win="win-chat" data-i18n-title="tool.chat">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="count" id="unread" hidden>0</span></button>
+  <button class="gm-only" data-win="win-scene" data-i18n-title="tool.scene">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+</div>
+
+<!-- BARRA ZOOM -->
+<div class="float bar" id="bar-zoom" style="left:12px;bottom:12px">
+  <span class="grip" data-i18n-title="ui.grip"></span>
+  <button id="zout" data-i18n-title="zoom.out">−</button>
+  <span class="label" id="zval" style="min-width:48px;text-align:center">100%</span>
+  <button id="zin" data-i18n-title="zoom.in">+</button>
+  <button id="zfit" data-i18n-title="zoom.fit">⤢</button>
+</div>
+
+<!-- FINESTRA CHAT -->
+<section class="float win" id="win-chat" style="right:12px;bottom:12px">
+  <header class="win-head">
+    <span class="grip"></span><b data-i18n="chat.title">Chat e dadi</b>
+    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
+  </header>
+  <div class="log" id="log"></div>
+  <div class="dice" id="dice">
+    <button>d4</button><button>d6</button><button>d8</button><button>d10</button><button>d12</button><button>d20</button><button>d100</button>
+  </div>
+  <form class="say" id="say">
+    <input id="say-in" maxlength="1000" autocomplete="off" data-i18n-ph="chat.ph" data-i18n-title="chat.help">
+  </form>
+</section>
+
+<!-- FINESTRA SCENA (master) -->
+<section class="float win gm-only" id="win-scene" style="right:324px;bottom:12px;height:420px" hidden>
+  <header class="win-head">
+    <span class="grip"></span><b data-i18n="scene.title">Scena</b>
+    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
+  </header>
+  <div class="list" id="scene-panel"></div>
+</section>
+
+<div class="menu" id="menu" hidden></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/table.js"></script>
+</body>
+</html>

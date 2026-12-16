@@ -1,7 +1,7 @@
 # LightWebVTT — Documento di progettazione
 
-> Stato: **fase 1, mockup e progettazione**. Nessun codice applicativo è ancora stato scritto.
-> Questo documento si approva insieme ai mockup in `mockup/`; lo sviluppo parte dopo.
+> Stato: **versione 0.1 sviluppata**. Mockup approvati (cartella `mockup/`), decisioni prese (sezione 7).
+> Questo documento descrive come è fatto LightWebVTT, per chi vuole capirlo o contribuire.
 
 ## 1. Principi
 
@@ -66,69 +66,119 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 
 **Possibili aggiunte future**: iniziativa/turni, note condivise, esportazione/importazione partita.
 
-## 4. Architettura proposta
+## 4. Architettura
 
 ```
- Browser (HTML + CSS + JS puro, Canvas 2D)
-        │  HTTP: pagine, immagini, upload mappe
-        │  WebSocket: eventi in tempo reale
+ Browser (HTML + CSS + JavaScript puri, mappa in SVG)
+        │  GET  pagine, script, immagini
+        │  POST /api/games/{codice}/act      azioni (muovi token, chat, nebbia, …)
+        │  GET  /api/games/{codice}/events   aggiornamenti in tempo reale (Server-Sent Events)
         ▼
- Server LightWebVTT (un solo eseguibile)
+ Server LightWebVTT (Go, solo libreria standard, un eseguibile con l'interfaccia incorporata)
         │
         ▼
  cartella dati/
-   partite/<codice>.json     stato della partita
-   immagini/<hash>.webp|png  mappe e token caricati
+   games/<CODICE>.json    stato completo di una partita
+   img/<sha256>.<ext>     mappe e immagini dei token
 ```
 
-- **Sincronizzazione**: il client invia azioni (`token.move`, `chat.send`, `dice.roll`, …); il server le valida (permessi master/giocatore), aggiorna lo stato, lo salva e lo inoltra agli altri. Alla connessione il client riceve lo stato completo della scena.
-- **Visibilità**: il server non invia mai ai giocatori i token nascosti né i tiri segreti.
-- **Salvataggio**: scrittura atomica del file JSON (file temporaneo + rinomina) dopo ogni modifica, raggruppando le modifiche ravvicinate (max 1 scrittura al secondo per partita).
-- **Identità**: nessun account. Il giocatore è identificato da un token casuale salvato nel browser; il master dalla password della partita.
+### File del progetto
 
-### Scelta del linguaggio del server — da decidere
+| File | Contenuto |
+|---|---|
+| `main.go` | Avvio, opzioni, spegnimento ordinato. |
+| `server.go` | Indirizzi HTTP, autenticazione, upload delle immagini, flusso di eventi. |
+| `game.go` | Modello dei dati, azioni con i controlli dei permessi, vista filtrata per ogni giocatore. |
+| `store.go` | Partite in memoria, salvataggio su disco, invio degli aggiornamenti ai client. |
+| `dice.go` | Interprete e lancio dei dadi. |
+| `web/` | Interfaccia: `index.html` (Home), `table.html` (Tavolo), `css/app.css`, `js/`. |
+| `web/js/i18n.js` | Tutti i testi in italiano e inglese. |
+| `lvtt_test.go`, `test/e2e.js` | Test del server e test nel browser. |
 
-| Opzione | Installazione per l'utente | Pro | Contro |
-|---|---|---|---|
-| **Go** (consigliata) | scarica un file ed eseguilo (Windows, macOS, Linux, Raspberry Pi) | eseguibile unico ~10 MB, pochi MB di RAM, nessun runtime da installare | meno contributori conoscono Go |
-| Node.js senza dipendenze | installa Node, poi `node server.js` | JavaScript ovunque (client e server) | serve installare Node; WebSocket va scritto a mano o con una dipendenza |
+### Scelte
 
-In entrambi i casi è previsto anche un'immagine **Docker** opzionale.
+- **Tempo reale con Server-Sent Events invece di WebSocket**: i SSE sono HTTP normale, funzionano in ogni browser, attraversano proxy e firewall senza configurazioni speciali e si riconnettono da soli. Le azioni viaggiano come normali richieste POST. Così il server resta senza dipendenze esterne.
+- **Stato completo a ogni modifica**: dopo ogni azione il server rimanda a ogni giocatore la sua vista della scena attiva (pochi KB). È semplice e impossibile da desincronizzare; la chat invece viaggia un messaggio alla volta.
+- **Visibilità decisa dal server**: ai giocatori non arrivano mai i token nascosti, i token di altri interamente coperti dalla nebbia, i tiri segreti, l'elenco delle scene, le password e i segreti degli altri.
+- **Salvataggio**: ogni secondo il server scrive le partite modificate, in modo atomico (file temporaneo + rinomina). Allo spegnimento salva subito.
+- **Identità**: nessun account. Chi entra riceve un identificativo e un segreto casuale, conservati nel browser. Il master ha in più la password della partita, salvata come hash PBKDF2-SHA512. Un giocatore che cambia browser rientra con lo stesso nome, se il vecchio non è connesso.
+- **Coordinate in caselle**: token, nebbia e disegni sono espressi in caselle, quindi cambiare la risoluzione dell'immagine della mappa non sposta nulla.
+- **Immagini**: il nome del file è l'hash del contenuto, quindi la stessa immagine occupa spazio una volta sola e può essere tenuta in cache dal browser per sempre. Il server accetta solo PNG, JPEG, WebP e GIF, riconosciuti dal contenuto.
 
-## 5. Modello dati (bozza)
+### Peso
+
+| | |
+|---|---|
+| Eseguibile del server | ~6 MB, nessuna dipendenza |
+| Codice scaricato dal browser | ~87 KB non compressi, nessuna libreria |
+| Memoria del server | circa 10 MB più le partite aperte |
+
+## 5. Modello dati
+
+Un file per partita, `dati/games/<CODICE>.json` (campi principali):
 
 ```jsonc
 {
-  "codice": "LUPO-4821",
-  "nome": "La Cripta di Ossidiana",
-  "passwordMaster": "<hash>",
-  "scenaAttiva": "s1",
-  "giocatori": [{ "id": "p1", "nome": "Arianna", "colore": "#6fbf73" }],
-  "scene": [{
-    "id": "s1", "nome": "Ingresso della cripta",
-    "mappa": { "immagine": "a1b2c3.webp", "casella": 50, "metriPerCasella": 1.5 },
-    "token": [{ "id": "t1", "nome": "Arianna", "x": 5, "y": 4, "dim": 1,
-                "colore": "#6fbf73", "immagine": null, "pf": [18, 22],
-                "proprietario": "p1", "nascosto": false }],
-    "nebbia": [{ "x": 12, "y": 12, "l": 10, "a": 8 }],
-    "disegni": [{ "id": "d1", "autore": "p2", "colore": "#6aa6e0", "punti": [[760,470], [800,430]] }]
+  "code": "BAKO-4821",
+  "name": "La Cripta di Ossidiana",
+  "passHash": "…", "passSalt": "…",
+  "activeScene": "s2",
+  "players": [{ "id": "p1", "name": "Master", "color": "#f0b429", "gm": true, "secret": "…" }],
+  "scenes": [{
+    "id": "s2", "name": "Scena 1",
+    "map": { "image": "<sha256>.png", "imgW": 1500, "imgH": 1000, "cell": 50, "offX": 0, "offY": 0,
+             "cols": 30, "rows": 20, "scale": 1.5, "unit": "m" },
+    "tokens": [{ "id": "t5", "name": "Arianna", "color": "#5cb85c", "image": "", "x": 4, "y": 4, "size": 1,
+                 "hp": 18, "hpMax": 22, "owner": "p3", "hidden": false }],
+    "fog": { "on": true, "cells": "1111…0000…" },
+    "drawings": [{ "id": "d9", "author": "p4", "color": "#5b9bd5", "width": 0.08, "points": [[13, 9], [13.25, 9.24]] }]
   }],
-  "chat": [{ "autore": "p1", "testo": "…", "tiro": null, "segreto": false, "ora": 1765880000 }]
+  "chat": [{ "id": "m7", "time": 1765880000, "authorId": "p3", "author": "Arianna", "color": "#5cb85c",
+             "roll": { "expr": "1d20+4", "label": "Percezione", "total": 17, "parts": [] }, "secret": false }],
+  "nextId": 12
 }
 ```
 
-## 6. Piano di lavoro
+`fog.cells` è una stringa di `0` e `1` lunga `cols × rows` (`1` = coperto). La chat conserva gli ultimi 300 messaggi.
 
-1. **Mockup e progettazione** ← siamo qui. Revisione dei mockup e decisioni aperte.
-2. Server minimo: creazione/ingresso partita, WebSocket, salvataggio su file.
-3. Tavolo: mappa, griglia, token, movimento sincronizzato.
-4. Chat e dadi.
-5. Nebbia, righello, disegno, ping.
-6. Guida all'installazione e guida d'uso con immagini; rilascio 0.1.
+## 6. Azioni
 
-## 7. Domande aperte
+Ogni azione è un `POST /api/games/{codice}/act` con le intestazioni `X-Player` e `X-Secret` e un corpo JSON `{"type": …}`.
 
-1. Linguaggio del server: Go (consigliato) o Node.js?
-2. Lingua dell'interfaccia: solo italiano, o italiano + inglese fin dall'inizio?
-3. Licenza open-source: MIT, GPL-3.0 o AGPL-3.0 (quest'ultima obbliga chi offre il servizio online a pubblicare le modifiche)?
-4. Griglia esagonale necessaria nella prima versione, o solo quadrata?
+| Tipo | Chi | Campi |
+|---|---|---|
+| `chat` | tutti | `text` (anche `/r …`, `/gr …`) |
+| `ping` | tutti | `px`, `py` (in caselle) |
+| `player.update` | sé stessi | `name`, `color` |
+| `player.kick` | master | `id` |
+| `game.rename` | master | `name` |
+| `scene.add` / `scene.switch` / `scene.rename` / `scene.delete` | master | `id`, `name` |
+| `scene.map` | master | `map` (vedi modello dati) |
+| `token.add` | master | `name`, `color`, `image`, `x`, `y`, `size`, `hp`, `hpMax`, `owner`, `hidden` |
+| `token.update` | master; il proprietario solo `x`, `y`, `hp` | `id` più i campi da cambiare |
+| `token.delete` | master | `id` |
+| `fog.toggle` / `fog.all` / `fog.rect` | master | `on`; `cover`; `x`, `y`, `w`, `h`, `cover` |
+| `draw.add` | tutti | `points`, `width` |
+| `draw.delete` | autore o master | `id` |
+| `draw.clear` | tutti (il master cancella tutto, gli altri i propri) | |
+
+Eventi inviati su `/events`: `state` (vista della scena), `chat-history`, `chat`, `ping`, `kicked`.
+
+## 7. Decisioni prese
+
+1. **Server in Go**: un solo eseguibile per Windows, macOS, Linux e Raspberry Pi.
+2. **Interfaccia in italiano e inglese**, con i testi separati dal codice (`web/js/i18n.js`).
+3. **Licenza AGPL-3.0 o successiva.**
+4. **Solo griglia quadrata** nella prima versione; l'esagonale potrà arrivare dopo.
+
+## 8. Piano di lavoro
+
+1. ~~Mockup e progettazione.~~
+2. ~~Server: partite, tempo reale, salvataggio.~~
+3. ~~Tavolo: mappa, griglia, token, movimento sincronizzato.~~
+4. ~~Chat e dadi.~~
+5. ~~Nebbia, righello, disegno, ping.~~
+6. ~~Guide di installazione e d'uso.~~
+7. Prima versione pubblicata (0.1.0): tag `v0.1.0`, che crea gli eseguibili con GitHub Actions.
+
+**Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.

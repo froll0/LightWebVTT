@@ -1,0 +1,35 @@
+# Crea una release con gli eseguibili per ogni sistema quando si pubblica un tag "v*".
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Compila
+        run: |
+          set -e
+          V="${GITHUB_REF_NAME#v}"
+          mkdir dist
+          for t in linux/amd64 linux/arm64 linux/arm windows/amd64 darwin/amd64 darwin/arm64; do
+            os="${t%/*}"; arch="${t#*/}"
+            name="lightwebvtt-${V}-${os}-${arch}"
+            [ "$arch" = arm ] && name="lightwebvtt-${V}-${os}-armv7"
+            bin=lightwebvtt; [ "$os" = windows ] && bin=lightwebvtt.exe
+            mkdir "dist/$name"
+            GOOS=$os GOARCH=$arch GOARM=7 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${V}" -o "dist/$name/$bin" .
+            cp LICENSE README.md "dist/$name/"
+            (cd dist && if [ "$os" = windows ]; then zip -qr "$name.zip" "$name"; else tar czf "$name.tar.gz" "$name"; fi)
+          done
+          (cd dist && sha256sum *.zip *.tar.gz > SHA256SUMS.txt)
+      - name: Pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.tar.gz dist/SHA256SUMS.txt --title "LightWebVTT $GITHUB_REF_NAME" --notes "Scarica il file per il tuo sistema e segui docs/INSTALLAZIONE.md."

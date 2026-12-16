@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="home">
+  <div class="home-inner">
+    <div class="brand">
+      <h1>Light<b>Web</b>VTT</h1>
+      <span data-i18n="tagline">il tavolo virtuale leggero</span>
+    </div>
+
+    <div class="cards">
+      <form class="card" id="join">
+        <h2 data-i18n="join.title">Entra in una partita</h2>
+        <p id="join-sub" data-i18n="join.sub">Il master ti ha dato un codice o un link.</p>
+        <label for="j-code" data-i18n="join.code">Codice partita</label>
+        <input id="j-code" autocomplete="off" placeholder="BAKO-4821" maxlength="9" required>
+        <div id="j-name-box">
+          <label for="j-name" data-i18n="join.name">Il tuo nome</label>
+          <input id="j-name" maxlength="60" autocomplete="nickname" data-i18n-ph="join.namePh">
+        </div>
+        <div id="j-pw-box" hidden>
+          <label for="j-pw" data-i18n="join.gmPw">Password del master</label>
+          <input id="j-pw" type="password" autocomplete="current-password">
+        </div>
+        <button class="primary" data-i18n="join.btn">Entra</button>
+        <button type="button" class="linkish" id="j-as-gm" data-i18n="join.asGm">Sei il master? Entra con la password</button>
+        <p class="err" id="j-err"></p>
+      </form>
+
+      <form class="card" id="create">
+        <h2 data-i18n="create.title">Crea una partita</h2>
+        <p data-i18n="create.sub">Diventi il master. La partita resta salvata sul server.</p>
+        <label for="c-name" data-i18n="create.name">Nome della partita</label>
+        <input id="c-name" maxlength="60" required data-i18n-ph="create.namePh">
+        <label for="c-pw" data-i18n="create.pw">Password del master</label>
+        <input id="c-pw" type="password" minlength="4" required autocomplete="new-password" data-i18n-ph="create.pwPh">
+        <div id="c-lock-box" hidden>
+          <label for="c-lock" data-i18n="create.lock">Password del server</label>
+          <input id="c-lock" type="password" data-i18n-ph="create.lockPh">
+        </div>
+        <button data-i18n="create.btn">Crea partita</button>
+        <p class="err" id="c-err"></p>
+      </form>
+    </div>
+
+    <div class="recent">
+      <h3 data-i18n="recent.title">Le tue partite recenti</h3>
+      <ul id="recent"></ul>
+    </div>
+
+    <footer>
+      <span>LightWebVTT <span id="version"></span></span>
+      <select id="lang" aria-label="Lingua / Language">
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </footer>
+  </div>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

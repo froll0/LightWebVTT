@@ -1,16 +1,67 @@
 # LightWebVTT
 
-Tavolo virtuale (Virtual TableTop) per giochi di ruolo: **open-source, self-hosted, web, leggerissimo**.
-Funziona in qualsiasi browser, anche su PC datati; nessun account, nessuna installazione per i giocatori.
+**Tavolo virtuale (Virtual TableTop) per giochi di ruolo: open-source, self-hosted, web e leggerissimo.**
 
-## Stato del progetto
+![Il tavolo visto dal master](docs/img/tavolo-master.png)
 
-🚧 **Fase 1 — mockup e progettazione.** Non esiste ancora un programma da installare.
+- **Leggero**: il server è un solo file da ~6 MB, senza database né installazioni. I giocatori usano solo il browser e scaricano meno di 100 KB di programma.
+- **Essenziale**: la mappa occupa tutto lo schermo. Le barre degli strumenti e le finestre (chat, scena) si spostano dove vuoi, si girano, si riducono e si chiudono.
+- **Persistente**: ogni mossa, messaggio e tiro di dado è salvato subito. Spegni il server, riaccendilo: tutto è dove l'avevi lasciato.
+- **Senza account**: il master crea la partita e manda un link; i giocatori scrivono il loro nome ed entrano.
+- **Agnostico**: va bene per qualsiasi gioco di ruolo. Dadi con modificatori, vantaggio/svantaggio, tiri segreti del master.
+- **Italiano e inglese**.
 
-- Mockup interattivi: apri [`mockup/index.html`](mockup/index.html) nel browser (doppio click sul file).
-  - *Home*: entra o crea una partita.
-  - *Tavolo · Master* e *Tavolo · Giocatore*: la schermata di gioco nelle due versioni.
-  - Pulsante **Note**: mostra le note di progettazione numerate su ogni elemento.
-- Documento di progettazione: [`docs/PROGETTAZIONE.md`](docs/PROGETTAZIONE.md).
+## Cosa si può fare
 
-Le guide passo passo per **installare** e **usare** LightWebVTT verranno scritte insieme al codice e tenute aggiornate a ogni rilascio.
+| | Master | Giocatori |
+|---|:-:|:-:|
+| Mappa con griglia (immagine caricata o griglia vuota), più scene | ✓ | vedono la scena attiva |
+| Token con immagine o iniziali, punti ferita, dimensione | crea, modifica, nasconde | muovono i propri |
+| Nebbia di guerra | scopre e copre | vedono solo le aree scoperte |
+| Righello, disegno a mano libera, ping | ✓ | ✓ |
+| Chat e dadi (`/r 1d20+4`, `/r 4d6kh3`, …) | anche tiri segreti (`/gr`) | ✓ |
+
+I giocatori non ricevono mai i token nascosti, quelli coperti dalla nebbia né i tiri segreti: il filtro è fatto sul server.
+
+## Iniziare
+
+1. **[Installa LightWebVTT](docs/INSTALLAZIONE.md)**: scarica il file per il tuo sistema e avvialo.
+2. **[Impara a usarlo](docs/GUIDA.md)**: guida passo passo per master e giocatori.
+
+Avvio rapido da codice sorgente (serve [Go](https://go.dev/dl/) 1.24 o successivo):
+
+```bash
+git clone https://github.com/froll0/LightWebVTT.git
+```
+
+```bash
+cd LightWebVTT && go run .
+```
+
+Poi apri http://localhost:8080 nel browser.
+
+## Documentazione
+
+- [Installazione](docs/INSTALLAZIONE.md): avvio su Windows, macOS, Linux, Raspberry Pi e Docker; giocare in rete locale e su Internet; backup e aggiornamenti.
+- [Guida d'uso](docs/GUIDA.md): creare una partita, preparare le scene, giocare.
+- [Progettazione](docs/PROGETTAZIONE.md): principi, architettura e modello dei dati, per chi vuole contribuire.
+
+## Contribuire
+
+Il progetto non ha dipendenze esterne: server in Go (sola libreria standard), client in HTML, CSS e JavaScript puri, senza passaggi di build.
+
+```bash
+go test ./...
+```
+
+I test nel browser (`test/e2e.js`) usano Playwright: le istruzioni sono in cima al file.
+
+## Licenza
+
+[GNU Affero General Public License v3.0 o successiva](LICENSE). Puoi usare, modificare e ridistribuire LightWebVTT liberamente; se offri una versione modificata come servizio online, devi rendere disponibile il codice delle modifiche.
+
+---
+
+### In English
+
+LightWebVTT is a lightweight, self-hosted, open-source virtual tabletop for role-playing games. One ~6 MB executable, no database, no accounts; players only need a browser. The interface is available in English and Italian (switch it from the ☰ menu or the home page). The documentation is currently in Italian; the install steps in short: download the release for your system from the [Releases page](https://github.com/froll0/LightWebVTT/releases), run it, open http://localhost:8080, create a game and send the invite link to your players. Licensed under AGPL-3.0-or-later.

@@ -1,0 +1,11 @@
+# Avvio con Docker Compose: docker compose up -d
+services:
+  lightwebvtt:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    # environment:
+    #   LVTT_CREATE_PASSWORD: "cambiami"   # solo chi la conosce può creare partite

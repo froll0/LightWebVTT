@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Controlli e test del server
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test nel browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          go run . -addr 127.0.0.1:8099 -data "$RUNNER_TEMP/lvtt" &
+          sleep 3
+          node test/e2e.js
