@@ -3,7 +3,7 @@
 > Stato: **proposta da approvare**. Niente di questo è ancora sviluppato.
 > Le schermate sono nel mockup: `mockup/tavolo.html` (finestre Scheda e
 > Compendio), `mockup/home.html` (scelta del sistema), `mockup/admin.html`
-> (amministrazione e store).
+> (moduli del server), `mockup/store.html` (sito dello store).
 
 ## 1. Che cos'è un modulo
 
@@ -37,18 +37,29 @@ Principi, gli stessi del progetto:
 | Dove | Cosa cambia |
 |---|---|
 | Home, "Crea una partita" | Un campo in più: **Sistema di gioco** (i moduli installati, oppure "Nessuno"). |
-| Barra degli strumenti | Due pulsanti: **Scheda** (tasto K) e **Compendio** (tasto L). |
-| Finestra Scheda | Il giocatore vede la propria scheda; il master tutte, con un selettore. Ogni valore con un dado è cliccabile e tira in chat con l'etichetta. |
+| Barra degli strumenti | Due pulsanti: **Schede** (tasto K) e **Compendio** (tasto L). Schede apre l'elenco delle schede che puoi vedere. |
+| Finestre Scheda | **Una finestra per scheda**: se ne tengono aperte quante si vuole (il master ha sotto mano i PNG di uno scontro). Finestra ampia (circa 680 px, su due colonne) con un pulsante per **ingrandirla** a tutto schermo. Ogni valore con un dado è cliccabile e tira in chat con l'etichetta. |
 | Finestra Compendio | Ricerca, categorie, scheda della voce. Formule di dado cliccabili. Il master mette un mostro sulla mappa (diventa un token con la sua scheda); i giocatori aggiungono incantesimi e oggetti alla scheda. |
 | Popup del token | Pulsante **Scheda**. |
-| `/admin` | Pagina dell'amministratore del server: moduli installati, aggiornamenti, store, installazione da file. |
+| `/admin` ("Moduli del server", link in fondo alla home) | Moduli installati, aggiornamenti, store, installazione da file. |
+| Sito dello store | Sito pubblico e gratuito per sfogliare, installare e pubblicare moduli. |
 
 Chi può fare cosa:
 
-- **Master**: vede e modifica tutte le schede; mette mostri dal compendio.
-- **Giocatore**: vede e modifica la scheda dei token che controlla.
-- **Amministratore del server** (chi ospita LightWebVTT, con la password
-  del server): installa, aggiorna e rimuove moduli.
+- **Master**: vede e modifica tutte le schede; mette mostri dal compendio;
+  decide i **permessi di ogni scheda**, con un selettore nella scheda:
+  - *Privata*: la vedono e modificano solo il proprietario e il master
+    (predefinito);
+  - *Visibile a tutti*: gli altri giocatori la leggono, senza modificarla
+    né tirare dadi da lì;
+  - *Modificabile da tutti*: utile per una scheda di gruppo, un PNG alleato,
+    il bottino.
+- **Giocatore**: vede le proprie schede e quelle che il master ha reso
+  visibili; modifica le proprie e quelle modificabili da tutti.
+- **Chi gestisce i moduli**: chi conosce la **password per creare partite**
+  del server (`-create-password`, che esiste già). Se il server non ne ha
+  una, chiunque lo apra, esattamente come per creare partite. Nessuna
+  password in più.
 
 ## 3. Com'è fatto un modulo
 
@@ -200,25 +211,28 @@ una lingua si usa la prima di `languages`.
   come valori dei soli campi non calcolati.
   ```json
   "sheets": { "s1": { "kind": "character", "owner": "p2", "token": "t3",
+                      "access": "private",
                       "values": { "name": "Arianna", "dex": 17, "level": 3 } } }
   ```
+  `access`: `private` | `read` | `edit`. Il server manda a ogni giocatore
+  solo le schede che può vedere, come fa già con i token nascosti.
 - La partita ricorda `system: "srd52@1.0.0"`. Se il modulo viene
   aggiornato, la partita usa la nuova versione; se viene rimosso, la
   partita si apre lo stesso, senza schede, e i dati restano lì.
 
-## 5. Amministrazione
+## 5. Moduli del server
 
-Pagina `/admin`, protetta da una **password del server**
-(`-admin-password` / `LVTT_ADMIN_PASSWORD`). Senza password impostata la
-pagina è disattivata e i moduli si installano copiando la cartella in
-`data/modules/` e riavviando.
-
+Pagina `/admin`, con il link "Moduli del server" in fondo alla home.
+Chiunque la può aprire per vedere quali sistemi ci sono; per cambiare
+qualcosa serve la **password per creare partite** (se il server ne ha una).
 Si può:
 
 - vedere i moduli installati, con versione, autore, licenza e quante
   partite li usano;
 - aggiornarli e rimuoverli;
-- installarli dallo store, o caricando un `.zip`.
+- installarli dallo store, o caricando un `.zip`;
+- in alternativa, senza browser: copiare la cartella del modulo in
+  `data/modules/` e riavviare.
 
 Controlli all'installazione: dimensione massima, solo file `.json`,
 immagini (`png`, `jpg`, `webp`, `svg` senza script) e `LICENSE`; manifesto
@@ -226,22 +240,34 @@ valido; formule valide; compatibilità con la versione di LightWebVTT.
 
 ## 6. Lo store gratuito
 
-Uno store **semplice e gratuito per sempre**, senza server da mantenere:
+Un **sito statico**, gratuito per sempre e senza server da mantenere:
 
-- un repository pubblico su GitHub (`LightWebVTT-modules`) con un file
-  `index.json`: per ogni modulo id, nome, descrizione, autori, licenza,
-  lingue, versioni, link al `.zip` e la sua impronta **sha256**;
-- **pubblicare** un modulo = aprire una pull request che aggiunge la
-  propria voce. Una verifica automatica controlla che lo zip sia valido,
-  che l'impronta corrisponda e che la licenza sia dichiarata;
-- il server di ogni master scarica `index.json` solo quando l'amministratore
-  apre la scheda Store, e verifica l'impronta di ogni zip che scarica;
-- chi ospita LightWebVTT può indicare un altro indice
-  (`-store-url`), o nessuno.
+- **Dove**: un repository pubblico su GitHub (`LightWebVTT-modules`) con
+  una cartella per modulo (solo i dati dell'elenco, non i moduli). Da lì
+  GitHub Actions genera il sito (GitHub Pages) e un `index.json` con, per
+  ogni modulo, id, nome, descrizione, autori, licenza, lingue, versioni,
+  link al `.zip` e la sua impronta **sha256**.
+- **Sfogliare**: sul sito si cerca, si filtra per lingua, si apre la pagina
+  del modulo (descrizione, immagini, versioni, licenza, attribuzione).
+- **Installare**: il sito non può toccare il server di nessuno. "Apri e
+  installa" ricorda l'indirizzo del tuo LightWebVTT e apre
+  `https://tuo-server/admin?installa=<id>`: lì si conferma con la password
+  per creare partite. Lo stesso elenco compare anche nella scheda Store di
+  `/admin`, che scarica `index.json` solo quando la apri. Ogni zip scaricato
+  viene verificato con l'impronta.
+- **Pubblicare**: dal sito, "Pubblica un modulo": si incolla il link allo
+  zip (per esempio un rilascio su GitHub del proprio progetto). Il sito
+  legge il `module.json`, controlla zip, licenza, formule e unicità dell'id,
+  e prepara la **pull request** al repository dello store (serve solo un
+  account GitHub). Una verifica automatica la ricontrolla; un revisore
+  della comunità la approva e il modulo compare sul sito e in tutti i
+  server. Aggiornare = stessa cosa con la nuova versione.
+- Chi ospita LightWebVTT può indicare un altro indice (`-store-url`) o
+  nessuno.
 
-Nessun account, nessun pagamento, nessun tracciamento. I numeri di
-installazioni del mockup sono un'idea facoltativa (si potrebbero contare
-dai download dei rilasci su GitHub).
+Nessun account dello store, nessun pagamento, nessun tracciamento. Il
+numero di installazioni è facoltativo (si può contare dai download dei
+rilasci su GitHub).
 
 ## 7. Il modulo SRD 5.2 (incluso)
 
@@ -290,5 +316,6 @@ Da scrivere insieme al codice, in `docs/SVILUPPARE-MODULI.md`:
 2. **v0.3** Compendio: indice e ricerca lato server, finestra Compendio,
    mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2 incluso
    (prima in inglese).
-3. **v0.4** `/admin`, installazione da zip, store gratuito, guida per
-   sviluppare moduli. Traduzione italiana dell'SRD 5.2.
+3. **v0.4** "Moduli del server", installazione da zip, store gratuito
+   (repository, sito, pubblicazione), guida per sviluppare moduli.
+   Traduzione italiana dell'SRD 5.2.

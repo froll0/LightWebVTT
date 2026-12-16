@@ -8,8 +8,12 @@
 </head>
 <body data-page="admin">
 <main class="admin">
-  <h1 data-note="Amministrazione del server: una pagina sola, raggiungibile da /admin, protetta da una password del server (diversa da quella del master di una partita). Chi ospita LightWebVTT decide quali sistemi di gioco offrire.">Amministrazione del server</h1>
+  <h1>Moduli del server</h1>
   <p class="lead">Sistemi di gioco installati su questo server. Chi crea una partita sceglie tra questi.</p>
+  <div class="gate" data-note="Nessuna password in più: per installare, aggiornare o rimuovere moduli serve la stessa password che serve per creare partite (-create-password). Se il server non ne ha una, chiunque lo apra può gestire i moduli, come oggi chiunque può creare partite. Questa pagina si apre dal link «Moduli del server» in fondo alla home.">
+    <span>Per installare o rimuovere moduli serve la <b>password per creare partite</b> di questo server.</span>
+    <input type="password" placeholder="password" style="width:180px"><button class="primary">Sblocca</button>
+  </div>
 
   <div class="tabs-top" id="tabs">
     <button class="on" data-t="inst">Installati · 2</button>
@@ -45,7 +49,7 @@
 
   <!-- STORE -->
   <section data-t="store" hidden>
-    <div class="bar-top" data-note="Store: un elenco pubblico e gratuito di moduli (un indice su GitHub). Il server lo scarica solo quando apri questa scheda. Ogni modulo dichiara autore, licenza e versione di LightWebVTT con cui funziona; il file scaricato è verificato con la sua impronta sha256.">
+    <div class="bar-top" data-note="Store: lo stesso elenco del sito dello store (un file index.json pubblicato con il sito). Il server lo scarica solo quando apri questa scheda. Ogni modulo dichiara autore, licenza e versione di LightWebVTT con cui funziona; il file scaricato è verificato con la sua impronta sha256.">
       <h2>Store gratuito</h2>
       <input placeholder="Cerca un gioco…">
     </div>
@@ -91,7 +95,7 @@
         <div class="acts"><button disabled>Non compatibile</button></div>
       </div>
     </div>
-    <p style="color:var(--muted);font-size:13px;margin-top:18px" data-note="Pubblicare un modulo: si apre una richiesta (pull request) al repository pubblico dello store con il link al modulo. Nessun pagamento, nessun account LightWebVTT: lo store è e resterà gratuito.">Hai creato un modulo? <a href="#" style="color:var(--accent)">Pubblicalo nello store</a>: è gratuito.</p>
+    <p style="color:var(--muted);font-size:13px;margin-top:18px">Sfoglia lo store anche sul sito <a href="store.html" style="color:var(--accent)">moduli.lightwebvtt</a>, dove puoi anche pubblicare un tuo modulo, gratis.</p>
   </section>
 </main>
 <script>

@@ -249,3 +249,21 @@ body.player .gm-only { display: none !important; }
 .tabs-top button { background: transparent; border-radius: var(--r) var(--r) 0 0; padding: 9px 14px; color: var(--muted); }
 .tabs-top button.on { background: var(--surface); color: var(--text); }
 .drop { border: 2px dashed var(--surface-2); border-radius: var(--r); padding: 14px; text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+/* schede: più finestre, più grandi, permessi */
+.menu .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.menu [data-open] { display: flex; align-items: center; }
+.menu-title { font-size: 11px; color: var(--muted); padding: 6px 10px 2px; }
+.pane.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 18px; align-content: start; }
+.stats { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); }
+.win.sheet.max { left: 56px !important; top: 12px !important; width: calc(100vw - 112px) !important; height: calc(100vh - 70px) !important; resize: none; }
+.win-head .badge { font-size: 11px; color: var(--muted); background: var(--surface); padding: 1px 7px; border-radius: 9px; margin-right: 4px; }
+.sheet.ro [data-roll] { pointer-events: none; }
+.sheet.ro .rowbtn .v, .sheet.ro .roll-link { color: var(--text); }
+.vis { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--muted); }
+.vis select { font-size: 12px; padding: 4px 6px; }
+.gate { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--surface); border-radius: var(--r); padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.gate span { flex: 1; min-width: 240px; }
+.foot { text-align: center; font-size: 13px; margin-top: 22px; color: var(--muted); }
+.foot a { color: var(--muted); }
+.pane[hidden] { display: none !important; }

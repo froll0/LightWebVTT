@@ -97,7 +97,7 @@
   <span class="sep"></span>
   <button data-win="win-chat" class="on" title="Chat e dadi (C)">
     <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="count" id="unread" hidden>0</span></button>
-  <button data-win="win-sheet" title="Schede dei personaggi (K)" data-note="Moduli: con un sistema di gioco compaiono due finestre in più. Scheda (K): il giocatore vede la propria, il master tutte. Compendio (L): regole, mostri, incantesimi, oggetti del modulo.">
+  <button id="btn-sheets" title="Schede dei personaggi (K)" data-note="Moduli: con un sistema di gioco compaiono due pulsanti in più. Schede (K) apre l'elenco delle schede: ognuna si apre nella sua finestra, se ne possono tenere aperte quante si vuole. Compendio (L): regole, mostri, incantesimi, oggetti del modulo.">
     <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
   <button data-win="win-comp" title="Compendio (L)">
     <svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/></svg></button>
@@ -156,76 +156,11 @@
   </div>
 </section>
 
-<!-- FINESTRA SCHEDA (dal modulo) -->
-<section class="float win" id="win-sheet" style="left:64px;top:72px;width:350px;height:590px" data-note="La scheda è disegnata dal modulo, non da LightWebVTT: campi, calcoli (modificatori, bonus) e tiri sono descritti nei file del modulo. Ogni valore cliccabile tira i dadi in chat con l'etichetta giusta.">
-  <header class="win-head">
-    <span class="grip"></span><b>Scheda · Arianna</b>
-    <select class="gm-only" style="padding:2px 4px;font-size:12px;margin-right:4px"><option>Arianna</option><option>Bruno</option><option>Ciro</option><option>Goblin guerriero</option></select>
-    <button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button>
-  </header>
-  <div class="sheet-head">
-    <span class="por" style="background:#5cb85c">A</span>
-    <div style="flex:1"><b>Arianna</b><small>Ranger 3 · Elfa · Guida</small></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><small>CA</small><b>15</b></div>
-    <div class="stat"><small>PF</small><input value="18" aria-label="Punti ferita"><small>/ 28</small></div>
-    <div class="stat" data-roll="1d20+3" data-label="Iniziativa" style="cursor:pointer"><small>Iniziativa</small><b>+3</b></div>
-    <div class="stat"><small>Velocità</small><b>9 m</b></div>
-    <div class="stat"><small>Compet.</small><b>+2</b></div>
-  </div>
-  <div class="subtabs" id="sheet-tabs">
-    <button class="on" data-p="car">Caratteristiche</button><button data-p="az">Azioni</button><button data-p="inc">Magie</button><button data-p="inv">Zaino</button><button data-p="note">Note</button>
-  </div>
-  <div class="pane" data-p="car">
-    <div class="abil">
-      <button data-roll="1d20+0" data-label="Prova di Forza"><small>FOR</small><b>+0</b><span>10</span></button>
-      <button data-roll="1d20+3" data-label="Prova di Destrezza"><small>DES</small><b>+3</b><span>17</span></button>
-      <button data-roll="1d20+2" data-label="Prova di Costituzione"><small>COS</small><b>+2</b><span>14</span></button>
-      <button data-roll="1d20+1" data-label="Prova di Intelligenza"><small>INT</small><b>+1</b><span>12</span></button>
-      <button data-roll="1d20+2" data-label="Prova di Saggezza"><small>SAG</small><b>+2</b><span>15</span></button>
-      <button data-roll="1d20-1" data-label="Prova di Carisma"><small>CAR</small><b>−1</b><span>8</span></button>
-    </div>
-    <div class="rows">
-      <h5>Tiri salvezza</h5>
-      <button class="rowbtn" data-roll="1d20+2" data-label="TS Forza"><span class="prof on"></span><span class="t">Forza</span><span class="v">+2</span></button>
-      <button class="rowbtn" data-roll="1d20+5" data-label="TS Destrezza"><span class="prof on"></span><span class="t">Destrezza</span><span class="v">+5</span></button>
-      <button class="rowbtn" data-roll="1d20+2" data-label="TS Costituzione"><span class="prof"></span><span class="t">Costituzione</span><span class="v">+2</span></button>
-      <button class="rowbtn" data-roll="1d20+2" data-label="TS Saggezza"><span class="prof"></span><span class="t">Saggezza</span><span class="v">+2</span></button>
-      <h5>Abilità</h5>
-      <button class="rowbtn" data-roll="1d20+3" data-label="Acrobazia"><span class="prof"></span><span class="t">Acrobazia <small style="color:var(--muted)">DES</small></span><span class="v">+3</span></button>
-      <button class="rowbtn" data-roll="1d20+5" data-label="Furtività"><span class="prof on"></span><span class="t">Furtività <small style="color:var(--muted)">DES</small></span><span class="v">+5</span></button>
-      <button class="rowbtn" data-roll="1d20+3" data-label="Natura"><span class="prof on"></span><span class="t">Natura <small style="color:var(--muted)">INT</small></span><span class="v">+3</span></button>
-      <button class="rowbtn" data-roll="1d20+6" data-label="Percezione"><span class="prof ex" title="Maestria"></span><span class="t">Percezione <small style="color:var(--muted)">SAG</small></span><span class="v">+6</span></button>
-      <button class="rowbtn" data-roll="1d20+4" data-label="Sopravvivenza"><span class="prof on"></span><span class="t">Sopravvivenza <small style="color:var(--muted)">SAG</small></span><span class="v">+4</span></button>
-      <button class="rowbtn" style="color:var(--muted)">Mostra tutte le 18 abilità…</button>
-    </div>
-  </div>
-  <div class="pane" data-p="az" hidden>
-    <div class="rows">
-      <h5>Attacchi</h5>
-      <div class="attack"><span>Arco lungo<small>gittata 45/180 m</small></span><button data-roll="1d20+7" data-label="Arco lungo · attacco">+7</button><button data-roll="1d8+3" data-label="Arco lungo · danni perforanti">1d8+3</button></div>
-      <div class="attack"><span>Spada corta<small>mischia · leggera</small></span><button data-roll="1d20+5" data-label="Spada corta · attacco">+5</button><button data-roll="1d6+3" data-label="Spada corta · danni perforanti">1d6+3</button></div>
-      <h5>Privilegi</h5>
-      <p style="margin:4px 6px;font-size:13px"><b>Nemico prescelto.</b> Conosci sempre <button class="roll-link" data-comp="Marchio del cacciatore">Marchio del cacciatore</button>…</p>
-    </div>
-  </div>
-  <div class="pane" data-p="inc" hidden>
-    <div class="rows">
-      <h5>Slot di 1° livello</h5>
-      <div style="display:flex;gap:6px;padding:2px 6px"><span class="prof on" style="width:14px;height:14px"></span><span class="prof on" style="width:14px;height:14px"></span><span class="prof" style="width:14px;height:14px"></span></div>
-      <h5>Incantesimi preparati</h5>
-      <button class="rowbtn" data-comp="Marchio del cacciatore"><span class="t">Marchio del cacciatore <small style="color:var(--muted)">1° · azione bonus · concentrazione</small></span><span class="v">1d6</span></button>
-      <button class="rowbtn" data-comp="Cura ferite"><span class="t">Cura ferite <small style="color:var(--muted)">1° · azione</small></span><span class="v">2d8+2</span></button>
-      <button class="rowbtn" style="color:var(--muted)">+ Aggiungi dal compendio</button>
-    </div>
-  </div>
-  <div class="pane" data-p="inv" hidden><div class="rows"><h5>Equipaggiamento</h5><button class="rowbtn"><span class="t">Armatura di cuoio borchiato</span><span class="v">indossata</span></button><button class="rowbtn" data-comp="Pozione di guarigione"><span class="t">Pozione di guarigione ×2</span><span class="v">2d4+2</span></button><h5>Monete</h5><p style="margin:4px 6px">23 mo · 14 ma · 5 mr</p></div></div>
-  <div class="pane" data-p="note" hidden><textarea style="width:100%;height:200px;background:var(--surface-2);color:var(--text);border:0;border-radius:4px;padding:8px;font:inherit">Cerco il fratello scomparso vicino alla cripta.</textarea></div>
-</section>
+<!-- FINESTRE SCHEDA (dal modulo): una per personaggio, generate dallo script -->
+<div id="sheets"></div>
 
 <!-- FINESTRA COMPENDIO (dal modulo) -->
-<section class="float win" id="win-comp" style="left:64px;top:72px;width:560px;height:470px" hidden data-note="Compendio: ricerca in tutto il contenuto del modulo. Le formule dei dadi sono cliccabili. Il master può trascinare (o mettere con un click) un mostro sulla mappa: diventa un token con la sua scheda. I giocatori aggiungono incantesimi e oggetti alla propria scheda.">
+<section class="float win" id="win-comp" style="left:770px;top:72px;width:560px;height:470px" hidden data-note="Compendio: ricerca in tutto il contenuto del modulo. Le formule dei dadi sono cliccabili. Il master può trascinare (o mettere con un click) un mostro sulla mappa: diventa un token con la sua scheda. I giocatori aggiungono incantesimi e oggetti alla propria scheda.">
   <header class="win-head">
     <span class="grip"></span><b>Compendio · SRD 5.2</b>
     <button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button>
@@ -249,6 +184,89 @@ const $ = s => document.querySelector(s);
 const hint = $('#hint');
 const say = t => { hint.textContent = t; hint.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => hint.style.opacity = 0, 3500); };
 say(hint.textContent);
+
+// ===== Schede (dal modulo): una finestra per personaggio =====
+const VIS = { private: 'Privata: proprietario e master', all: 'Visibile a tutti, sola lettura', edit: 'Modificabile da tutti' };
+const sheets = [
+  { id: 'a', n: 'Arianna', c: '#5cb85c', sub: 'Ranger 3 · Elfa · Guida', owner: 'Arianna', vis: 'private', ab: [10, 17, 14, 12, 15, 8], ac: 15, hp: [18, 28], lv: 3 },
+  { id: 'b', n: 'Bruno', c: '#5b9bd5', sub: 'Guerriero 3 · Nano · Soldato', owner: 'Bruno', vis: 'all', ab: [17, 12, 16, 8, 13, 10], ac: 18, hp: [30, 30], lv: 3 },
+  { id: 'c', n: 'Ciro', c: '#e5534b', sub: 'Mago 3 · Umano · Saggio', owner: 'Ciro', vis: 'private', ab: [8, 14, 13, 17, 12, 10], ac: 12, hp: [9, 16], lv: 3 },
+  { id: 'g1', n: 'Goblin 1', c: '#c9bc9c', sub: 'Mostro · Goblin guerriero', owner: null, vis: 'private', ab: [8, 15, 10, 10, 8, 8], ac: 15, hp: [7, 7], lv: 1 },
+];
+const AB = [['FOR', 'Forza'], ['DES', 'Destrezza'], ['COS', 'Costituzione'], ['INT', 'Intelligenza'], ['SAG', 'Saggezza'], ['CAR', 'Carisma']];
+const SKILLS = [['Acrobazia', 1], ['Addestrare animali', 4], ['Arcano', 3], ['Atletica', 0], ['Furtività', 1, 1], ['Indagare', 3], ['Inganno', 5], ['Intimidire', 5], ['Intrattenere', 5], ['Intuizione', 4], ['Medicina', 4], ['Natura', 3, 1], ['Percezione', 4, 2], ['Persuasione', 5], ['Rapidità di mano', 1], ['Religione', 3], ['Sopravvivenza', 4, 1], ['Storia', 3]];
+const mod = v => Math.floor((v - 10) / 2), sg = v => (v < 0 ? '−' : '+') + Math.abs(v);
+const canSee = s => isGM || s.owner === me || s.vis !== 'private';
+const canEdit = s => isGM || s.owner === me || s.vis === 'edit';
+function sheetHTML(s, i) {
+  const pb = 2 + Math.floor((s.lv - 1) / 4), m = s.ab.map(mod), ro = !canEdit(s), who = s.owner === me ? '' : ' · ' + s.n;
+  const row = (label, bonus, prof, tag) => `<button class="rowbtn" data-roll="1d20${sg(bonus).replace('−', '-')}" data-label="${label}${who}"><span class="prof ${prof === 2 ? 'ex' : prof ? 'on' : ''}"></span><span class="t">${label}${tag ? ` <small style="color:var(--muted)">${tag}</small>` : ''}</span><span class="v">${sg(bonus)}</span></button>`;
+  return `<section class="float win sheet${ro ? ' ro' : ''}" id="win-sheet-${s.id}" hidden style="left:${70 + i * 30}px;top:${60 + i * 26}px;width:680px;height:610px">
+  <header class="win-head"><span class="grip"></span><b>Scheda · ${s.n}</b>
+    ${ro ? '<span class="badge">sola lettura</span>' : ''}
+    <button data-max title="Ingrandisci / riduci">⛶</button><button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button></header>
+  <div class="sheet-head">
+    <span class="por" style="background:${s.c}">${s.n[0]}</span>
+    <div style="flex:1"><b>${s.n}</b><small>${s.sub}${s.owner ? ' · di ' + s.owner : ''}</small></div>
+    ${isGM ? `<label class="vis" data-note="Permessi della scheda, decisi dal master per ognuna: privata (solo il proprietario e il master), visibile a tutti in sola lettura, oppure modificabile da tutti (utile per una scheda di gruppo, un PNG alleato, il bottino).">Chi la vede<select>${Object.entries(VIS).map(([k, v]) => `<option value="${k}"${k === s.vis ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
+  </div>
+  <div class="stats">
+    <div class="stat"><small>CA</small><b>${s.ac}</b></div>
+    <div class="stat"><small>PF</small><input value="${s.hp[0]}" aria-label="Punti ferita"${ro ? ' disabled' : ''}><small>/ ${s.hp[1]}</small></div>
+    <div class="stat" data-roll="1d20${sg(m[1]).replace('−', '-')}" data-label="Iniziativa${who}" style="cursor:pointer"><small>Iniziativa</small><b>${sg(m[1])}</b></div>
+    <div class="stat"><small>Velocità</small><b>9 m</b></div>
+    <div class="stat"><small>Competenza</small><b>+${pb}</b></div>
+    <div class="stat"><small>Livello</small><b>${s.lv}</b></div>
+  </div>
+  <div class="subtabs">
+    <button class="on" data-p="car">Caratteristiche</button><button data-p="az">Azioni</button><button data-p="inc">Incantesimi</button><button data-p="inv">Inventario</button><button data-p="note">Note</button>
+  </div>
+  <div class="pane cols" data-p="car">
+    <div>
+      <div class="abil">${AB.map(([k, n], j) => `<button data-roll="1d20${sg(m[j]).replace('−', '-')}" data-label="Prova di ${n}${who}"><small>${k}</small><b>${sg(m[j])}</b><span>${s.ab[j]}</span></button>`).join('')}</div>
+      <div class="rows"><h5>Tiri salvezza</h5>${AB.map(([k, n], j) => row(n, m[j] + (j < 2 ? pb : 0), j < 2)).join('')}</div>
+    </div>
+    <div class="rows"><h5 style="margin-top:0">Abilità</h5>${SKILLS.map(([n, j, p]) => row(n, m[j] + (p ? pb * p : 0), p, AB[j][0])).join('')}</div>
+  </div>
+  <div class="pane cols" data-p="az" hidden>
+    <div class="rows">
+      <h5 style="margin-top:0">Attacchi</h5>
+      <div class="attack"><span>Arco lungo<small>gittata 45/180 m</small></span><button data-roll="1d20+7" data-label="Arco lungo · attacco">+7</button><button data-roll="1d8+3" data-label="Arco lungo · danni perforanti">1d8+3</button></div>
+      <div class="attack"><span>Spada corta<small>mischia · leggera</small></span><button data-roll="1d20+5" data-label="Spada corta · attacco">+5</button><button data-roll="1d6+3" data-label="Spada corta · danni perforanti">1d6+3</button></div>
+    </div>
+    <div class="rows">
+      <h5 style="margin-top:0">Privilegi</h5>
+      <p style="margin:4px 6px;font-size:13px"><b>Nemico prescelto.</b> Conosci sempre <button class="roll-link" data-comp="Marchio del cacciatore">Marchio del cacciatore</button> e puoi lanciarlo senza slot due volte per riposo lungo.</p>
+      <p style="margin:4px 6px;font-size:13px"><b>Esploratore abile.</b> Maestria in Percezione; due lingue in più.</p>
+    </div>
+  </div>
+  <div class="pane cols" data-p="inc" hidden>
+    <div class="rows">
+      <h5 style="margin-top:0">Slot di 1° livello</h5>
+      <div style="display:flex;gap:6px;padding:2px 6px"><span class="prof on" style="width:14px;height:14px"></span><span class="prof on" style="width:14px;height:14px"></span><span class="prof" style="width:14px;height:14px"></span></div>
+    </div>
+    <div class="rows">
+      <h5 style="margin-top:0">Incantesimi preparati</h5>
+      <button class="rowbtn" data-comp="Marchio del cacciatore"><span class="t">Marchio del cacciatore <small style="color:var(--muted)">1° · azione bonus</small></span><span class="v">1d6</span></button>
+      <button class="rowbtn" data-comp="Cura ferite"><span class="t">Cura ferite <small style="color:var(--muted)">1° · azione</small></span><span class="v">2d8+2</span></button>
+      <button class="rowbtn" style="color:var(--muted)">+ Aggiungi dal compendio</button>
+    </div>
+  </div>
+  <div class="pane cols" data-p="inv" hidden><div class="rows"><h5 style="margin-top:0">Equipaggiamento</h5><button class="rowbtn"><span class="t">Armatura di cuoio borchiato</span><span class="v">indossata</span></button><button class="rowbtn" data-comp="Pozione di guarigione"><span class="t">Pozione di guarigione ×2</span><span class="v">2d4+2</span></button></div><div class="rows"><h5 style="margin-top:0">Monete</h5><p style="margin:4px 6px">23 mo · 14 ma · 5 mr</p></div></div>
+  <div class="pane" data-p="note" hidden><textarea style="width:100%;height:100%;min-height:200px;background:var(--surface-2);color:var(--text);border:0;border-radius:4px;padding:8px;font:inherit"${ro ? ' disabled' : ''}>Cerco il fratello scomparso vicino alla cripta.</textarea></div>
+</section>`;
+}
+$('#sheets').innerHTML = sheets.filter(canSee).map(sheetHTML).join('');
+document.querySelectorAll('.win.sheet').forEach(w => {
+  w.querySelectorAll('.subtabs button').forEach(b => b.onclick = () => {
+    w.querySelectorAll('.subtabs button').forEach(x => x.classList.toggle('on', x === b));
+    w.querySelectorAll('.pane').forEach(p => p.hidden = p.dataset.p !== b.dataset.p);
+  });
+  w.querySelector('[data-max]').onclick = () => { w.classList.toggle('max'); w.style.zIndex = ++z; };
+  const sel = w.querySelector('.vis select');
+  if (sel) sel.onchange = () => say(`${w.id.slice(10)} → ${VIS[sel.value]}`.replace(/^\w+/, sheets.find(x => 'win-sheet-' + x.id === w.id).n));
+});
+const sheetWin = id => document.getElementById('win-sheet-' + id);
 
 // ===== Barre e finestre flottanti =====
 const KEY = 'lvtt-mock-layout-' + (isGM ? 'gm' : 'pl');
@@ -419,7 +437,9 @@ function showPop(t, e) {
     (edit ? `<input value="${t.hp[0]}"> / ${t.hp[1]}` : `${t.hp[0]}/${t.hp[1]}`) + `</div>` +
     `<div class="acts"><button data-sheet>Scheda</button>` +
     (isGM ? `<button>Modifica</button><button>${t.hidden ? 'Mostra' : 'Nascondi'}</button><button style="color:var(--danger)">Elimina</button>` : '') + `</div>`;
-  pop.querySelector('[data-sheet]').onclick = () => { pop.hidden = true; showWin($('#win-sheet'), true); };
+  const sw = sheetWin(t.id);
+  pop.querySelector('[data-sheet]').hidden = !sw;
+  pop.querySelector('[data-sheet]').onclick = () => { pop.hidden = true; showWin(sw, true); };
   pop.style.left = Math.min(e.clientX + 12, innerWidth - 220) + 'px';
   pop.style.top = Math.min(e.clientY + 12, innerHeight - 110) + 'px';
   pop.hidden = false;
@@ -487,10 +507,7 @@ addEventListener('click', e => {
   const c = e.target.closest('[data-comp]');
   if (c) { showWin($('#win-comp'), true); openEntry(c.dataset.comp); }
 });
-document.querySelectorAll('#sheet-tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#sheet-tabs button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('#win-sheet .pane').forEach(p => p.hidden = p.dataset.p !== b.dataset.p);
-});
+
 const R = (expr, label) => `<button class="roll-link" data-roll="${expr}" data-label="${label}">${expr.replace('1d20', '')}</button>`;
 const D = (expr, label) => `<button class="roll-link" data-roll="${expr}" data-label="${label}">${expr}</button>`;
 const entries = [
@@ -547,14 +564,23 @@ $('#comp-det').onclick = e => {
 };
 cur = isGM ? entries[0] : entries[3];
 renderComp();
+function sheetMenu(anchor) {
+  const vis = sheets.filter(canSee);
+  openMenu(anchor, `<div class="menu-title">Schede</div>` + vis.map(x =>
+    `<button data-open="${x.id}"><span class="dot" style="background:${x.c}"></span>${x.n}` +
+    `<small style="margin-left:auto;color:var(--muted)">${x.owner === me ? 'tua' : !canEdit(x) ? 'sola lettura' : isGM ? { private: 'privata', all: 'visibile', edit: 'condivisa' }[x.vis] : 'condivisa'}</small></button>`).join('') +
+    (isGM ? '<hr><button>+ Nuova scheda</button>' : ''));
+  menu.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { menu.hidden = true; showWin(sheetWin(b.dataset.open), true); });
+}
+$('#btn-sheets').onclick = e => sheetMenu(e.currentTarget);
 if (!localStorage.getItem(KEY)) {
-  // disposizione iniziale del mockup: il giocatore vede la propria scheda, il master il compendio
-  showWin($('#win-sheet'), !isGM);
-  showWin($('#win-comp'), isGM);
+  // disposizione iniziale del mockup: il giocatore vede la propria scheda, il master due schede e il compendio
+  if (isGM) { showWin(sheetWin('g1'), true); showWin($('#win-comp'), true); }
+  else showWin(sheetWin('a'), true);
 }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key.toLowerCase() === 'k') showWin($('#win-sheet'), $('#win-sheet').hidden);
+  if (e.key.toLowerCase() === 'k') sheetMenu($('#btn-sheets'));
   if (e.key.toLowerCase() === 'l') showWin($('#win-comp'), $('#win-comp').hidden);
 });
 
