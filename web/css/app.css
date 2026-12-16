@@ -200,3 +200,4 @@ body.player .gm-only { display: none !important; }
 .roll .label { color: var(--muted); }
 .roll .dropped { text-decoration: line-through; opacity: .5; }
 .msg .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }

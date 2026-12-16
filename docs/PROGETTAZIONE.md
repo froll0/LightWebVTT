@@ -12,6 +12,7 @@
 | **Persistenza** | Ogni modifica viene salvata sul server subito. Chiudere il browser, riavviare il server o cambiare PC non fa perdere nulla. |
 | **Self-hosted** | Un solo programma da avviare, nessun database esterno da installare. I dati sono una cartella da copiare per fare backup. |
 | **Documentazione** | Guida passo passo per l'installazione e per l'uso, aggiornata a ogni rilascio. |
+| **Niente emoji** | Né nell'interfaccia né nella documentazione: icone SVG disegnate a linee, oppure testo. |
 
 ## 2. Schermate (vedi mockup)
 
@@ -27,7 +28,7 @@ Una sola schermata per master e giocatori; il giocatore vede meno comandi.
 **La mappa occupa tutto lo schermo** e tutta l'interfaccia galleggia sopra di lei, in stile flat (superfici a tinta unita, senza bordi, ombre o sfumature).
 
 **Barre** (si trascinano dai puntini ⋮, doppio click sui puntini per girarle in verticale/orizzontale):
-- *Barra partita*: menu ☰ (invito, nome e colore, rimetti a posto l'interfaccia, esci), nome della partita e scena attiva (il master ci clicca per cambiarla per tutti), chi è connesso.
+- *Barra partita*: menu (invito, nome e colore, rimetti a posto l'interfaccia, esci), nome della partita e scena attiva (il master ci clicca per cambiarla per tutti), chi è connesso.
 - *Barra strumenti*: gli strumenti della tabella qui sotto, più i pulsanti che aprono e chiudono le finestre.
 - *Barra zoom*: −, percentuale, +, adatta allo schermo.
 
@@ -35,19 +36,19 @@ Una sola schermata per master e giocatori; il giocatore vede meno comandi.
 - *Chat e dadi* (tutti). A finestra chiusa, i nuovi messaggi diventano un numerino rosso sul pulsante della chat.
 - *Scena* (solo master): elenco token con visibilità, immagine della mappa e griglia.
 
-Posizione, orientamento, dimensione e apertura di barre e finestre sono **ricordati dal browser** di ciascuno; il menu ☰ li rimette al loro posto.
+Posizione, orientamento, dimensione e apertura di barre e finestre sono **ricordati dal browser** di ciascuno; il menu li rimette al loro posto.
 
 | Strumento | Tasto | Master | Giocatore |
 |---|---|:-:|:-:|
 | Seleziona e muovi | V | tutti i token | solo i propri |
-| Misura | M | ✓ | ✓ |
-| Disegna a mano libera | D | ✓ | ✓ |
-| Ping | P | ✓ | ✓ |
+| Misura | M | sì | sì |
+| Disegna a mano libera | D | sì | sì |
+| Ping | P | sì | sì |
 | Cancella disegni | E | tutti | solo i propri |
-| Nebbia di guerra | F | ✓ | – |
-| Aggiungi token | T | ✓ | – |
-| Apri/chiudi Chat | C | ✓ | ✓ |
-| Apri/chiudi Scena | S | ✓ | – |
+| Nebbia di guerra | F | sì | – |
+| Aggiungi token | T | sì | – |
+| Apri/chiudi Chat | C | sì | sì |
+| Apri/chiudi Scena | S | sì | – |
 
 Click su un token → scheda rapida (nome, PF; per il master anche modifica, nascondi, elimina).
 

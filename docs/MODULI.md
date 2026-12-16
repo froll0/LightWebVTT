@@ -159,9 +159,13 @@ una formula.
   `ceil`, `min`, `max`, `@campo`, e nei tiri la sintassi dei dadi che
   LightWebVTT già conosce (`2d6+3`, `2d20kh1`). Nient'altro: niente
   variabili globali, niente cicli, niente accesso alla pagina.
-- **Blocchi** di disposizione già pronti: `abilities` (griglia di
-  caratteristiche), `rows` (righe con pallino di competenza, valore e
-  tiro), `attacks` (attacco + danni), `resources`, `list`, `text`. Un
+- **Blocchi** di disposizione già pronti: `fields` (riga di campi con
+  etichetta), `stats` (riquadri con un valore grande), `abilities`
+  (caratteristica con il suo tiro salvezza e le sue abilità sotto), `rows`
+  (righe con pallino di competenza, valore e tiro), `table` (tabella con
+  colonne a scelta, es. armi o incantesimi), `track` (pallini da segnare:
+  tiri contro la morte, esaurimento, slot, usi di un privilegio),
+  `conditions`, `list`, `text`. Un
   modulo combina i blocchi; non disegna HTML proprio. Così ogni scheda è
   coerente col resto dell'interfaccia, leggera e accessibile.
 - `token`: quali campi si collegano al token sulla mappa (i PF della
@@ -282,9 +286,35 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
 - **Nome**: "SRD 5.2", non "D&D 5.5": la licenza copre il testo delle
   regole, non i marchi *Dungeons & Dragons* e *D&D*. Si può scrivere
   "compatibile con la quinta edizione".
-- Contiene: scheda del personaggio (caratteristiche, tiri salvezza,
-  abilità, attacchi, incantesimi con slot, inventario, note), scheda del
-  mostro, compendio di mostri, incantesimi, oggetti magici, equipaggiamento,
+- **Scheda del personaggio**, con tutti i campi della scheda ufficiale
+  2024:
+  - *identità*: nome, classe, sottoclasse, livello, specie, background,
+    punti esperienza, ispirazione eroica;
+  - *combattimento*: classe armatura (con scudo), punti ferita attuali,
+    massimi e temporanei, dadi vita (usati e totali), tiri contro la morte
+    (3 successi, 3 fallimenti), iniziativa, velocità, taglia, percezione
+    passiva, bonus di competenza, esaurimento (6 livelli), condizioni;
+  - *caratteristiche*: le sei caratteristiche, ognuna con punteggio,
+    modificatore, tiro salvezza e le sue abilità sotto (competenza o
+    maestria);
+  - *addestramento e competenze*: armature (leggere, medie, pesanti,
+    scudi), armi, strumenti, lingue;
+  - *armi e trucchetti offensivi*: nome, attacco o CD, danni e tipo, note
+    (proprietà e maestria dell'arma);
+  - *privilegi di classe, tratti di specie, talenti*, con i pallini degli
+    usi;
+  - *incantesimi*: caratteristica da incantatore, modificatore, CD del tiro
+    salvezza, bonus di attacco, slot dal 1° al 9° livello, elenco di
+    trucchetti e incantesimi preparati (livello, tempo di lancio, gittata,
+    concentrazione, rituale, componente materiale, note);
+  - *equipaggiamento*: oggetti, monete (MR, MA, ME, MO, MP), sintonia con
+    al massimo 3 oggetti magici;
+  - *personaggio*: allineamento, aspetto, storia e personalità, note.
+- **Scheda del mostro** nel formato del blocco statistiche: CA, iniziativa,
+  PF (con la formula), velocità, caratteristiche con modificatore e tiro
+  salvezza, abilità, sensi, lingue, grado di sfida e PE, tratti, azioni,
+  note del master.
+- Compendio di mostri, incantesimi, oggetti magici, equipaggiamento,
   classi, specie, background, talenti, condizioni e regole.
 - **Lingue**: l'SRD ufficiale è in inglese. La versione italiana va
   tradotta (la licenza lo consente) o presa da una traduzione ufficiale,

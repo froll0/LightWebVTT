@@ -32,7 +32,7 @@ Non ci sono account. Il browser si ricorda le partite in cui sei entrato: le tro
 1. Nella Home, nel riquadro **Crea una partita**, scrivi il **nome della partita** e una **password del master** (almeno 4 caratteri).
    La password serve solo a riprendere il ruolo di master da un altro PC o browser: annotala.
 2. Clicca **Crea partita**. Sei al tavolo, come master.
-3. Apri il menu **☰** (in alto a sinistra) e scegli **Copia link d'invito**.
+3. Apri il **menu** (in alto a sinistra) e scegli **Copia link d'invito**.
 4. Manda il link ai giocatori (chat, e-mail, messaggio…). In alternativa basta il **codice della partita**, per esempio `BAKO-4821`: lo vedi nel link e nelle partite recenti.
 
 > Perché il link funzioni, i giocatori devono poter raggiungere il server: vedi [Far entrare i giocatori](INSTALLAZIONE.md#4-far-entrare-i-giocatori).
@@ -51,7 +51,7 @@ Apri la finestra **Scena** con il pulsante a forma di mappa nella barra degli st
 
 - **+ Nuova scena**: scrivi il nome e conferma. La nuova scena diventa subito quella attiva.
 - Per passare a un'altra scena: clicca il suo nome nella finestra Scena, oppure clicca il nome della scena nella barra in alto e sceglila dall'elenco.
-- **✎** rinomina la scena, **×** la elimina con tutti i suoi token e disegni.
+- **la matita** rinomina la scena, **×** la elimina con tutti i suoi token e disegni.
 
 ### 3.2 Caricare la mappa e allineare la griglia
 
@@ -110,7 +110,7 @@ Nella finestra Scena, sezione **Giocatori**, vedi chi è connesso. **×** toglie
 
 Il giocatore vede la scena attiva, la nebbia, i token visibili, i disegni e la chat. Può muovere i propri token, aggiornarne i PF, misurare, disegnare, fare ping e tirare i dadi.
 
-Per cambiare nome o colore: **☰ → Cambia nome e colore**. Il colore è quello dei tuoi disegni, dei ping e del tuo nome in chat.
+Per cambiare nome o colore: **menu → Cambia nome e colore**. Il colore è quello dei tuoi disegni, dei ping e del tuo nome in chat.
 
 ## 5. Gli strumenti
 
@@ -122,7 +122,7 @@ Gli strumenti sono nella barra verticale a sinistra. Quello attivo è evidenziat
 | **Misura** | `M` | Trascina dalla casella di partenza a quella di arrivo: vedi la distanza in caselle e in metri (o nell'unità scelta). Ogni passo, anche in diagonale, vale una casella. |
 | **Disegna** | `D` | Disegna a mano libera con il tuo colore. I disegni restano finché non vengono cancellati. |
 | **Ping** | `P` | Clicca un punto: tutti lo vedono lampeggiare con il tuo nome. |
-| **Cancella disegno** | `E` | Clicca un disegno per cancellarlo. I giocatori cancellano solo i propri, il master tutti. Dal menu ☰ si possono cancellare tutti insieme. |
+| **Cancella disegno** | `E` | Clicca un disegno per cancellarlo. I giocatori cancellano solo i propri, il master tutti. Dal menu si possono cancellare tutti insieme. |
 | **Nebbia** (master) | `F` | Trascina per scoprire un'area, con Shift per coprirla. |
 | **Aggiungi token** (master) | `T` | Clicca sulla mappa dove mettere un nuovo token. |
 
@@ -157,9 +157,9 @@ Tutto quello che sta sopra la mappa si può spostare:
 - **Barre** (partita in alto, strumenti, zoom): trascinale dai **puntini ⋮** all'estremità. Con un **doppio click sui puntini** una barra passa da verticale a orizzontale e viceversa.
 - **Finestre** (Chat, Scena): trascinale dal titolo e ridimensionale dall'angolo in basso a destra. **—** le riduce a una sola riga (anche con un doppio click sul titolo), **×** le chiude.
 
-La disposizione resta salvata nel tuo browser. Per rimettere tutto al proprio posto: **☰ → Rimetti barre e finestre al loro posto**.
+La disposizione resta salvata nel tuo browser. Per rimettere tutto al proprio posto: **menu → Rimetti barre e finestre al loro posto**.
 
-Dal menu **☰** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal tavolo.
+Dal **menu** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal tavolo.
 
 ## 8. Scorciatoie da tastiera
 

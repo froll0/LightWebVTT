@@ -31,7 +31,8 @@
 .form input, .form select, .form textarea { width: 100%; }
 .checks { list-style: none; padding: 0; margin: 12px 0; font-size: 13px; }
 .checks li { padding: 3px 0; }
-.checks li::before { content: '✓ '; color: #7fd99a; }
+.checks li { padding-left: 14px; position: relative; }
+.checks li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: #7fd99a; }
 @media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
 </style>
 </head>

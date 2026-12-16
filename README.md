@@ -15,11 +15,11 @@
 
 | | Master | Giocatori |
 |---|:-:|:-:|
-| Mappa con griglia (immagine caricata o griglia vuota), più scene | ✓ | vedono la scena attiva |
+| Mappa con griglia (immagine caricata o griglia vuota), più scene | sì | vedono la scena attiva |
 | Token con immagine o iniziali, punti ferita, dimensione | crea, modifica, nasconde | muovono i propri |
 | Nebbia di guerra | scopre e copre | vedono solo le aree scoperte |
-| Righello, disegno a mano libera, ping | ✓ | ✓ |
-| Chat e dadi (`/r 1d20+4`, `/r 4d6kh3`, …) | anche tiri segreti (`/gr`) | ✓ |
+| Righello, disegno a mano libera, ping | sì | sì |
+| Chat e dadi (`/r 1d20+4`, `/r 4d6kh3`, …) | anche tiri segreti (`/gr`) | sì |
 
 I giocatori non ricevono mai i token nascosti, quelli coperti dalla nebbia né i tiri segreti: il filtro è fatto sul server.
 
@@ -64,4 +64,4 @@ I test nel browser (`test/e2e.js`) usano Playwright: le istruzioni sono in cima 
 
 ### In English
 
-LightWebVTT is a lightweight, self-hosted, open-source virtual tabletop for role-playing games. One ~6 MB executable, no database, no accounts; players only need a browser. The interface is available in English and Italian (switch it from the ☰ menu or the home page). The documentation is currently in Italian; the install steps in short: download the release for your system from the [Releases page](https://github.com/froll0/LightWebVTT/releases), run it, open http://localhost:8080, create a game and send the invite link to your players. Licensed under AGPL-3.0-or-later.
+LightWebVTT is a lightweight, self-hosted, open-source virtual tabletop for role-playing games. One ~6 MB executable, no database, no accounts; players only need a browser. The interface is available in English and Italian (switch it from the menu or the home page). The documentation is currently in Italian; the install steps in short: download the release for your system from the [Releases page](https://github.com/froll0/LightWebVTT/releases), run it, open http://localhost:8080, create a game and send the invite link to your players. Licensed under AGPL-3.0-or-later.

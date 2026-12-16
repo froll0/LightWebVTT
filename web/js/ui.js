@@ -106,7 +106,7 @@ const UI = (() => {
     if (!menu.hidden && menuOwner === anchor) return closeMenu();
     menuOwner = anchor;
     menu.innerHTML = items.map((it, i) => it.sep ? '<hr>'
-      : `<button data-i="${i}" class="${it.on ? 'on' : ''} ${it.danger ? 'danger' : ''}">${it.on ? '✓ ' : ''}${LVTT.esc(it.label)}</button>`).join('');
+      : `<button data-i="${i}" class="${it.on ? 'on' : ''} ${it.danger ? 'danger' : ''}">${LVTT.esc(it.label)}</button>`).join('');
     menu.hidden = false;
     menu.style.zIndex = ++z;
     const r = anchor.getBoundingClientRect();

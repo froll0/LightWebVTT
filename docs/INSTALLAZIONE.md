@@ -86,7 +86,7 @@ Per spegnere il server premi `Ctrl+C` nella finestra (o chiudila): le ultime mod
 
 ## 4. Far entrare i giocatori
 
-Al tavolo, il master apre il menu **☰ → Copia link d'invito** e lo manda ai giocatori. Il link funziona solo se i giocatori riescono a raggiungere il PC del server. Ci sono tre casi.
+Al tavolo, il master apre il **menu → Copia link d'invito** e lo manda ai giocatori. Il link funziona solo se i giocatori riescono a raggiungere il PC del server. Ci sono tre casi.
 
 ### Tutti nella stessa casa (stessa rete Wi-Fi)
 

@@ -62,7 +62,7 @@
 <div class="hint" id="hint">Trascina le barre dai puntini ⋮ · doppio click sui puntini per girarle</div>
 
 <!-- BARRA INFO -->
-<div class="float bar" id="bar-info" style="left:12px;top:12px" data-note="Barra partita: menu (☰), nome partita e scena attiva (il master ci clicca per cambiare scena), chi è connesso. Come tutte le barre si sposta dai puntini.">
+<div class="float bar" id="bar-info" style="left:12px;top:12px" data-note="Barra partita: menu, nome partita e scena attiva (il master ci clicca per cambiare scena), chi è connesso. Come tutte le barre si sposta dai puntini.">
   <span class="grip" title="Trascina · doppio click per girare"></span>
   <button id="btn-menu" title="Menu">
     <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -143,13 +143,13 @@
   </header>
   <div class="list">
     <h4>Personaggi</h4>
-    <div class="item"><span class="dot" style="background:#5cb85c">A</span><span class="t">Arianna <small>· 18/22</small></span><button class="ghost">👁</button></div>
-    <div class="item"><span class="dot" style="background:#5b9bd5">B</span><span class="t">Bruno <small>· 30/30</small></span><button class="ghost">👁</button></div>
-    <div class="item"><span class="dot" style="background:#e5534b">C</span><span class="t">Ciro <small>· 9/16</small></span><button class="ghost">👁</button></div>
+    <div class="item"><span class="dot" style="background:#5cb85c">A</span><span class="t">Arianna <small>· 18/22</small></span><button class="ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="item"><span class="dot" style="background:#5b9bd5">B</span><span class="t">Bruno <small>· 30/30</small></span><button class="ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="item"><span class="dot" style="background:#e5534b">C</span><span class="t">Ciro <small>· 9/16</small></span><button class="ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <h4>Altri token</h4>
-    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 1 <small>· 7/7</small></span><button class="ghost">👁</button></div>
-    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 2 <small>· 4/7</small></span><button class="ghost">👁</button></div>
-    <div class="item"><span class="dot" style="background:#9b7fc4">O</span><span class="t">Ogre <small>· nascosto</small></span><button class="ghost" style="opacity:.4">👁</button></div>
+    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 1 <small>· 7/7</small></span><button class="ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 2 <small>· 4/7</small></span><button class="ghost"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="item"><span class="dot" style="background:#9b7fc4">O</span><span class="t">Ogre <small>· nascosto</small></span><button class="ghost" style="opacity:.4"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <button class="add">+ Aggiungi token</button>
     <h4>Mappa</h4>
     <div class="item"><span class="t">cripta.jpg <small>· griglia 50 px · 1,5 m</small></span><button>Cambia</button></div>
@@ -188,73 +188,161 @@ say(hint.textContent);
 // ===== Schede (dal modulo): una finestra per personaggio =====
 const VIS = { private: 'Privata: proprietario e master', all: 'Visibile a tutti, sola lettura', edit: 'Modificabile da tutti' };
 const sheets = [
-  { id: 'a', n: 'Arianna', c: '#5cb85c', sub: 'Ranger 3 · Elfa · Guida', owner: 'Arianna', vis: 'private', ab: [10, 17, 14, 12, 15, 8], ac: 15, hp: [18, 28], lv: 3 },
-  { id: 'b', n: 'Bruno', c: '#5b9bd5', sub: 'Guerriero 3 · Nano · Soldato', owner: 'Bruno', vis: 'all', ab: [17, 12, 16, 8, 13, 10], ac: 18, hp: [30, 30], lv: 3 },
-  { id: 'c', n: 'Ciro', c: '#e5534b', sub: 'Mago 3 · Umano · Saggio', owner: 'Ciro', vis: 'private', ab: [8, 14, 13, 17, 12, 10], ac: 12, hp: [9, 16], lv: 3 },
-  { id: 'g1', n: 'Goblin 1', c: '#c9bc9c', sub: 'Mostro · Goblin guerriero', owner: null, vis: 'private', ab: [8, 15, 10, 10, 8, 8], ac: 15, hp: [7, 7], lv: 1 },
+  { id: 'a', n: 'Arianna', c: '#5cb85c', owner: 'Arianna', vis: 'private', kind: 'pg',
+    cls: 'Ranger', subcls: 'Cacciatore', lv: 3, sp: 'Elfo dei boschi', bg: 'Guida', xp: 900, al: 'Neutrale buono',
+    ab: [10, 17, 14, 12, 15, 8], saves: [0, 1], skills: { Furtività: 1, Natura: 1, Percezione: 2, Sopravvivenza: 1 },
+    ac: 15, hp: [18, 28, 0], hd: [3, 10, 1], speed: '10,5 m', size: 'Media', insp: true, cast: 4 },
+  { id: 'b', n: 'Bruno', c: '#5b9bd5', owner: 'Bruno', vis: 'all', kind: 'pg',
+    cls: 'Guerriero', subcls: 'Campione', lv: 3, sp: 'Nano', bg: 'Soldato', xp: 900, al: 'Legale buono',
+    ab: [17, 12, 16, 8, 13, 10], saves: [0, 2], skills: { Atletica: 1, Intimidire: 1, Percezione: 1 },
+    ac: 18, hp: [30, 30, 0], hd: [3, 10, 0], speed: '9 m', size: 'Media', insp: false },
+  { id: 'c', n: 'Ciro', c: '#e5534b', owner: 'Ciro', vis: 'private', kind: 'pg',
+    cls: 'Mago', subcls: 'Invocatore', lv: 3, sp: 'Umano', bg: 'Saggio', xp: 900, al: 'Neutrale',
+    ab: [8, 14, 13, 17, 12, 10], saves: [3, 4], skills: { Arcano: 1, Storia: 1, Indagare: 1 },
+    ac: 12, hp: [9, 16, 0], hd: [3, 6, 0], speed: '9 m', size: 'Media', insp: false, cast: 3 },
+  { id: 'g1', n: 'Goblin 1', c: '#c9bc9c', owner: null, vis: 'private', kind: 'mostro',
+    type: 'Umanoide piccolo (goblinoide), neutrale malvagio', ab: [8, 15, 10, 10, 8, 8], ac: 15, hp: [7, 10, 0], hpf: '3d6', cr: '1/4', xp: 50 },
 ];
 const AB = [['FOR', 'Forza'], ['DES', 'Destrezza'], ['COS', 'Costituzione'], ['INT', 'Intelligenza'], ['SAG', 'Saggezza'], ['CAR', 'Carisma']];
-const SKILLS = [['Acrobazia', 1], ['Addestrare animali', 4], ['Arcano', 3], ['Atletica', 0], ['Furtività', 1, 1], ['Indagare', 3], ['Inganno', 5], ['Intimidire', 5], ['Intrattenere', 5], ['Intuizione', 4], ['Medicina', 4], ['Natura', 3, 1], ['Percezione', 4, 2], ['Persuasione', 5], ['Rapidità di mano', 1], ['Religione', 3], ['Sopravvivenza', 4, 1], ['Storia', 3]];
-const mod = v => Math.floor((v - 10) / 2), sg = v => (v < 0 ? '−' : '+') + Math.abs(v);
+// abilità raggruppate per caratteristica, come nella scheda 2024
+const SK = [['Atletica'], ['Acrobazia', 'Furtività', 'Rapidità di mano'], [], ['Arcano', 'Indagare', 'Natura', 'Religione', 'Storia'],
+  ['Addestrare animali', 'Intuizione', 'Medicina', 'Percezione', 'Sopravvivenza'], ['Inganno', 'Intimidire', 'Intrattenere', 'Persuasione']];
+const mod = v => Math.floor((v - 10) / 2), sg = v => (v < 0 ? '−' : '+') + Math.abs(v), rs = v => sg(v).replace('−', '-');
 const canSee = s => isGM || s.owner === me || s.vis !== 'private';
 const canEdit = s => isGM || s.owner === me || s.vis === 'edit';
-function sheetHTML(s, i) {
-  const pb = 2 + Math.floor((s.lv - 1) / 4), m = s.ab.map(mod), ro = !canEdit(s), who = s.owner === me ? '' : ' · ' + s.n;
-  const row = (label, bonus, prof, tag) => `<button class="rowbtn" data-roll="1d20${sg(bonus).replace('−', '-')}" data-label="${label}${who}"><span class="prof ${prof === 2 ? 'ex' : prof ? 'on' : ''}"></span><span class="t">${label}${tag ? ` <small style="color:var(--muted)">${tag}</small>` : ''}</span><span class="v">${sg(bonus)}</span></button>`;
-  return `<section class="float win sheet${ro ? ' ro' : ''}" id="win-sheet-${s.id}" hidden style="left:${70 + i * 30}px;top:${60 + i * 26}px;width:680px;height:610px">
-  <header class="win-head"><span class="grip"></span><b>Scheda · ${s.n}</b>
+const dots = (n, on, cls = '') => Array.from({ length: n }, (_, i) => `<span class="pip ${cls} ${i < on ? 'on' : ''}"></span>`).join('');
+const fld = (label, val, ro, w) => `<label class="fld"${w ? ` style="flex:${w}"` : ''}><small>${label}</small><input value="${val}"${ro ? ' disabled' : ''}></label>`;
+function winHead(s, ro) {
+  return `<header class="win-head"><span class="grip"></span><b>Scheda · ${s.n}</b>
     ${ro ? '<span class="badge">sola lettura</span>' : ''}
-    <button data-max title="Ingrandisci / riduci">⛶</button><button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button></header>
+    <button data-max title="Ingrandisci o riduci"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button></header>`;
+}
+const visSel = s => isGM ? `<label class="vis" data-note="Permessi della scheda, decisi dal master per ognuna: privata (solo il proprietario e il master), visibile a tutti in sola lettura, oppure modificabile da tutti (utile per una scheda di gruppo, un PNG alleato, il bottino).">Chi la vede<select>${Object.entries(VIS).map(([k, v]) => `<option value="${k}"${k === s.vis ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : '';
+function sheetHTML(s, i) {
+  return `<section class="float win sheet${canEdit(s) ? '' : ' ro'}" id="win-sheet-${s.id}" hidden style="left:${70 + i * 30}px;top:${60 + i * 26}px;width:${s.kind === 'pg' ? 720 : 520}px;height:640px">
+    ${(s.kind === 'pg' ? pcHTML : monHTML)(s)}</section>`;
+}
+function pcHTML(s) {
+  const ro = !canEdit(s), who = s.owner === me ? '' : ' · ' + s.n, pb = 2 + Math.floor((s.lv - 1) / 4), m = s.ab.map(mod);
+  const skill = (n, j) => { const p = s.skills[n] || 0, v = m[j] + pb * p;
+    return `<button class="rowbtn sm" data-roll="1d20${rs(v)}" data-label="${n}${who}"><span class="prof ${p === 2 ? 'ex' : p ? 'on' : ''}"></span><span class="t">${n}</span><span class="v">${sg(v)}</span></button>`; };
+  const perc = 10 + m[4] + pb * (s.skills.Percezione || 0);
+  const castAb = s.cast ?? 4, cm = m[castAb];
+  return winHead(s, ro) + `
   <div class="sheet-head">
     <span class="por" style="background:${s.c}">${s.n[0]}</span>
-    <div style="flex:1"><b>${s.n}</b><small>${s.sub}${s.owner ? ' · di ' + s.owner : ''}</small></div>
-    ${isGM ? `<label class="vis" data-note="Permessi della scheda, decisi dal master per ognuna: privata (solo il proprietario e il master), visibile a tutti in sola lettura, oppure modificabile da tutti (utile per una scheda di gruppo, un PNG alleato, il bottino).">Chi la vede<select>${Object.entries(VIS).map(([k, v]) => `<option value="${k}"${k === s.vis ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
+    <div class="idgrid">
+      ${fld('Nome', s.n, ro, 2)}${fld('Classe', s.cls, ro)}${fld('Sottoclasse', s.subcls, ro)}${fld('Livello', s.lv, ro, .5)}
+      ${fld('Specie', s.sp, ro, 2)}${fld('Background', s.bg, ro)}${fld('Punti esperienza', s.xp, ro, .7)}
+      <label class="fld chk" style="flex:.5" title="Ispirazione eroica"><small>Ispirazione</small><span class="pip big ${s.insp ? 'on' : ''}"></span></label>
+    </div>
+    ${visSel(s)}
   </div>
   <div class="stats">
-    <div class="stat"><small>CA</small><b>${s.ac}</b></div>
-    <div class="stat"><small>PF</small><input value="${s.hp[0]}" aria-label="Punti ferita"${ro ? ' disabled' : ''}><small>/ ${s.hp[1]}</small></div>
-    <div class="stat" data-roll="1d20${sg(m[1]).replace('−', '-')}" data-label="Iniziativa${who}" style="cursor:pointer"><small>Iniziativa</small><b>${sg(m[1])}</b></div>
-    <div class="stat"><small>Velocità</small><b>9 m</b></div>
-    <div class="stat"><small>Competenza</small><b>+${pb}</b></div>
-    <div class="stat"><small>Livello</small><b>${s.lv}</b></div>
+    <div class="stat"><small>Classe armatura</small><b>${s.ac}</b><small>scudo <span class="pip"></span></small></div>
+    <div class="stat wide"><small>Punti ferita</small><span class="hpline"><input value="${s.hp[0]}"${ro ? ' disabled' : ''}><span>/ ${s.hp[1]}</span><span class="tmp">temp <input value="${s.hp[2]}"${ro ? ' disabled' : ''}></span></span></div>
+    <div class="stat"><small>Dadi vita</small><b>${s.hd[0] - s.hd[2]}/${s.hd[0]}</b><small>d${s.hd[1]}</small></div>
+    <div class="stat"><small>Tiri contro morte</small><span class="ds" title="Successi">${dots(3, 0, 'ok')}</span><span class="ds" title="Fallimenti">${dots(3, 0, 'ko')}</span></div>
+    <div class="stat" data-roll="1d20${rs(m[1])}" data-label="Iniziativa${who}" style="cursor:pointer"><small>Iniziativa</small><b>${sg(m[1])}</b></div>
+    <div class="stat"><small>Velocità</small><b>${s.speed}</b></div>
+    <div class="stat"><small>Taglia</small><b>${s.size}</b></div>
+    <div class="stat"><small>Percezione passiva</small><b>${perc}</b></div>
+    <div class="stat"><small>Bonus competenza</small><b>+${pb}</b></div>
+    <div class="stat"><small>Esaurimento</small><span class="ds">${dots(6, 0)}</span></div>
   </div>
+  <div class="conds"><small>Condizioni</small><span class="chip">nessuna</span><button class="roll-link">+ aggiungi</button></div>
   <div class="subtabs">
-    <button class="on" data-p="car">Caratteristiche</button><button data-p="az">Azioni</button><button data-p="inc">Incantesimi</button><button data-p="inv">Inventario</button><button data-p="note">Note</button>
+    <button class="on" data-p="car">Caratteristiche</button><button data-p="az">Armi e azioni</button><button data-p="priv">Privilegi</button><button data-p="inc">Incantesimi</button><button data-p="inv">Equipaggiamento</button><button data-p="pers">Personaggio</button>
   </div>
-  <div class="pane cols" data-p="car">
-    <div>
-      <div class="abil">${AB.map(([k, n], j) => `<button data-roll="1d20${sg(m[j]).replace('−', '-')}" data-label="Prova di ${n}${who}"><small>${k}</small><b>${sg(m[j])}</b><span>${s.ab[j]}</span></button>`).join('')}</div>
-      <div class="rows"><h5>Tiri salvezza</h5>${AB.map(([k, n], j) => row(n, m[j] + (j < 2 ? pb : 0), j < 2)).join('')}</div>
+  <div class="pane" data-p="car">
+    <div class="abgrid">${AB.map(([k, n], j) => { const sv = m[j] + (s.saves.includes(j) ? pb : 0);
+      return `<div class="abbox">
+        <button class="abhead" data-roll="1d20${rs(m[j])}" data-label="Prova di ${n}${who}"><small>${n}</small><b>${sg(m[j])}</b><span>${s.ab[j]}</span></button>
+        <button class="rowbtn sm save" data-roll="1d20${rs(sv)}" data-label="Tiro salvezza su ${n}${who}"><span class="prof ${s.saves.includes(j) ? 'on' : ''}"></span><span class="t">Tiro salvezza</span><span class="v">${sg(sv)}</span></button>
+        ${SK[j].map(x => skill(x, j)).join('')}</div>`; }).join('')}
     </div>
-    <div class="rows"><h5 style="margin-top:0">Abilità</h5>${SKILLS.map(([n, j, p]) => row(n, m[j] + (p ? pb * p : 0), p, AB[j][0])).join('')}</div>
-  </div>
-  <div class="pane cols" data-p="az" hidden>
-    <div class="rows">
-      <h5 style="margin-top:0">Attacchi</h5>
-      <div class="attack"><span>Arco lungo<small>gittata 45/180 m</small></span><button data-roll="1d20+7" data-label="Arco lungo · attacco">+7</button><button data-roll="1d8+3" data-label="Arco lungo · danni perforanti">1d8+3</button></div>
-      <div class="attack"><span>Spada corta<small>mischia · leggera</small></span><button data-roll="1d20+5" data-label="Spada corta · attacco">+5</button><button data-roll="1d6+3" data-label="Spada corta · danni perforanti">1d6+3</button></div>
-    </div>
-    <div class="rows">
-      <h5 style="margin-top:0">Privilegi</h5>
-      <p style="margin:4px 6px;font-size:13px"><b>Nemico prescelto.</b> Conosci sempre <button class="roll-link" data-comp="Marchio del cacciatore">Marchio del cacciatore</button> e puoi lanciarlo senza slot due volte per riposo lungo.</p>
-      <p style="margin:4px 6px;font-size:13px"><b>Esploratore abile.</b> Maestria in Percezione; due lingue in più.</p>
+    <p class="legend"><span class="prof on"></span> competenza <span class="prof ex"></span> maestria (doppia competenza)</p>
+    <h5>Addestramento e competenze</h5>
+    <div class="train">
+      <div><small>Armature</small><label><span class="pip on"></span>Leggere</label><label><span class="pip on"></span>Medie</label><label><span class="pip"></span>Pesanti</label><label><span class="pip on"></span>Scudi</label></div>
+      <div><small>Armi</small>Armi semplici e da guerra</div>
+      <div><small>Strumenti</small>Strumenti da cartografo</div>
+      <div><small>Lingue</small>Comune, Elfico, Silvano</div>
     </div>
   </div>
-  <div class="pane cols" data-p="inc" hidden>
-    <div class="rows">
-      <h5 style="margin-top:0">Slot di 1° livello</h5>
-      <div style="display:flex;gap:6px;padding:2px 6px"><span class="prof on" style="width:14px;height:14px"></span><span class="prof on" style="width:14px;height:14px"></span><span class="prof" style="width:14px;height:14px"></span></div>
-    </div>
-    <div class="rows">
-      <h5 style="margin-top:0">Incantesimi preparati</h5>
-      <button class="rowbtn" data-comp="Marchio del cacciatore"><span class="t">Marchio del cacciatore <small style="color:var(--muted)">1° · azione bonus</small></span><span class="v">1d6</span></button>
-      <button class="rowbtn" data-comp="Cura ferite"><span class="t">Cura ferite <small style="color:var(--muted)">1° · azione</small></span><span class="v">2d8+2</span></button>
-      <button class="rowbtn" style="color:var(--muted)">+ Aggiungi dal compendio</button>
+  <div class="pane" data-p="az" hidden>
+    <table class="tbl"><thead><tr><th>Arma o trucchetto</th><th>Attacco o CD</th><th>Danni e tipo</th><th>Note</th></tr></thead><tbody>
+      <tr><td>Arco lungo</td><td><button data-roll="1d20+7" data-label="Arco lungo · attacco${who}">+7</button></td><td><button data-roll="1d8+3" data-label="Arco lungo · danni${who}">1d8+3</button> perforanti</td><td>gittata 45/180 m, pesante, a due mani · maestria: <i>Lentezza</i></td></tr>
+      <tr><td>Spada corta</td><td><button data-roll="1d20+5" data-label="Spada corta · attacco${who}">+5</button></td><td><button data-roll="1d6+3" data-label="Spada corta · danni${who}">1d6+3</button> perforanti</td><td>accurata, leggera · maestria: <i>Vessare</i></td></tr>
+      <tr><td>Frusta di spine</td><td><button data-roll="1d20+4" data-label="Frusta di spine · attacco${who}">+4</button></td><td><button data-roll="1d6" data-label="Frusta di spine · danni${who}">1d6</button> perforanti</td><td>trucchetto, gittata 9 m, tira il bersaglio</td></tr>
+    </tbody></table>
+    <p class="legend">Ogni riga ha due tiri: il colpo e i danni. In chat compaiono con il nome dell'arma.</p>
+  </div>
+  <div class="pane" data-p="priv" hidden>
+    <div class="cols3">
+      <div><h5>Privilegi di classe</h5><p><b>Nemico prescelto.</b> Conosci <button class="roll-link" data-comp="Marchio del cacciatore">Marchio del cacciatore</button> e lo lanci 2 volte senza slot <span class="ds">${dots(2, 1)}</span> per riposo lungo.</p><p><b>Esploratore abile.</b> Maestria in Percezione, due lingue.</p><p><b>Preda del cacciatore.</b> Uccisore di colossi: 1d8 in più una volta per turno.</p></div>
+      <div><h5>Tratti di specie</h5><p><b>Scurovisione</b> 18 m. <b>Ascendenza fatata.</b> <b>Sensi acuti.</b> <b>Trance.</b></p><p><b>Lignaggio del bosco.</b> Velocità 10,5 m, Mascherarsi nella natura.</p></div>
+      <div><h5>Talenti</h5><p><b>Iniziato alla magia (druido).</b> Due trucchetti e un incantesimo di 1° livello.</p></div>
     </div>
   </div>
-  <div class="pane cols" data-p="inv" hidden><div class="rows"><h5 style="margin-top:0">Equipaggiamento</h5><button class="rowbtn"><span class="t">Armatura di cuoio borchiato</span><span class="v">indossata</span></button><button class="rowbtn" data-comp="Pozione di guarigione"><span class="t">Pozione di guarigione ×2</span><span class="v">2d4+2</span></button></div><div class="rows"><h5 style="margin-top:0">Monete</h5><p style="margin:4px 6px">23 mo · 14 ma · 5 mr</p></div></div>
-  <div class="pane" data-p="note" hidden><textarea style="width:100%;height:100%;min-height:200px;background:var(--surface-2);color:var(--text);border:0;border-radius:4px;padding:8px;font:inherit"${ro ? ' disabled' : ''}>Cerco il fratello scomparso vicino alla cripta.</textarea></div>
-</section>`;
+  <div class="pane" data-p="inc" hidden>
+    <div class="stats" style="padding:0 0 8px">
+      <div class="stat"><small>Caratteristica</small><b>${AB[castAb][1]}</b></div>
+      <div class="stat"><small>Modificatore</small><b>${sg(cm)}</b></div>
+      <div class="stat"><small>CD tiro salvezza</small><b>${8 + pb + cm}</b></div>
+      <div class="stat" data-roll="1d20${rs(pb + cm)}" data-label="Attacco con incantesimo${who}" style="cursor:pointer"><small>Attacco con incantesimo</small><b>${sg(pb + cm)}</b></div>
+    </div>
+    <h5>Slot incantesimo</h5>
+    <div class="slots">${[3, 0, 0, 0, 0, 0, 0, 0, 0].map((n, l) => `<div class="${n ? '' : 'dim'}"><small>${l + 1}°</small>${n ? dots(n, 2) : '—'}</div>`).join('')}</div>
+    <table class="tbl"><thead><tr><th>Liv.</th><th>Nome</th><th>Lancio</th><th>Gittata</th><th>C R M</th><th>Note</th></tr></thead><tbody>
+      <tr><td>0</td><td><button class="roll-link" data-comp="Frusta di spine">Frusta di spine</button></td><td>azione</td><td>9 m</td><td>· · M</td><td>1d6 perforanti</td></tr>
+      <tr><td>0</td><td>Guida</td><td>azione</td><td>contatto</td><td>C · ·</td><td>+1d4 a una prova</td></tr>
+      <tr><td>1</td><td><button class="roll-link" data-comp="Marchio del cacciatore">Marchio del cacciatore</button></td><td>azione bonus</td><td>27 m</td><td>C · ·</td><td>+1d6 forza</td></tr>
+      <tr><td>1</td><td><button class="roll-link" data-comp="Cura ferite">Cura ferite</button></td><td>azione</td><td>contatto</td><td>· · ·</td><td>2d8+2</td></tr>
+    </tbody></table>
+    <p class="legend">C concentrazione · R rituale · M componente materiale specifica</p>
+    <button class="roll-link">+ aggiungi dal compendio</button>
+  </div>
+  <div class="pane" data-p="inv" hidden>
+    <div class="cols2">
+      <div><h5>Equipaggiamento</h5>
+        <table class="tbl"><tbody>
+          <tr><td>Armatura di cuoio borchiato</td><td>indossata</td></tr><tr><td>Arco lungo, 20 frecce</td><td></td></tr><tr><td>Spada corta ×2</td><td></td></tr>
+          <tr><td><button class="roll-link" data-comp="Pozione di guarigione">Pozione di guarigione</button> ×2</td><td><button data-roll="2d4+2" data-label="Pozione di guarigione${who}">2d4+2</button></td></tr>
+          <tr><td>Strumenti da cartografo, zaino, corda (15 m)</td><td></td></tr></tbody></table>
+      </div>
+      <div><h5>Monete</h5><div class="coins">${['MR', 'MA', 'ME', 'MO', 'MP'].map((c, k) => fld(c, [5, 14, 0, 23, 0][k], ro)).join('')}</div>
+        <h5>Sintonia con oggetti magici</h5><div class="attune"><span>Mantello elfico</span><span class="empty">libero</span><span class="empty">libero</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="pers" hidden>
+    <div class="cols2">
+      <div>${fld('Allineamento', s.al, ro)}
+        <label class="fld"><small>Aspetto</small><textarea${ro ? ' disabled' : ''}>Capelli neri raccolti, occhi verdi, mantello color muschio.</textarea></label></div>
+      <div><label class="fld"><small>Storia e personalità</small><textarea style="min-height:150px"${ro ? ' disabled' : ''}>Cerco il fratello scomparso vicino alla cripta. Parlo poco, ascolto molto.</textarea></label></div>
+    </div>
+    <label class="fld"><small>Note</small><textarea${ro ? ' disabled' : ''}></textarea></label>
+  </div>`;
+}
+function monHTML(s) {
+  const m = s.ab.map(mod);
+  return winHead(s, !canEdit(s)) + `
+  <div class="sheet-head"><span class="por" style="background:${s.c}">${s.n[0]}</span>
+    <div style="flex:1"><b>${s.n}</b><small>${s.type}</small></div>${visSel(s)}</div>
+  <div class="pane statblock" data-note="Scheda del mostro: è un secondo tipo di scheda dello stesso modulo, nel formato del blocco statistiche. Nasce dal compendio quando il master mette un mostro sulla mappa; i PF sono quelli del token.">
+    <p><b>CA</b> ${s.ac} · <b>Iniziativa</b> <button class="roll-link" data-roll="1d20${rs(m[1])}" data-label="Iniziativa · ${s.n}">${sg(m[1])}</button> (${12})</p>
+    <p><b>PF</b> <input class="inl" value="${s.hp[0]}"> / ${s.hp[1]} (<button class="roll-link" data-roll="${s.hpf}" data-label="PF · ${s.n}">${s.hpf}</button>) · <b>Velocità</b> 9 m</p>
+    <table class="tbl mon"><thead><tr><th></th><th>Val.</th><th>Mod.</th><th>TS</th><th></th><th>Val.</th><th>Mod.</th><th>TS</th></tr></thead><tbody>
+      ${[0, 1, 2].map(r => `<tr>${[r, r + 3].map(j => `<th>${AB[j][0]}</th><td>${s.ab[j]}</td><td><button data-roll="1d20${rs(m[j])}" data-label="Prova di ${AB[j][1]} · ${s.n}">${sg(m[j])}</button></td><td><button data-roll="1d20${rs(m[j])}" data-label="TS ${AB[j][1]} · ${s.n}">${sg(m[j])}</button></td>`).join('')}</tr>`).join('')}
+    </tbody></table>
+    <p><b>Abilità</b> Furtività <button class="roll-link" data-roll="1d20+6" data-label="Furtività · ${s.n}">+6</button> · <b>Sensi</b> scurovisione 18 m, Percezione passiva 9 · <b>Lingue</b> Comune, Goblin · <b>GS</b> ${s.cr} (PE ${s.xp}; BC +2)</p>
+    <h5>Tratti</h5><p><b>Fuga agile.</b> Disimpegno o Nascondersi come azione bonus.</p>
+    <h5>Azioni</h5>
+    <p><b>Scimitarra.</b> <i>Tiro per colpire in mischia:</i> <button class="roll-link" data-roll="1d20+4" data-label="Scimitarra · ${s.n}">+4</button>, portata 1,5 m. <i>Colpito:</i> <button class="roll-link" data-roll="1d6+2" data-label="Scimitarra · danni · ${s.n}">1d6+2</button> taglienti.</p>
+    <p><b>Arco corto.</b> <i>Tiro per colpire a distanza:</i> <button class="roll-link" data-roll="1d20+4" data-label="Arco corto · ${s.n}">+4</button>, gittata 24/96 m. <i>Colpito:</i> <button class="roll-link" data-roll="1d6+2" data-label="Arco corto · danni · ${s.n}">1d6+2</button> perforanti.</p>
+    <label class="fld"><small>Note del master</small><textarea></textarea></label>
+  </div>`;
 }
 $('#sheets').innerHTML = sheets.filter(canSee).map(sheetHTML).join('');
 document.querySelectorAll('.win.sheet').forEach(w => {
@@ -354,7 +442,7 @@ $('#btn-menu').onclick = e => openMenu(e.currentTarget,
   '<button data-a="reset">Rimetti barre e finestre al loro posto</button><hr>' +
   '<button data-a="exit">Esci dal tavolo</button>');
 $('#btn-scene').onclick = e => isGM && openMenu(e.currentTarget,
-  '<button class="on">✓ Ingresso della cripta</button><button>Villaggio di Brunfosso</button><hr><button>+ Nuova scena…</button>');
+  '<button class="on">Ingresso della cripta</button><button>Villaggio di Brunfosso</button><hr><button>+ Nuova scena…</button>');
 menu.onclick = e => {
   const a = e.target.dataset.a;
   menu.hidden = true;
@@ -560,7 +648,7 @@ $('#comp-det').onclick = e => {
     drawTokens(); say(cur.n + ' messo sulla mappa, con la sua scheda');
   }
   if (e.target.closest('[data-add]')) say(cur.n + ' aggiunto alla scheda di Arianna');
-  if (e.target.closest('[data-chat]')) { const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<span class="who">${me}</span>📖 ${cur.n} — ${cur.s}`; post(d); }
+  if (e.target.closest('[data-chat]')) { const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<span class="who">${me}</span>${cur.n} — ${cur.s}`; post(d); }
 };
 cur = isGM ? entries[0] : entries[3];
 renderComp();

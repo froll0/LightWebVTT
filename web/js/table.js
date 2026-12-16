@@ -591,11 +591,11 @@
       const m = S.map;
       const sceneItems = V.scenes.map(s => `
         <div class="item ${s.id === S.id ? 'cur' : ''}"><span class="t" data-a="switch" data-id="${esc(s.id)}" style="cursor:pointer">${esc(s.name)}${s.id === S.id ? ` <small>· ${t('scene.active')}</small>` : ''}</span>
-          <span class="acts"><button class="ico-btn" data-a="rename" data-id="${esc(s.id)}" title="${t('scene.rename')}">✎</button>${V.scenes.length > 1 ? `<button class="ico-btn" data-a="delscene" data-id="${esc(s.id)}" title="${t('scene.delete')}">×</button>` : ''}</span></div>`).join('');
+          <span class="acts"><button class="ico-btn" data-a="rename" data-id="${esc(s.id)}" title="${t('scene.rename')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>${V.scenes.length > 1 ? `<button class="ico-btn" data-a="delscene" data-id="${esc(s.id)}" title="${t('scene.delete')}">×</button>` : ''}</span></div>`).join('');
       const tokenItems = S.tokens.map(tk => `
         <div class="item"><span class="dot" style="background:${esc(tk.color)};color:${ink(tk.color)}">${esc(initials(tk.name))}</span>
           <span class="t" data-a="center" data-id="${esc(tk.id)}" style="cursor:pointer">${esc(tk.name)} ${tk.hpMax ? `<small>· ${tk.hp}/${tk.hpMax}</small>` : ''}${tk.owner && player(tk.owner) ? ` <small>· ${esc(player(tk.owner).name)}</small>` : ''}</span>
-          <span class="acts"><button class="ico-btn ${tk.hidden ? 'off' : ''}" data-a="vis" data-id="${esc(tk.id)}" title="${t(tk.hidden ? 'token.show' : 'token.hide')}">👁</button><button class="ico-btn" data-a="edittok" data-id="${esc(tk.id)}" title="${t('token.edit')}">✎</button></span></div>`).join('');
+          <span class="acts"><button class="ico-btn ${tk.hidden ? 'off' : ''}" data-a="vis" data-id="${esc(tk.id)}" title="${t(tk.hidden ? 'token.show' : 'token.hide')}"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ico-btn" data-a="edittok" data-id="${esc(tk.id)}" title="${t('token.edit')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></span></div>`).join('');
       const playerItems = players().map(p => `
         <div class="item"><span class="dot" style="background:${esc(p.color)};color:${ink(p.color)}">${esc(initials(p.name))}</span>
           <span class="t">${esc(p.name)} <small>· ${p.gm ? t('role.gm') : t(p.online ? 'player.online' : 'player.offline')}</small></span>
