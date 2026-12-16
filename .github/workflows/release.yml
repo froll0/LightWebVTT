@@ -32,4 +32,11 @@ jobs:
       - name: Pubblica
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.tar.gz dist/SHA256SUMS.txt --title "LightWebVTT $GITHUB_REF_NAME" --notes "Scarica il file per il tuo sistema e segui docs/INSTALLAZIONE.md."
+        # Se la release è stata creata a mano dalla pagina di GitHub, aggiunge solo i file.
+        run: |
+          files="dist/*.zip dist/*.tar.gz dist/SHA256SUMS.txt"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" $files --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" $files --title "LightWebVTT $GITHUB_REF_NAME" --notes "Scarica il file per il tuo sistema e segui docs/INSTALLAZIONE.md."
+          fi
