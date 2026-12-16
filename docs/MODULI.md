@@ -12,7 +12,8 @@
 > pagina e quella differiscono, vale quella.
 >
 > Le schermate sono nel mockup: `mockup/tavolo.html` (finestre Scheda e
-> Compendio), `mockup/home.html` (scelta del sistema), `mockup/admin.html`
+> Compendio), `mockup/compendio.html` (classi e testo italiano),
+> `mockup/home.html` (scelta del sistema), `mockup/admin.html`
 > (moduli del server), `mockup/store.html` (sito dello store).
 
 ## 1. Che cos'è un modulo
@@ -383,11 +384,39 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   `tools/srd52-extract.py`: 330 mostri, 339 incantesimi, 258 oggetti
   magici, 149 voci di equipaggiamento (armi, armature, strumenti, oggetti
   d'avventura), 17 talenti, specie e background, 155 voci di regole e
-  condizioni (il glossario). Le **classi** non ci sono ancora: le loro
-  tabelle dei livelli chiedono un lavoro a parte.
-- **Lingue**: l'SRD ufficiale è in inglese. La versione italiana va
-  tradotta (la licenza lo consente) o presa da una traduzione ufficiale,
-  se esiste sotto la stessa licenza: da verificare.
+  condizioni (il glossario).
+- **Classi** (0.4, approvato sul mockup `mockup/compendio.html`): una
+  nuova raccolta *Classi* con
+  - le 12 classi: tratti base, tabella dei livelli (con evidenziata la
+    riga del livello del personaggio), poi i privilegi livello per livello;
+  - le 12 sottoclassi, voci a sé collegate alla loro classe;
+  - le opzioni da scegliere una per una (Invocazioni occulte, Metamagia),
+    voci a sé come i talenti.
+  Le liste degli incantesimi di classe non sono voci: il pulsante
+  "Incantesimi del …" filtra gli incantesimi per classe.
+  **Aggiungi alla mia scheda** su una classe chiede conferma, con caselle,
+  e poi scrive classe e dado vita e aggiunge a *Privilegi di classe* il
+  testo dei privilegi fino al livello del personaggio; ripetuto dopo un
+  passaggio di livello, aggiunge solo quelli nuovi. Su una sottoclasse fa
+  lo stesso con i suoi privilegi. Il formato resta generico, utile a ogni
+  modulo: vedi SVILUPPARE-MODULI.md.
+- **Italiano** (0.4, in corso, a parti): ogni voce ha nome, riassunto e
+  testo in inglese e in italiano (il formato `{ "en": …, "it": … }` che il
+  compendio già legge). Il compendio segue la lingua dell'interfaccia; una
+  voce non ancora tradotta resta in inglese con il segno «in inglese». La
+  ricerca trova i nomi in entrambe le lingue, e nella voce italiana il
+  nome originale compare accanto al titolo.
+  - *Terminologia e testo di partenza*: la traduzione italiana ufficiale
+    dell'**SRD 5.1** ([PDF](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1_IT.pdf),
+    anch'essa CC-BY-4.0). Dove il testo 5.2.1 coincide con il 5.1 si parte
+    da quello, adattato alle regole 2024; i termini nuovi del 2024 si
+    traducono nello stesso stile. L'attribuzione cita entrambi i documenti
+    e dice che il testo è tradotto e modificato.
+  - *Unità*: metri, come nei manuali italiani (1,5 m ogni 5 piedi: 30 piedi
+    = 9 m, un quadretto = 1,5 m); libbre in chilogrammi a metà (1 lb =
+    0,5 kg); miglia in chilometri (1 miglio = 1,5 km).
+  - *Ordine*: regole e condizioni, classi, incantesimi, origini e talenti,
+    equipaggiamento, oggetti magici, mostri. Ogni parte è un commit a sé.
 
 ## 8. Documentazione per chi sviluppa moduli
 
@@ -419,6 +448,7 @@ previsto:
 2. ~~**v0.3**~~ (fatto) Compendio: indice e ricerca lato server, finestra
    Compendio, mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2
    incluso, in inglese, senza le classi.
-3. **v0.4** "Moduli del server", installazione da zip, store gratuito
-   (repository, sito, pubblicazione), guida per sviluppare moduli.
-   Traduzione italiana dell'SRD 5.2, classi nel compendio.
+3. **v0.4** ~~"Moduli del server", installazione da zip, store gratuito
+   (repository, sito, pubblicazione), guida per sviluppare moduli~~
+   (fatto). Classi nel compendio e "aggiungi alla scheda" per le classi;
+   traduzione italiana dell'SRD 5.2.1, a parti (in corso).
