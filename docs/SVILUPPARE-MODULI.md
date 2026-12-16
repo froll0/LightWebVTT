@@ -6,7 +6,7 @@ programmare: un modulo è una cartella di file JSON, senza codice.
 
 Per il progetto generale dei moduli (store, compendio, pagina di
 amministrazione) vedi [MODULI.md](MODULI.md). Questa pagina è il
-riferimento di quello che funziona oggi, nella versione 0.3.
+riferimento di quello che funziona oggi, nella versione 0.4.
 
 **Indice**
 
@@ -76,6 +76,11 @@ e il risultato va in chat.
 
 ## 2. Come provarlo
 
+Ci sono due modi. Mentre lo scrivi conviene il primo; per darlo ad altri,
+il secondo.
+
+**Dalla cartella `data/modules/`**
+
 1. Copia la cartella del modulo dentro `data/modules/`, accanto alle
    partite. Il nome della cartella non conta: conta l'`id` nel manifesto.
    ```
@@ -97,6 +102,22 @@ e il risultato va in chat.
    di gioco** e crea la partita.
 4. Al tavolo, il pulsante con la figura (tasto `K`) apre il menu delle
    schede: **Nuova scheda** crea una scheda del tipo che scegli.
+
+**Come file `.zip`, dalla pagina Moduli del server**
+
+Comprimi la cartella del modulo in un file `.zip` (con `module.json` nella
+radice dello zip, oppure dentro un'unica cartella: vanno bene entrambi) e
+caricalo da **Moduli del server**, il link in fondo alla Home (vedi
+[Installare un modulo](INSTALLAZIONE.md#installare-un-modulo)). Il server
+controlla tutto prima di installarlo: se c'è un errore lo mostra nella
+pagina e lascia il modulo di prima com'era. Caricare un nuovo `.zip` con lo
+stesso `id` aggiorna il modulo, senza riavviare.
+
+Nello `.zip` sono ammessi solo file `.json`, `.json.gz`, immagini `.png`,
+`.jpg` e `.webp`, testi `.md` e `.txt` e i file `LICENSE`, `NOTICE`,
+`README`, `AUTHORS`; nessun programma. Le cartelle nascoste e quelle che
+alcuni programmi di compressione aggiungono da soli (`__MACOSX`,
+`.DS_Store`) vengono ignorate.
 
 Dopo ogni modifica ai file riavvia il server e ricarica la pagina. Le
 partite esistenti restano: i valori già scritti nelle schede sono
@@ -522,6 +543,7 @@ Altri limiti:
 | Voci di una raccolta | 5000 |
 | Testo di una voce | 200 KB |
 | Risultati di una ricerca | 400 |
+| File `.zip` del modulo | 32 MB, 2000 file, 128 MB decompresso |
 
 Il server controlla anche ogni valore scritto dai giocatori: un numero
 fuori da `min`/`max` viene riportato nei limiti, un testo troppo lungo

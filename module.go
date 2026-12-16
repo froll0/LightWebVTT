@@ -16,6 +16,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 )
 
 // Un modulo integra un sistema di gioco: schede (e, più avanti, compendio).
@@ -91,24 +92,32 @@ var (
 	fieldIDRe  = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]{0,39}$`)
 )
 
-// Registry contiene i moduli disponibili sul server.
+// Registry contiene i moduli disponibili sul server. Si può modificare a server
+// acceso (pagina "Moduli del server"): per questo ha un lucchetto.
 type Registry struct {
-	mods map[string]*Module
+	mu      sync.RWMutex
+	mods    map[string]*Module
+	dir     string            // cartella dei moduli installati (data/modules)
+	folders map[string]string // id → nome della cartella in dir, per i moduli installati
 }
 
 func (r *Registry) Get(id string) *Module {
 	if r == nil {
 		return nil
 	}
+	r.mu.RLock()
+	defer r.mu.RUnlock()
 	return r.mods[id]
 }
 
 // List restituisce i moduli in ordine di id.
 func (r *Registry) List() []*Module {
+	r.mu.RLock()
 	out := make([]*Module, 0, len(r.mods))
 	for _, m := range r.mods {
 		out = append(out, m)
 	}
+	r.mu.RUnlock()
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
 	return out
 }
@@ -116,7 +125,7 @@ func (r *Registry) List() []*Module {
 // LoadModules carica i moduli inclusi nel programma e quelli installati in dir
 // (una sottocartella per modulo). Un modulo con errori viene saltato e segnalato nel log.
 func LoadModules(builtin fs.FS, dir string) *Registry {
-	r := &Registry{mods: map[string]*Module{}}
+	r := &Registry{mods: map[string]*Module{}, dir: dir, folders: map[string]string{}}
 	add := func(fsys fs.FS, name string, isBuiltin bool) {
 		m, err := LoadModule(fsys, isBuiltin)
 		if err != nil {
@@ -128,6 +137,9 @@ func LoadModules(builtin fs.FS, dir string) *Registry {
 			return
 		}
 		r.mods[m.ID] = m
+		if !isBuiltin {
+			r.folders[m.ID] = name
+		}
 	}
 	if builtin != nil {
 		entries, _ := fs.ReadDir(builtin, ".")
@@ -139,6 +151,7 @@ func LoadModules(builtin fs.FS, dir string) *Registry {
 		}
 	}
 	if dir != "" {
+		cleanModuleDir(dir)
 		entries, _ := os.ReadDir(dir)
 		for _, e := range entries {
 			if e.IsDir() && !strings.HasPrefix(e.Name(), ".") {

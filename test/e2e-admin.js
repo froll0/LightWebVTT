@@ -1,0 +1,114 @@
+// Test end-to-end della pagina "Moduli del server" nel browser.
+// Come test/e2e.js: avvia un server su 127.0.0.1:8099 (senza password per creare partite) e poi
+//   node test/e2e-admin.js         (SHOTS=cartella per salvare le immagini)
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const B = process.env.LVTT_URL || 'http://127.0.0.1:8099';
+const SHOTS = process.env.SHOTS;
+
+// ---- uno .zip minimo (file non compressi), senza librerie ----
+const CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc32 = b => { let c = 0xffffffff; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zip(files) { // files: { 'percorso': Buffer }
+  const parts = [], central = [];
+  let off = 0;
+  for (const [name, data] of Object.entries(files)) {
+    const n = Buffer.from(name), crc = crc32(data);
+    const h = Buffer.alloc(30);
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt32LE(crc, 14);
+    h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22); h.writeUInt16LE(n.length, 26);
+    const c = Buffer.alloc(46);
+    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt32LE(crc, 16);
+    c.writeUInt32LE(data.length, 20); c.writeUInt32LE(data.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(off, 42);
+    parts.push(h, n, data);
+    central.push(c, n);
+    off += 30 + n.length + data.length;
+  }
+  const cd = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(files).length, 8); end.writeUInt16LE(Object.keys(files).length, 10);
+  end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(off, 16);
+  return Buffer.concat([...parts, cd, end]);
+}
+function dirFiles(dir, prefix = '') {
+  const out = {};
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) Object.assign(out, dirFiles(p, prefix + e.name + '/'));
+    else out[prefix + e.name] = fs.readFileSync(p);
+  }
+  return out;
+}
+
+(async () => {
+  const example = dirFiles(path.join(__dirname, '..', 'docs', 'esempio-modulo'), 'esempio-modulo/');
+  const b = await chromium.launch();
+  const errs = [];
+  const ok = (cond, msg) => { if (!cond) throw new Error('FALLITO: ' + msg); console.log('ok -', msg); };
+  const mk = async () => {
+    const ctx = await b.newContext({ viewport: { width: 1100, height: 760 }, locale: 'it-IT' });
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    p.on('console', m => m.type() === 'error' && !/status of 400/.test(m.text()) && errs.push('console: ' + m.text()));
+    p.on('dialog', d => d.accept());
+    return p;
+  };
+  const upload = (p, name, buf) => p.setInputFiles('#file', { name, mimeType: 'application/zip', buffer: buf });
+
+  // ---- dalla home alla pagina dei moduli ----
+  const adm = await mk();
+  await adm.goto(B);
+  await adm.click('a[href="/admin"]');
+  await adm.waitForSelector('.mod[data-id="srd52"]');
+  ok(await adm.$eval('#gate', g => g.hidden), 'server senza password: niente richiesta di password');
+  ok(!(await adm.$('.mod[data-id="srd52"] [data-remove]')), 'il modulo incluso non si rimuove');
+
+  // ---- un modulo non valido viene spiegato ----
+  await upload(adm, 'rotto.zip', zip({ ...example, 'esempio-modulo/run.js': Buffer.from('alert(1)') }));
+  await adm.waitForSelector('#mod-err:not([hidden]) code');
+  ok((await adm.textContent('#mod-err code')).includes('run.js'), "l'errore dice quale file non va");
+
+  // ---- installazione ----
+  await upload(adm, 'esempio.zip', zip(example));
+  await adm.waitForSelector('.mod[data-id="esempio"]');
+  ok(await adm.isHidden('#mod-err'), "dopo un'installazione riuscita l'errore sparisce");
+  ok((await adm.textContent('#count')).includes('2'), 'due moduli installati');
+  ok((await adm.textContent('.mod[data-id="esempio"] .meta')).includes('3 voci'), 'schede e voci del compendio');
+  await adm.waitForSelector('.toast:has-text("Esempio 1.0.0 installato")');
+  if (SHOTS) await adm.screenshot({ path: `${SHOTS}/moduli.png` });
+
+  // ---- il modulo si usa subito, senza riavviare ----
+  const gm = await mk();
+  await gm.goto(B);
+  await gm.waitForSelector('#c-sys option[value="esempio"]', { state: 'attached' });
+  await gm.selectOption('#c-sys', 'esempio');
+  await gm.fill('#c-name', 'Prova moduli');
+  await gm.fill('#c-pw', 'segreta');
+  await gm.click('#create button');
+  await gm.waitForURL(/\/t\//);
+  await gm.waitForSelector('#btn-comp:not([hidden])');
+  await gm.keyboard.press('l');
+  await gm.waitForSelector('#comp-cat button:text-is("Armi")');
+  ok(true, 'partita con il modulo appena installato, compendio compreso');
+
+  // ---- aggiornamento: la partita aperta si ricarica da sola ----
+  const manifest = example['esempio-modulo/module.json'].toString().replace('"1.0.0"', '"1.1.0"');
+  await upload(adm, 'esempio-1.1.zip', zip({ ...example, 'esempio-modulo/module.json': Buffer.from(manifest) }));
+  await adm.waitForSelector('.toast:has-text("1.0.0 → 1.1.0")');
+  await gm.waitForSelector('.toast:has-text("Il sistema di gioco è stato aggiornato")');
+  await gm.waitForEvent('load');
+  await gm.waitForSelector('#btn-comp:not([hidden])');
+  ok(true, 'aggiornato: la partita aperta si ricarica con la nuova versione');
+
+  // ---- rimozione: la partita resta, senza schede ----
+  await adm.click('.mod[data-id="esempio"] [data-remove]');
+  await adm.waitForSelector('.mod[data-id="esempio"]', { state: 'detached' });
+  await gm.waitForEvent('load');
+  await gm.waitForSelector('#bar-tools');
+  await gm.waitForTimeout(500);
+  ok(await gm.isHidden('#btn-sheets') && await gm.isHidden('#btn-comp'), 'rimosso: la partita si apre senza schede né compendio');
+
+  if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
+  console.log('OK: tutti i passaggi sui moduli del server sono riusciti');
+  await b.close();
+})().catch(e => { console.error(e); process.exit(1); });

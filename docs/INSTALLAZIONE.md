@@ -157,13 +157,23 @@ Su Windows, per dare delle opzioni crea nella stessa cartella un file `avvia.bat
 
 ### Installare un modulo
 
-Un **modulo** aggiunge le schede e il compendio di un sistema di gioco. LightWebVTT include già il modulo **SRD 5.2** (la quinta edizione 2024 del gioco di ruolo più diffuso). Per aggiungerne un altro:
+Un **modulo** aggiunge le schede e il compendio di un sistema di gioco. LightWebVTT include già il modulo **SRD 5.2** (la quinta edizione 2024 del gioco di ruolo più diffuso). Gli altri arrivano come file `.zip` e si installano dal browser, senza spegnere il server:
 
-1. spegni il server;
-2. copia la cartella del modulo dentro `data/modules/` (per esempio `data/modules/mio-sistema/module.json`);
-3. riaccendi il server: nel terminale compare `modulo mio-sistema 1.0.0 (…)`, oppure il motivo per cui non è stato caricato.
+1. nella Home, in fondo, clicca **Moduli del server** (oppure apri `http://indirizzo-del-server/admin`);
+2. se il server ha una [password per creare partite](#5-opzioni), scrivila e clicca **Sblocca**;
+3. trascina il file `.zip` del modulo nel riquadro tratteggiato, oppure clicca **scegli il file**.
 
-Da quel momento il modulo si può scegliere in **Sistema di gioco** quando si crea una partita. Per crearne uno vedi [Sviluppare un modulo](SVILUPPARE-MODULI.md).
+![La pagina Moduli del server](img/moduli.png)
+
+Il modulo compare nell'elenco e si può scegliere subito in **Sistema di gioco** quando si crea una partita. Se qualcosa non va (un file non ammesso, una formula sbagliata), la pagina spiega cosa e non cambia nulla.
+
+- **Aggiornare**: carica allo stesso modo lo `.zip` della versione nuova. Le partite aperte con quel modulo si ricaricano da sole; le schede conservano i valori.
+- **Rimuovere**: **Rimuovi** accanto al modulo. Le partite che lo usavano restano salvate e si aprono senza schede; se reinstalli il modulo tornano complete. Il modulo SRD 5.2 è incluso nel programma e non si rimuove.
+- Chiunque può aprire la pagina e vedere quali moduli ci sono; installare e rimuovere chiede la password per creare partite, se il server ne ha una. Senza quella password, come chiunque può creare partite, chiunque può gestire i moduli.
+
+Senza browser, il modo manuale: spegni il server, copia la cartella del modulo dentro `data/modules/` (per esempio `data/modules/mio-sistema/module.json`) e riaccendi. Nel terminale compare `modulo mio-sistema 1.0.0 (…)`, oppure il motivo per cui non è stato caricato.
+
+Per crearne uno vedi [Sviluppare un modulo](SVILUPPARE-MODULI.md).
 
 ## 6. Docker
 

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="admin">
+  <h1 data-i18n="adm.title">Moduli del server</h1>
+  <p class="lead" data-i18n="adm.lead">Sistemi di gioco installati su questo server. Chi crea una partita sceglie tra questi.</p>
+
+  <form class="gate" id="gate" hidden>
+    <span data-i18n-html="adm.gate">Per installare o rimuovere moduli serve la password per creare partite di questo server.</span>
+    <input type="password" id="gate-pw" autocomplete="current-password" data-i18n-ph="adm.pwPh">
+    <button class="primary" data-i18n="adm.unlock">Sblocca</button>
+  </form>
+  <p class="err" id="gate-err"></p>
+
+  <div class="bar-top"><h2 id="count" data-i18n="adm.installed">Moduli installati</h2></div>
+  <div class="mods" id="mods"></div>
+
+  <div class="drop" id="drop">
+    <span data-i18n="adm.drop">Trascina qui un modulo (.zip) per installarlo o aggiornarlo, oppure</span>
+    <button type="button" class="roll-link" id="pick" data-i18n="adm.pick">scegli il file</button>
+    <input type="file" id="file" accept=".zip,application/zip" hidden>
+  </div>
+  <div class="mod-err" id="mod-err" hidden></div>
+  <p class="note" data-i18n-html="adm.manual">In alternativa copia la cartella del modulo in data/modules/ e riavvia il server. Per crearne uno, leggi la guida per sviluppare moduli.</p>
+
+  <footer>
+    <a href="/" data-i18n="adm.home">Torna alla home</a>
+    <span>LightWebVTT <span id="version"></span></span>
+    <select id="lang" aria-label="Lingua / Language">
+      <option value="it">Italiano</option>
+      <option value="en">English</option>
+    </select>
+  </footer>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

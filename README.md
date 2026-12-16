@@ -8,7 +8,7 @@
 - **Essenziale**: la mappa occupa tutto lo schermo. Le barre degli strumenti e le finestre (chat, scena, schede, compendio) si spostano dove vuoi, si girano, si riducono e si chiudono.
 - **Persistente**: ogni mossa, messaggio e tiro di dado è salvato subito. Spegni il server, riaccendilo: tutto è dove l'avevi lasciato.
 - **Senza account**: il master crea la partita e manda un link; i giocatori scrivono il loro nome ed entrano.
-- **Agnostico, con i moduli**: va bene per qualsiasi gioco di ruolo, con dadi, vantaggio/svantaggio e tiri segreti del master. Un **modulo** aggiunge le schede e il compendio di un sistema: è incluso **SRD 5.2** (quinta edizione 2024), con centinaia di mostri, incantesimi e oggetti, e chiunque può crearne altri con semplici file JSON.
+- **Agnostico, con i moduli**: va bene per qualsiasi gioco di ruolo, con dadi, vantaggio/svantaggio e tiri segreti del master. Un **modulo** aggiunge le schede e il compendio di un sistema: è incluso **SRD 5.2** (quinta edizione 2024), con centinaia di mostri, incantesimi e oggetti, e chiunque può crearne altri con semplici file JSON. I moduli si installano dal browser, caricando un file `.zip`.
 - **Italiano e inglese**.
 
 ## Cosa si può fare
@@ -44,7 +44,7 @@ Poi apri http://localhost:8080 nel browser.
 
 ## Documentazione
 
-- [Installazione](docs/INSTALLAZIONE.md): avvio su Windows, macOS, Linux, Raspberry Pi e Docker; giocare in rete locale e su Internet; backup e aggiornamenti.
+- [Installazione](docs/INSTALLAZIONE.md): avvio su Windows, macOS, Linux, Raspberry Pi e Docker; giocare in rete locale e su Internet; installare moduli; backup e aggiornamenti.
 - [Guida d'uso](docs/GUIDA.md): creare una partita, preparare le scene, giocare, usare le schede e il compendio.
 - [Sviluppare un modulo](docs/SVILUPPARE-MODULI.md): aggiungere le schede e il compendio di un sistema di gioco, senza programmare.
 - [Progettazione](docs/PROGETTAZIONE.md): principi, architettura e modello dei dati, per chi vuole contribuire.
@@ -57,7 +57,7 @@ Il progetto non ha dipendenze esterne: server in Go (sola libreria standard), cl
 go test ./...
 ```
 
-I test nel browser (`test/e2e.js`, `test/e2e-sheets.js`, `test/e2e-comp.js`) usano Playwright: le istruzioni sono in cima ai file.
+I test nel browser (`test/e2e*.js`) usano Playwright: le istruzioni sono in cima ai file.
 
 ## Licenza
 

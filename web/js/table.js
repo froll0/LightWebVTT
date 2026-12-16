@@ -57,6 +57,8 @@
       es.addEventListener('sheets', e => SHEETS.setAll(JSON.parse(e.data)));
       es.addEventListener('sheet', e => SHEETS.set(JSON.parse(e.data)));
       es.addEventListener('sheet-gone', e => SHEETS.remove(JSON.parse(e.data)));
+      // il modulo della partita è stato installato, aggiornato o rimosso: si riparte da capo
+      es.addEventListener('module', () => { UI.toast(t('module.changed')); setTimeout(() => location.reload(), 1500); });
     }
     function leave(msg) {
       es?.close();

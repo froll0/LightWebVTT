@@ -3,10 +3,11 @@
 > Stato: **approvata, in sviluppo**. La versione 0.2 contiene il motore dei
 > moduli, le schede e il modulo SRD 5.2 con le schede di personaggio e
 > mostro; la 0.3 aggiunge il compendio, con tutto l'SRD 5.2 tranne le
-> classi. Il riferimento di quello che funziona oggi, per chi crea un
+> classi. Nella 0.4, in sviluppo, c'è già la pagina dei moduli del server
+> (installazione da `.zip`, aggiornamento, rimozione); lo store arriverà
+> dopo. Il riferimento di quello che funziona oggi, per chi crea un
 > modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
-> pagina e quella differiscono, vale quella. Pagina dei moduli del server
-> e store arriveranno con le versioni successive.
+> pagina e quella differiscono, vale quella.
 >
 > Le schermate sono nel mockup: `mockup/tavolo.html` (finestre Scheda e
 > Compendio), `mockup/home.html` (scelta del sistema), `mockup/admin.html`
@@ -258,9 +259,16 @@ Si può:
 - in alternativa, senza browser: copiare la cartella del modulo in
   `data/modules/` e riavviare.
 
-Controlli all'installazione: dimensione massima, solo file `.json`,
-immagini (`png`, `jpg`, `webp`, `svg` senza script) e `LICENSE`; manifesto
-valido; formule valide; compatibilità con la versione di LightWebVTT.
+Controlli all'installazione: dimensione massima (32 MB lo zip, 4 MB a
+file), solo file `.json` e `.json.gz`, immagini `png`, `jpg`, `webp`, testi
+e `LICENSE` (niente `svg`, che può contenere script); percorsi dentro la
+cartella del modulo; manifesto, schede, formule e compendio validi;
+compatibilità con la versione di LightWebVTT. Il modulo viene scritto in
+una cartella temporanea, ricaricato dal disco e solo allora sostituisce il
+precedente: un'installazione fallita non cambia nulla. Le partite aperte
+con quel modulo si ricollegano subito e i loro client si ricaricano.
+
+Fatto nella 0.4 (`admin.go`, `web/admin.html`): tutto tranne lo store.
 
 ## 6. Lo store gratuito
 

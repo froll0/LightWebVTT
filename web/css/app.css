@@ -310,3 +310,34 @@ button.danger, .danger { color: var(--danger); }
 .roll-link { background: none; padding: 0 1px; color: var(--accent); font: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
 .roll-link:hover { background: none; color: #f7c548; }
 @media (max-width: 560px) { .comp { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; } .comp .det { border-left: 0; border-top: 1px solid var(--surface-2); } }
+
+/* ---- Moduli del server ---- */
+.admin { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
+.admin h1 { font-size: 20px; margin: 0 0 4px; }
+.admin .lead { color: var(--muted); margin: 0 0 18px; }
+.admin .bar-top { display: flex; gap: 8px; align-items: center; margin: 14px 0 8px; }
+.admin .bar-top h2 { font-size: 15px; flex: 1; margin: 0; }
+.gate { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--surface); border-radius: var(--r); padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.gate span { flex: 1; min-width: 240px; }
+.gate input { width: 180px; }
+.mods { display: grid; gap: 4px; }
+.mod { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; background: var(--surface); border-radius: var(--r); padding: 10px 12px; }
+.mod .ic { width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; font: 700 14px var(--font); color: #111; }
+.mod b { font-size: 14px; }
+.mod small { color: var(--muted); }
+.mod p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.mod .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.mod .meta span { font-size: 11px; background: var(--surface-2); color: var(--muted); padding: 1px 7px; border-radius: 9px; }
+.mod .acts { display: flex; gap: 4px; }
+.mod .acts .btn { font-size: 13px; padding: 6px 10px; border-radius: var(--r); background: var(--surface-2); color: var(--text); text-decoration: none; }
+.drop { border: 2px dashed var(--surface-2); border-radius: var(--r); padding: 16px; text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+.drop.over { border-color: var(--accent); color: var(--text); }
+.drop.off { opacity: .45; pointer-events: none; }
+.drop.busy { opacity: .6; cursor: progress; }
+.mod-err { margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: #3a1f1f; color: #f3c9c6; font-size: 13px; }
+.mod-err code { display: block; margin-top: 4px; font: 12px/1.4 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.admin .note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.admin code { font: 12px var(--mono); }
+.admin footer { margin-top: 28px; color: var(--muted); font-size: 12px; display: flex; gap: 12px; align-items: center; }
+.admin footer select { padding: 3px 6px; font-size: 12px; }
+@media (max-width: 560px) { .mod { grid-template-columns: 36px 1fr; } .mod .ic { width: 36px; height: 36px; font-size: 12px; } .mod .acts { grid-column: 1 / -1; } }
