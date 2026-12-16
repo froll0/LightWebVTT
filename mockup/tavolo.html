@@ -7,318 +7,402 @@
 <link rel="stylesheet" href="mockup.css">
 </head>
 <body data-page="tavolo">
-<div class="table" id="table">
 
-  <!-- BARRA IN ALTO -->
-  <header class="top">
-    <a href="home.html" title="Esci dal tavolo" style="text-decoration:none;font-weight:700">L<span style="color:var(--text)">VTT</span></a>
-    <span class="name">La Cripta di Ossidiana</span>
+<!-- MAPPA A TUTTO SCHERMO -->
+<main class="stage" id="stage" data-note="La mappa occupa tutto lo schermo. Trascina lo sfondo per spostarti, rotella per lo zoom. Tutto il resto galleggia sopra e si può spostare.">
+  <svg class="map" id="map" width="1500" height="1000" viewBox="0 0 1500 1000">
+    <defs>
+      <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+        <path d="M50 0H0V50" fill="none" stroke="#0003" stroke-width="1"/>
+      </pattern>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="10" height="10" fill="#000b"/><path d="M0 0V10" stroke="#fff1" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <!-- sfondo: in produzione sarà l'immagine caricata dal master -->
+    <rect width="1500" height="1000" fill="#2a2d33"/>
+    <g fill="#a39a88">
+      <rect x="100" y="150" width="300" height="300"/>
+      <rect x="400" y="280" width="200" height="50"/>
+      <rect x="600" y="100" width="500" height="500"/>
+      <rect x="850" y="600" width="50" height="150"/>
+      <rect x="650" y="750" width="400" height="200"/>
+      <rect x="1100" y="330" width="50" height="50"/>
+      <rect x="1150" y="250" width="300" height="250"/>
+    </g>
+    <g fill="#7b6a50">
+      <rect x="700" y="150" width="50" height="50"/><rect x="950" y="500" width="100" height="50"/>
+    </g>
+    <circle cx="850" cy="350" r="30" fill="#4f86a8"/>
+    <rect width="1500" height="1000" fill="url(#grid)"/>
 
-    <span class="gm-only" data-note="Scene (solo master): una partita ha più scene/mappe. Cambiando scena qui, tutti i giocatori la vedono insieme al master."><select style="margin-right:22px">
-      <option>Scena: Ingresso della cripta</option>
-      <option>Scena: Villaggio di Brunfosso</option>
-      <option>+ Nuova scena…</option>
-    </select></span>
-    <span class="player-only" style="color:var(--muted)">· Ingresso della cripta</span>
+    <path d="M760 470 C 800 430, 840 520, 900 470 S 980 430, 1000 480" fill="none" stroke="#5b9bd5" stroke-width="4" stroke-linecap="round"/>
 
-    <span class="sep"></span>
+    <g>
+      <line x1="725" y1="325" x2="925" y2="225" stroke="#f0b429" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="790" y="252" width="88" height="24" rx="4" fill="#121417"/>
+      <text x="834" y="269" fill="#f0b429" font-size="13" text-anchor="middle" font-family="system-ui">4 cas · 6 m</text>
+    </g>
 
-    <div class="people" data-note="Chi è al tavolo: pallino colorato per ogni partecipante; sbiadito se offline. Il colore è lo stesso di token, disegni e ping.">
-      <i style="background:#d9a441" title="Master (tu)">M</i>
-      <i style="background:#6fbf73" title="Arianna">A</i>
-      <i style="background:#6aa6e0" title="Bruno">B</i>
-      <i style="background:#d96459" class="off" title="Ciro (offline)">C</i>
-    </div>
-    <button class="gm-only" onclick="alert('Link copiato: https://vtt.esempio.it/p/LUPO-4821')" data-note="Invita (solo master): copia il link della partita da mandare ai giocatori.">Invita</button>
-    <button class="ghost" id="toggle-panel" title="Mostra/nascondi pannello">☰</button>
-  </header>
+    <circle cx="275" cy="225" r="18" fill="none" stroke="#5cb85c" stroke-width="3">
+      <animate attributeName="r" values="8;34" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
 
-  <!-- STRUMENTI -->
-  <nav class="tools" id="tools" data-note="Strumenti: al massimo 7-8 icone, ognuna con scorciatoia da tastiera. Il giocatore ne vede solo 4.">
-    <button class="on" data-tool="move" title="Seleziona e muovi (V)">
-      <svg viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg></button>
-    <button data-tool="ruler" title="Misura (M)">
-      <svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
-    <button data-tool="draw" title="Disegna (D)">
-      <svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
-    <button data-tool="ping" title="Ping: indica un punto a tutti (P)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
-    <hr class="gm-only">
-    <button class="gm-only" data-tool="fog" title="Nebbia di guerra: rivela/nascondi (F)">
-      <svg viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12"/><path d="M7 5h9"/></svg></button>
-    <button class="gm-only" data-tool="token" title="Aggiungi token (T)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
-    <button class="gm-only" data-tool="map" title="Immagine della mappa e griglia">
-      <svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
-    <span class="grow"></span>
-    <button data-tool="erase" title="Cancella i miei disegni">
-      <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
-  </nav>
+    <g id="tokens"></g>
 
-  <!-- MAPPA -->
-  <main class="stage" id="stage" data-note="Mappa: trascina lo sfondo per spostarti, rotella per lo zoom. I token si agganciano alla griglia. Il master vede la nebbia semitrasparente e i token nascosti tratteggiati; i giocatori no.">
-    <svg class="map" id="map" width="1500" height="1000" viewBox="0 0 1500 1000">
-      <defs>
-        <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
-          <path d="M50 0H0V50" fill="none" stroke="#0004" stroke-width="1"/>
-        </pattern>
-        <pattern id="stone" width="12" height="12" patternUnits="userSpaceOnUse">
-          <rect width="12" height="12" fill="#8a8272"/><circle cx="3" cy="4" r="1" fill="#7c7465"/><circle cx="9" cy="9" r="1.2" fill="#958d7c"/>
-        </pattern>
-        <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="10" height="10" fill="#000a"/><path d="M0 0V10" stroke="#fff2" stroke-width="3"/>
-        </pattern>
-      </defs>
-      <!-- sfondo: in produzione sarà un'immagine caricata dal master -->
-      <rect width="1500" height="1000" fill="#2b2a27"/>
-      <g fill="url(#stone)" stroke="#1a1915" stroke-width="6">
-        <rect x="100" y="150" width="300" height="300"/>
-        <rect x="400" y="280" width="200" height="50"/>
-        <rect x="600" y="100" width="500" height="500"/>
-        <rect x="850" y="600" width="50" height="150"/>
-        <rect x="650" y="750" width="400" height="200"/>
-        <rect x="1100" y="330" width="50" height="50"/>
-        <rect x="1150" y="250" width="300" height="250"/>
-      </g>
-      <g fill="#5a4a33" stroke="#1a1915" stroke-width="2">
-        <rect x="690" y="140" width="40" height="40"/><rect x="970" y="520" width="80" height="40"/>
-        <circle cx="850" cy="350" r="30" fill="#3d6c8a"/>
-      </g>
-      <rect width="1500" height="1000" fill="url(#grid)"/>
+    <g id="fog">
+      <rect x="600" y="600" width="500" height="400"/>
+      <rect x="1100" y="200" width="400" height="350"/>
+    </g>
+  </svg>
+  <div class="token-pop" id="pop" hidden></div>
+</main>
 
-      <!-- disegno a mano libera di un giocatore -->
-      <path d="M760 470 C 800 430, 840 520, 900 470 S 980 430, 1000 480" fill="none" stroke="#6aa6e0" stroke-width="4" stroke-linecap="round"/>
+<div class="hint" id="hint">Trascina le barre dai puntini ⋮ · doppio click sui puntini per girarle</div>
 
-      <!-- righello -->
-      <g id="ruler">
-        <line x1="725" y1="325" x2="925" y2="225" stroke="#d9a441" stroke-width="3" stroke-dasharray="8 6"/>
-        <rect x="790" y="252" width="88" height="24" rx="4" fill="#000c"/>
-        <text x="834" y="269" fill="#d9a441" font-size="13" text-anchor="middle" font-family="system-ui">4 cas · 6 m</text>
-      </g>
-
-      <!-- ping -->
-      <circle cx="275" cy="225" r="18" fill="none" stroke="#6fbf73" stroke-width="3">
-        <animate attributeName="r" values="8;30" dur="1.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/>
-      </circle>
-
-      <!-- token -->
-      <g id="tokens"></g>
-
-      <!-- nebbia di guerra -->
-      <g id="fog">
-        <rect x="600" y="600" width="500" height="400"/>
-        <rect x="1100" y="200" width="400" height="350"/>
-      </g>
-    </svg>
-
-    <div class="token-pop" id="pop" hidden></div>
-    <div class="hint" id="hint">Trascina un token per muoverlo · trascina lo sfondo per spostare la vista</div>
-    <div class="zoom"><button id="zout">−</button><button id="zin">+</button></div>
-  </main>
-
-  <!-- PANNELLO LATERALE -->
-  <aside class="side" data-note="Pannello laterale richiudibile (☰): chat e dadi per tutti; per il master anche la scheda Scena. Su schermi piccoli diventa a scomparsa.">
-    <div class="tabs">
-      <button class="on" data-tab="chat">Chat e dadi</button>
-      <button class="gm-only" data-tab="scene">Scena</button>
-    </div>
-
-    <section class="tab on" id="tab-chat">
-      <div class="log" id="log">
-        <div class="msg"><span class="who">Master</span>Davanti a voi la porta della cripta è socchiusa. Un odore di muffa vi raggiunge.</div>
-        <div class="msg"><span class="who">Arianna</span>Controllo la porta per trappole.</div>
-        <div class="roll"><span class="res">17</span><b>Arianna</b> · Percezione<div class="det">1d20+4 → [13] + 4</div></div>
-        <div class="roll secret gm-only"><span class="res">6</span><b>Master</b> · tiro segreto<div class="det">1d20 → [6] · visibile solo a te</div></div>
-        <div class="msg"><span class="who">Bruno</span>Entro per primo, scudo alzato.</div>
-      </div>
-      <div class="dice" data-note="Dadi rapidi: un click tira il dado. Nel campo testo si può scrivere /r 2d6+3 (e /gr per il tiro segreto del master).">
-        <button>d4</button><button>d6</button><button>d8</button><button>d10</button><button>d12</button><button>d20</button><button>d100</button>
-      </div>
-      <form class="say" id="say">
-        <input id="say-in" placeholder="Scrivi, oppure /r 1d20+3">
-        <button class="primary">Invia</button>
-      </form>
-    </section>
-
-    <section class="tab gm-only" id="tab-scene">
-      <div class="list" data-note="Scheda Scena (master): elenco token della scena; click per centrarli, occhio per nasconderli/mostrarli ai giocatori. Nient'altro: niente schede personaggio complesse, LightWebVTT è agnostico rispetto al sistema di gioco.">
-        <h4>Personaggi</h4>
-        <div class="item"><span class="dot" style="background:#6fbf73">A</span><span class="t">Arianna<br><small>di Arianna · PF 18/22</small></span><button class="ghost">👁</button></div>
-        <div class="item"><span class="dot" style="background:#6aa6e0">B</span><span class="t">Bruno<br><small>di Bruno · PF 30/30</small></span><button class="ghost">👁</button></div>
-        <div class="item"><span class="dot" style="background:#d96459">C</span><span class="t">Ciro<br><small>di Ciro · PF 9/16</small></span><button class="ghost">👁</button></div>
-        <h4>Altri token</h4>
-        <div class="item"><span class="dot" style="background:#b0a48a">G</span><span class="t">Goblin 1<br><small>PF 7/7</small></span><button class="ghost">👁</button></div>
-        <div class="item"><span class="dot" style="background:#b0a48a">G</span><span class="t">Goblin 2<br><small>PF 4/7</small></span><button class="ghost">👁</button></div>
-        <div class="item"><span class="dot" style="background:#8a6db0">O</span><span class="t">Ogre<br><small>nascosto ai giocatori</small></span><button class="ghost" style="opacity:.4">👁</button></div>
-        <button class="add">+ Aggiungi token</button>
-        <h4>Mappa</h4>
-        <div class="item"><span class="t">cripta.jpg<br><small>griglia 50 px · 1 casella = 1,5 m</small></span><button>Cambia</button></div>
-      </div>
-    </section>
-  </aside>
+<!-- BARRA INFO -->
+<div class="float bar" id="bar-info" style="left:12px;top:12px" data-note="Barra partita: menu (☰), nome partita e scena attiva (il master ci clicca per cambiare scena), chi è connesso. Come tutte le barre si sposta dai puntini.">
+  <span class="grip" title="Trascina · doppio click per girare"></span>
+  <button id="btn-menu" title="Menu">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="txt label" id="btn-scene"><span>La Cripta di Ossidiana</span> <small>· Ingresso della cripta<span class="gm-only"> ▾</span></small></button>
+  <span class="sep"></span>
+  <span class="people">
+    <i style="background:#f0b429" title="Master">M</i>
+    <i style="background:#5cb85c" title="Arianna">A</i>
+    <i style="background:#5b9bd5" title="Bruno">B</i>
+    <i style="background:#e5534b" class="off" title="Ciro (offline)">C</i>
+  </span>
 </div>
 
+<!-- BARRA STRUMENTI -->
+<div class="float bar vertical" id="bar-tools" style="left:12px;top:72px" data-note="Barra strumenti, verticale o orizzontale. In fondo i pulsanti che aprono e chiudono le finestre: Chat (con il numero di messaggi non letti) e, per il master, Scena.">
+  <span class="grip" title="Trascina · doppio click per girare"></span>
+  <button class="on" data-tool="move" title="Seleziona e muovi (V)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg></button>
+  <button data-tool="ruler" title="Misura (M)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button data-tool="draw" title="Disegna (D)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
+  <button data-tool="ping" title="Ping (P)">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
+  <button data-tool="erase" title="Cancella disegni (E)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  <span class="sep gm-only"></span>
+  <button class="gm-only" data-tool="fog" title="Nebbia di guerra (F)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12M7 5h9"/></svg></button>
+  <button class="gm-only" data-tool="token" title="Aggiungi token (T)">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <span class="sep"></span>
+  <button data-win="win-chat" class="on" title="Chat e dadi (C)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="count" id="unread" hidden>0</span></button>
+  <button class="gm-only" data-win="win-scene" title="Scena: token e mappa (S)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+</div>
+
+<!-- BARRA ZOOM -->
+<div class="float bar" id="bar-zoom" style="left:12px;bottom:12px" data-note="Zoom: anche questa è una barra spostabile. ⤢ adatta la mappa allo schermo.">
+  <span class="grip"></span>
+  <button id="zout" title="Riduci">−</button>
+  <span class="label" id="zval" style="min-width:48px;text-align:center">80%</span>
+  <button id="zin" title="Ingrandisci">+</button>
+  <button id="zfit" title="Adatta allo schermo">⤢</button>
+</div>
+
+<!-- FINESTRA CHAT -->
+<section class="float win" id="win-chat" style="right:12px;bottom:12px" data-note="Finestra chat: si sposta dalla barra del titolo, si ridimensiona dall'angolo, — la riduce a una riga, × la chiude (si riapre dalla barra strumenti). I messaggi arrivati a chat chiusa diventano un numerino rosso.">
+  <header class="win-head">
+    <span class="grip"></span><b>Chat e dadi</b>
+    <button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button>
+  </header>
+  <div class="log" id="log">
+    <div class="msg"><span class="who">Master</span>Davanti a voi la porta della cripta è socchiusa.</div>
+    <div class="msg"><span class="who">Arianna</span>Controllo la porta per trappole.</div>
+    <div class="roll"><span class="res">17</span><b>Arianna</b> · Percezione<div class="det">1d20+4 → [13] + 4</div></div>
+    <div class="roll secret gm-only"><span class="res">6</span><b>Master</b> · segreto<div class="det">1d20 → [6] · solo tu</div></div>
+    <div class="msg"><span class="who">Bruno</span>Entro per primo, scudo alzato.</div>
+  </div>
+  <div class="dice">
+    <button>d4</button><button>d6</button><button>d8</button><button>d10</button><button>d12</button><button>d20</button><button>d100</button>
+  </div>
+  <form class="say" id="say">
+    <input id="say-in" placeholder="Scrivi, oppure /r 1d20+3">
+  </form>
+</section>
+
+<!-- FINESTRA SCENA (master) -->
+<section class="float win gm-only" id="win-scene" style="right:330px;bottom:12px;height:340px" hidden>
+  <header class="win-head">
+    <span class="grip"></span><b>Scena</b>
+    <button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button>
+  </header>
+  <div class="list">
+    <h4>Personaggi</h4>
+    <div class="item"><span class="dot" style="background:#5cb85c">A</span><span class="t">Arianna <small>· 18/22</small></span><button class="ghost">👁</button></div>
+    <div class="item"><span class="dot" style="background:#5b9bd5">B</span><span class="t">Bruno <small>· 30/30</small></span><button class="ghost">👁</button></div>
+    <div class="item"><span class="dot" style="background:#e5534b">C</span><span class="t">Ciro <small>· 9/16</small></span><button class="ghost">👁</button></div>
+    <h4>Altri token</h4>
+    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 1 <small>· 7/7</small></span><button class="ghost">👁</button></div>
+    <div class="item"><span class="dot" style="background:#c9bc9c">G</span><span class="t">Goblin 2 <small>· 4/7</small></span><button class="ghost">👁</button></div>
+    <div class="item"><span class="dot" style="background:#9b7fc4">O</span><span class="t">Ogre <small>· nascosto</small></span><button class="ghost" style="opacity:.4">👁</button></div>
+    <button class="add">+ Aggiungi token</button>
+    <h4>Mappa</h4>
+    <div class="item"><span class="t">cripta.jpg <small>· griglia 50 px · 1,5 m</small></span><button>Cambia</button></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<div class="menu" id="menu" hidden></div>
+
 <script>
+{
 // ---- Comportamento del mockup (prototipo, non codice definitivo) ----
 const params = new URLSearchParams(location.search);
 const isGM = (params.get('ruolo') || 'master') === 'master';
 document.body.classList.add(isGM ? 'gm' : 'player');
-document.querySelectorAll('.player-only').forEach(el => el.style.display = isGM ? 'none' : '');
 const me = isGM ? 'Master' : 'Arianna';
+const $ = s => document.querySelector(s);
+const hint = $('#hint');
+const say = t => { hint.textContent = t; hint.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => hint.style.opacity = 0, 3500); };
+say(hint.textContent);
 
-const C = 50; // dimensione casella
+// ===== Barre e finestre flottanti =====
+const KEY = 'lvtt-mock-layout-' + (isGM ? 'gm' : 'pl');
+let layout = {};
+try { layout = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(layout)); } catch (e) {} };
+
+function place(el, x, y) {
+  x = Math.max(0, Math.min(innerWidth - el.offsetWidth, x));
+  y = Math.max(0, Math.min(innerHeight - el.offsetHeight, y));
+  Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+}
+let z = 10;
+document.querySelectorAll('.float').forEach(el => {
+  const s = layout[el.id];
+  if (s) {
+    el.classList.toggle('vertical', !!s.v && el.classList.contains('bar'));
+    if (s.hidden != null && el.classList.contains('win')) el.hidden = s.hidden;
+    if (s.w) { el.style.width = s.w + 'px'; el.style.height = s.h + 'px'; }
+    requestAnimationFrame(() => place(el, s.x, s.y));
+  }
+  el.addEventListener('pointerdown', () => el.style.zIndex = ++z);
+  const handles = el.querySelectorAll('.grip, .win-head b');
+  handles.forEach(h => {
+    h.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      el.classList.add('dragging');
+      const move = ev => place(el, ev.clientX - dx, ev.clientY - dy);
+      const up = () => {
+        el.classList.remove('dragging');
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+        remember(el);
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+  });
+  // doppio click sui puntini: barra verticale <-> orizzontale
+  if (el.classList.contains('bar')) el.querySelector('.grip').addEventListener('dblclick', () => {
+    el.classList.toggle('vertical'); remember(el);
+  });
+  // ricorda anche il ridimensionamento delle finestre
+  if (el.classList.contains('win')) new ResizeObserver(() => !el.classList.contains('min') && el.offsetWidth && remember(el)).observe(el);
+});
+function remember(el) {
+  const r = el.getBoundingClientRect();
+  layout[el.id] = { x: r.left, y: r.top, v: el.classList.contains('vertical'), hidden: el.hidden,
+    w: el.classList.contains('win') && !el.classList.contains('min') ? r.width : undefined,
+    h: el.classList.contains('win') && !el.classList.contains('min') ? r.height : undefined };
+  save();
+}
+
+// apri/chiudi/riduci finestre
+const toggles = id => document.querySelectorAll(`[data-win="${id}"]`);
+function showWin(win, show) {
+  win.hidden = !show;
+  if (show) { win.classList.remove('min'); win.style.zIndex = ++z; }
+  toggles(win.id).forEach(b => b.classList.toggle('on', show));
+  if (win.id === 'win-chat' && show) setUnread(0);
+  remember(win);
+}
+document.querySelectorAll('[data-win]').forEach(b => {
+  const win = document.getElementById(b.dataset.win);
+  b.classList.toggle('on', !win.hidden);
+  b.onclick = () => showWin(win, win.hidden);
+});
+document.querySelectorAll('.win').forEach(win => {
+  win.querySelector('[data-close]').onclick = () => showWin(win, false);
+  win.querySelector('[data-min]').onclick = () => win.classList.toggle('min');
+  win.querySelector('.win-head b').ondblclick = () => win.classList.toggle('min');
+});
+
+// ===== Menu =====
+const menu = $('#menu');
+function openMenu(anchor, html) {
+  const r = anchor.getBoundingClientRect();
+  menu.innerHTML = html; menu.hidden = false; menu.style.zIndex = ++z;
+  menu.style.left = Math.min(r.left, innerWidth - 210) + 'px';
+  menu.style.top = (r.bottom + 220 > innerHeight ? r.top - menu.offsetHeight - 4 : r.bottom + 4) + 'px';
+}
+addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !e.target.closest('#btn-menu,#btn-scene')) menu.hidden = true; });
+$('#btn-menu').onclick = e => openMenu(e.currentTarget,
+  (isGM ? '<button data-a="invite">Copia link d\'invito</button>' : '') +
+  '<button data-a="name">Cambia nome e colore</button>' +
+  '<button data-a="reset">Rimetti barre e finestre al loro posto</button><hr>' +
+  '<button data-a="exit">Esci dal tavolo</button>');
+$('#btn-scene').onclick = e => isGM && openMenu(e.currentTarget,
+  '<button class="on">✓ Ingresso della cripta</button><button>Villaggio di Brunfosso</button><hr><button>+ Nuova scena…</button>');
+menu.onclick = e => {
+  const a = e.target.dataset.a;
+  menu.hidden = true;
+  if (a === 'reset') { try { localStorage.removeItem(KEY); } catch (er) {} location.reload(); }
+  if (a === 'exit') location.href = 'home.html';
+  if (a === 'invite') say('Link copiato: https://vtt.esempio.it/p/LUPO-4821');
+  if (e.target.closest('button') && !a) say('Scena cambiata per tutti i giocatori');
+};
+
+// ===== Mappa, token, vista =====
+const C = 50;
 const tokens = [
-  { id: 'a', n: 'Arianna', l: 'A', c: '#6fbf73', x: 5, y: 4, hp: [18, 22], owner: 'Arianna' },
-  { id: 'b', n: 'Bruno',   l: 'B', c: '#6aa6e0', x: 6, y: 5, hp: [30, 30], owner: 'Bruno' },
-  { id: 'c', n: 'Ciro',    l: 'C', c: '#d96459', x: 14, y: 6, hp: [9, 16], owner: 'Ciro' },
-  { id: 'g1', n: 'Goblin 1', l: 'G', c: '#b0a48a', x: 18, y: 4, hp: [7, 7] },
-  { id: 'g2', n: 'Goblin 2', l: 'G', c: '#b0a48a', x: 19, y: 9, hp: [4, 7] },
-  { id: 'o', n: 'Ogre', l: 'O', c: '#8a6db0', x: 17, y: 17, hp: [59, 59], hidden: true, big: 2 },
+  { id: 'a', n: 'Arianna', l: 'A', c: '#5cb85c', x: 5, y: 4, hp: [18, 22], owner: 'Arianna' },
+  { id: 'b', n: 'Bruno',   l: 'B', c: '#5b9bd5', x: 6, y: 5, hp: [30, 30], owner: 'Bruno' },
+  { id: 'c', n: 'Ciro',    l: 'C', c: '#e5534b', x: 14, y: 6, hp: [9, 16], owner: 'Ciro' },
+  { id: 'g1', n: 'Goblin 1', l: 'G', c: '#c9bc9c', x: 18, y: 4, hp: [7, 7] },
+  { id: 'g2', n: 'Goblin 2', l: 'G', c: '#c9bc9c', x: 19, y: 9, hp: [4, 7] },
+  { id: 'o', n: 'Ogre', l: 'O', c: '#9b7fc4', x: 17, y: 17, hp: [59, 59], hidden: true, big: 2 },
 ];
 const canMove = t => isGM || t.owner === me;
-
-const svgNS = 'http://www.w3.org/2000/svg';
-const tg = document.getElementById('tokens');
+const tg = $('#tokens');
 function drawTokens() {
-  tg.textContent = '';
-  for (const t of tokens) {
-    if (t.hidden && !isGM) continue;
+  tg.innerHTML = tokens.filter(t => isGM || !t.hidden).map(t => {
     const s = (t.big || 1) * C;
-    const g = document.createElementNS(svgNS, 'g');
-    g.setAttribute('transform', `translate(${t.x * C},${t.y * C})`);
-    g.dataset.id = t.id;
-    g.style.cursor = canMove(t) ? 'move' : 'pointer';
-    g.innerHTML =
-      `<circle cx="${s/2}" cy="${s/2}" r="${s/2 - 4}" fill="${t.c}" stroke="${t.hidden ? '#fff' : '#111'}" stroke-width="3" ${t.hidden ? 'stroke-dasharray="6 4" opacity=".6"' : ''}/>` +
-      `<text x="${s/2}" y="${s/2 + 6}" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="${s/3}" fill="#111">${t.l}</text>` +
-      `<rect x="6" y="${s - 6}" width="${s - 12}" height="5" fill="#000a"/>` +
-      `<rect x="6" y="${s - 6}" width="${(s - 12) * t.hp[0] / t.hp[1]}" height="5" fill="#6fbf73"/>`;
-    tg.appendChild(g);
-  }
+    return `<g data-id="${t.id}" transform="translate(${t.x * C},${t.y * C})" style="cursor:${canMove(t) ? 'move' : 'pointer'}" ${t.hidden ? 'opacity=".55"' : ''}>
+      <circle cx="${s/2}" cy="${s/2}" r="${s/2 - 4}" fill="${t.c}" ${t.hidden ? 'stroke="#fff" stroke-width="2" stroke-dasharray="5 4"' : ''}/>
+      <text x="${s/2}" y="${s/2 + 6}" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="${s/3}" fill="#111">${t.l}</text>
+      <rect x="8" y="${s - 5}" width="${s - 16}" height="4" fill="#0008"/>
+      <rect x="8" y="${s - 5}" width="${(s - 16) * t.hp[0] / t.hp[1]}" height="4" fill="#5cb85c"/></g>`;
+  }).join('');
 }
 drawTokens();
+$('#fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#121417');
 
-// nebbia: semitrasparente per il master, opaca per i giocatori
-document.getElementById('fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#0e0f12');
-
-// vista: pan e zoom
-const stage = document.getElementById('stage');
-const map = document.getElementById('map');
-let view = { x: -80, y: -40, z: 0.8 };
-const applyView = () => map.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
-map.style.transformOrigin = '0 0';
+const stage = $('#stage'), map = $('#map');
+const view = { x: 40, y: 20, z: 0.8 };
+const applyView = () => { map.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; $('#zval').textContent = Math.round(view.z * 100) + '%'; };
 applyView();
-document.getElementById('zin').onclick = () => { view.z = Math.min(2, view.z + .1); applyView(); };
-document.getElementById('zout').onclick = () => { view.z = Math.max(.3, view.z - .1); applyView(); };
-stage.addEventListener('wheel', e => { e.preventDefault(); view.z = Math.min(2, Math.max(.3, view.z - Math.sign(e.deltaY) * .1)); applyView(); }, { passive: false });
+const zoom = d => { view.z = Math.min(2, Math.max(.3, +(view.z + d).toFixed(1))); applyView(); };
+$('#zin').onclick = () => zoom(.1);
+$('#zout').onclick = () => zoom(-.1);
+$('#zfit').onclick = () => { view.z = Math.min(innerWidth / 1500, innerHeight / 1000); view.x = (innerWidth - 1500 * view.z) / 2; view.y = (innerHeight - 1000 * view.z) / 2; applyView(); };
+stage.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? -.1 : .1); }, { passive: false });
 
-const pop = document.getElementById('pop');
+const pop = $('#pop');
 let drag = null;
 stage.addEventListener('pointerdown', e => {
-  const g = e.target.closest('#tokens g');
+  if (e.target.closest('.token-pop')) return;
   pop.hidden = true;
-  if (g) {
-    const t = tokens.find(t => t.id === g.dataset.id);
-    drag = { t, g, sx: e.clientX, sy: e.clientY, ox: t.x, oy: t.y, moved: false, token: true };
-  } else {
-    drag = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y };
-  }
+  const g = e.target.closest('#tokens g');
+  const t = g && tokens.find(t => t.id === g.dataset.id);
+  drag = t ? { t, g, sx: e.clientX, sy: e.clientY, moved: false } : { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y };
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
   if (!drag) return;
   const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-  if (drag.token) {
+  if (drag.t) {
     if (!canMove(drag.t)) return;
     drag.moved = Math.abs(dx) + Math.abs(dy) > 4;
-    drag.g.setAttribute('transform', `translate(${drag.ox * C + dx / view.z},${drag.oy * C + dy / view.z})`);
-  } else {
-    view.x = drag.vx + dx; view.y = drag.vy + dy; applyView();
-  }
+    drag.g.setAttribute('transform', `translate(${drag.t.x * C + dx / view.z},${drag.t.y * C + dy / view.z})`);
+  } else { view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
 });
 stage.addEventListener('pointerup', e => {
-  if (drag && drag.token) {
+  if (drag && drag.t) {
     const t = drag.t;
     if (drag.moved) {
-      t.x = Math.round(drag.ox + (e.clientX - drag.sx) / view.z / C);
-      t.y = Math.round(drag.oy + (e.clientY - drag.sy) / view.z / C);
+      t.x = Math.round(t.x + (e.clientX - drag.sx) / view.z / C);
+      t.y = Math.round(t.y + (e.clientY - drag.sy) / view.z / C);
       drawTokens();
     } else showPop(t, e);
   }
   drag = null;
 });
-
 function showPop(t, e) {
-  const r = stage.getBoundingClientRect();
   const edit = isGM || t.owner === me;
   pop.innerHTML =
     `<div class="row"><b style="flex:1">${t.n}</b><small style="color:var(--muted)">${t.owner ? 'di ' + t.owner : 'PNG'}</small></div>` +
     `<div class="row" style="margin-top:8px">PF <div class="hp"><b style="width:${100 * t.hp[0] / t.hp[1]}%"></b></div>` +
     (edit ? `<input value="${t.hp[0]}"> / ${t.hp[1]}` : `${t.hp[0]}/${t.hp[1]}`) + `</div>` +
     (isGM ? `<div class="acts"><button>Modifica</button><button>${t.hidden ? 'Mostra' : 'Nascondi'}</button><button style="color:var(--danger)">Elimina</button></div>` : '');
-  pop.style.left = Math.min(e.clientX - r.left + 12, r.width - 230) + 'px';
-  pop.style.top = Math.min(e.clientY - r.top + 12, r.height - 120) + 'px';
+  pop.style.left = Math.min(e.clientX + 12, innerWidth - 220) + 'px';
+  pop.style.top = Math.min(e.clientY + 12, innerHeight - 110) + 'px';
   pop.hidden = false;
-  pop.onpointerdown = ev => ev.stopPropagation();
 }
 
-// strumenti
+// ===== Strumenti =====
 const hints = {
   move: 'Trascina un token per muoverlo · trascina lo sfondo per spostare la vista',
-  ruler: 'Trascina per misurare la distanza in caselle e metri',
-  draw: 'Disegna a mano libera con il tuo colore · i disegni restano finché non li cancelli',
+  ruler: 'Trascina per misurare in caselle e metri',
+  draw: 'Disegna a mano libera con il tuo colore',
   ping: 'Clicca un punto: tutti lo vedono lampeggiare',
+  erase: 'Clicca un disegno per cancellarlo',
   fog: 'Trascina per rivelare un\'area · Shift+trascina per coprirla',
   token: 'Clicca sulla mappa per piazzare un nuovo token',
-  map: 'Carica l\'immagine della mappa e imposta la griglia',
-  erase: 'Cancella i tuoi disegni (il master può cancellare tutti)',
 };
-document.querySelectorAll('.tools button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tools button').forEach(x => x.classList.toggle('on', x === b));
-  document.getElementById('hint').textContent = hints[b.dataset.tool];
+document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b));
+  say(hints[b.dataset.tool]);
+});
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = { v: 'move', m: 'ruler', d: 'draw', p: 'ping', e: 'erase', f: 'fog', t: 'token' }[e.key.toLowerCase()];
+  if (k) document.querySelector(`[data-tool="${k}"]`)?.click();
+  if (e.key.toLowerCase() === 'c') showWin($('#win-chat'), $('#win-chat').hidden);
+  if (e.key.toLowerCase() === 's' && isGM) showWin($('#win-scene'), $('#win-scene').hidden);
 });
 
-// pannello e schede
-document.getElementById('toggle-panel').onclick = () => {
-  const tb = document.getElementById('table');
-  if (innerWidth <= 760) tb.classList.toggle('panel-open-mobile'); else tb.classList.toggle('panel-closed');
-};
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + b.dataset.tab));
-});
-
-// chat e dadi
-const log = document.getElementById('log');
-function roll(expr, label) {
+// ===== Chat e dadi =====
+const log = $('#log');
+function setUnread(n) { const u = $('#unread'); u.textContent = n; u.hidden = !n; }
+function post(el) {
+  log.appendChild(el); log.scrollTop = 1e9;
+  if ($('#win-chat').hidden) setUnread(+$('#unread').textContent + 1);
+}
+function roll(expr) {
   const m = /^(\d*)d(\d+)([+-]\d+)?$/i.exec(expr.replace(/\s/g, ''));
   if (!m) return false;
   const n = +(m[1] || 1), f = +m[2], mod = +(m[3] || 0);
   const r = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * f));
-  const tot = r.reduce((a, b) => a + b, 0) + mod;
   const d = document.createElement('div');
   d.className = 'roll';
-  d.innerHTML = `<span class="res">${tot}</span><b>${me}</b>${label ? ' · ' + label : ''}<div class="det">${n}d${f}${m[3] || ''} → [${r.join(', ')}]${mod ? ' ' + m[3] : ''}</div>`;
-  log.appendChild(d); log.scrollTop = 1e9;
+  d.innerHTML = `<span class="res">${r.reduce((a, b) => a + b, 0) + mod}</span><b>${me}</b><div class="det">${n}d${f}${m[3] || ''} → [${r.join(', ')}]${mod ? ' ' + m[3] : ''}</div>`;
+  post(d);
   return true;
 }
 document.querySelectorAll('.dice button').forEach(b => b.onclick = () => roll('1' + b.textContent));
-document.getElementById('say').onsubmit = e => {
+$('#say').onsubmit = e => {
   e.preventDefault();
-  const v = document.getElementById('say-in').value.trim();
+  const v = $('#say-in').value.trim();
   if (!v) return;
-  if (v.startsWith('/r ')) roll(v.slice(3)) || alert('Formato: /r 2d6+3');
+  if (v.startsWith('/r ')) { if (!roll(v.slice(3))) return say('Formato del tiro: /r 2d6+3'); }
   else {
     const d = document.createElement('div');
     d.className = 'msg';
-    d.innerHTML = `<span class="who"></span>`;
-    d.firstChild.textContent = me;
-    d.append(v);
-    log.appendChild(d); log.scrollTop = 1e9;
+    const w = document.createElement('span'); w.className = 'who'; w.textContent = me;
+    d.append(w, v);
+    post(d);
   }
-  document.getElementById('say-in').value = '';
+  $('#say-in').value = '';
 };
+// simula un messaggio in arrivo, per mostrare il contatore a chat chiusa
+setInterval(() => {
+  if (!$('#win-chat').hidden) return;
+  const d = document.createElement('div'); d.className = 'msg';
+  d.innerHTML = '<span class="who">Bruno</span>Sento dei passi oltre la porta…';
+  post(d);
+}, 8000);
+}
 </script>
 <script src="mockup.js"></script>
 </body>

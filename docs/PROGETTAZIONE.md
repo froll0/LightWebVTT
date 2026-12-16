@@ -8,14 +8,14 @@
 | Principio | Cosa significa in pratica |
 |---|---|
 | **Leggerezza** | Client in HTML/CSS/JS puro, senza framework e senza passaggi di build. Obiettivo: < 100 KB di codice scaricato (mappe escluse), funzionante su browser di 5-6 anni fa e su PC con 4 GB di RAM. |
-| **Intuitività** | Due schermate in tutto (Home e Tavolo). Al massimo 8 strumenti, ognuno con scorciatoia da tastiera e suggerimento in basso. Nessun account. |
+| **Intuitività** | Due schermate in tutto (Home e Tavolo). Interfaccia minima e flat: mappa a tutto schermo, barre e finestre flottanti che ognuno sistema dove vuole, apre e chiude. Ogni strumento ha una scorciatoia da tastiera. Nessun account. |
 | **Persistenza** | Ogni modifica viene salvata sul server subito. Chiudere il browser, riavviare il server o cambiare PC non fa perdere nulla. |
 | **Self-hosted** | Un solo programma da avviare, nessun database esterno da installare. I dati sono una cartella da copiare per fare backup. |
 | **Documentazione** | Guida passo passo per l'installazione e per l'uso, aggiornata a ogni rilascio. |
 
 ## 2. Schermate (vedi mockup)
 
-Aprire `mockup/index.html` nel browser. Il pulsante **Note** in alto mostra le note di progettazione numerate.
+Aprire `mockup/index.html` nel browser. Il pulsante **Note** nella barra dei mockup mostra le note di progettazione numerate.
 
 ### 2.1 Home (`mockup/home.html`)
 - **Entra in una partita**: codice partita + nome. Il link d'invito precompila il codice.
@@ -24,23 +24,32 @@ Aprire `mockup/index.html` nel browser. Il pulsante **Note** in alto mostra le n
 
 ### 2.2 Tavolo (`mockup/tavolo.html?ruolo=master` e `?ruolo=giocatore`)
 Una sola schermata per master e giocatori; il giocatore vede meno comandi.
+**La mappa occupa tutto lo schermo** e tutta l'interfaccia galleggia sopra di lei, in stile flat (superfici a tinta unita, senza bordi, ombre o sfumature).
 
-- **Barra in alto**: nome partita, scena attiva (il master la cambia per tutti), presenze, *Invita* (master), apri/chiudi pannello.
-- **Strumenti a sinistra**:
+**Barre** (si trascinano dai puntini ⋮, doppio click sui puntini per girarle in verticale/orizzontale):
+- *Barra partita*: menu ☰ (invito, nome e colore, rimetti a posto l'interfaccia, esci), nome della partita e scena attiva (il master ci clicca per cambiarla per tutti), chi è connesso.
+- *Barra strumenti*: gli strumenti della tabella qui sotto, più i pulsanti che aprono e chiudono le finestre.
+- *Barra zoom*: −, percentuale, +, adatta allo schermo.
 
-  | Strumento | Tasto | Master | Giocatore |
-  |---|---|:-:|:-:|
-  | Seleziona e muovi | V | tutti i token | solo i propri |
-  | Misura | M | ✓ | ✓ |
-  | Disegna a mano libera | D | ✓ | ✓ |
-  | Ping | P | ✓ | ✓ |
-  | Nebbia di guerra | F | ✓ | – |
-  | Aggiungi token | T | ✓ | – |
-  | Mappa e griglia | – | ✓ | – |
-  | Cancella disegni | – | tutti | solo i propri |
+**Finestre** (si spostano dal titolo, si ridimensionano dall'angolo, — le riduce a una riga, × le chiude):
+- *Chat e dadi* (tutti). A finestra chiusa, i nuovi messaggi diventano un numerino rosso sul pulsante della chat.
+- *Scena* (solo master): elenco token con visibilità, immagine della mappa e griglia.
 
-- **Mappa**: immagine di sfondo + griglia quadrata, pan trascinando, zoom con la rotella. I token si agganciano alla griglia. Click su un token → scheda rapida (nome, PF; per il master: modifica, nascondi, elimina).
-- **Pannello a destra** (richiudibile): *Chat e dadi* per tutti, *Scena* per il master (elenco token, visibilità, mappa).
+Posizione, orientamento, dimensione e apertura di barre e finestre sono **ricordati dal browser** di ciascuno; il menu ☰ li rimette al loro posto.
+
+| Strumento | Tasto | Master | Giocatore |
+|---|---|:-:|:-:|
+| Seleziona e muovi | V | tutti i token | solo i propri |
+| Misura | M | ✓ | ✓ |
+| Disegna a mano libera | D | ✓ | ✓ |
+| Ping | P | ✓ | ✓ |
+| Cancella disegni | E | tutti | solo i propri |
+| Nebbia di guerra | F | ✓ | – |
+| Aggiungi token | T | ✓ | – |
+| Apri/chiudi Chat | C | ✓ | ✓ |
+| Apri/chiudi Scena | S | ✓ | – |
+
+Click su un token → scheda rapida (nome, PF; per il master anche modifica, nascondi, elimina).
 
 ### 2.3 Dadi
 Pulsanti rapidi d4…d100, oppure comandi in chat:

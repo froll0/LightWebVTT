@@ -19,7 +19,7 @@
 
   // numera ogni elemento con data-note visibile
   const notes = [...document.querySelectorAll('[data-note]')]
-    .filter(el => el.offsetParent !== null || el.closest('.stage'));
+    .filter(el => el.getClientRects().length > 0);
   const list = document.createElement('div');
   list.className = 'notes-list';
   list.innerHTML = '<b>Note di progettazione</b><ol>' +
