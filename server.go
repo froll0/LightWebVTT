@@ -21,6 +21,7 @@ import (
 type Server struct {
 	store          *Store
 	modules        *Registry
+	catalog        *Catalog // store dei moduli (nil o senza URL: disattivato)
 	web            fs.FS
 	createPassword string // se non vuota, serve per creare nuove partite
 	maxUpload      int64
@@ -55,6 +56,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("POST /api/admin/unlock", s.adminUnlock)
 	mux.HandleFunc("POST /api/admin/modules", s.adminInstall)
 	mux.HandleFunc("DELETE /api/admin/modules/{id}", s.adminRemove)
+	mux.Handle("GET /api/admin/store", gzipped(http.HandlerFunc(s.adminStore)))
+	mux.HandleFunc("POST /api/admin/store/install", s.adminStoreInstall)
 	mux.HandleFunc("POST /api/games", s.create)
 	mux.HandleFunc("GET /api/games/{code}", s.gameInfo)
 	mux.HandleFunc("POST /api/games/{code}/join", s.join)

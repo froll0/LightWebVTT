@@ -143,9 +143,11 @@ Ogni opzione si può dare come parametro o come variabile d'ambiente.
 |---|---|---|---|
 | `-addr` | `LVTT_ADDR` | `:8080` | Indirizzo e porta. `:9000` per usare la porta 9000; `127.0.0.1:8080` per accettare solo connessioni dallo stesso PC. |
 | `-data` | `LVTT_DATA` | `data` | Cartella in cui salvare partite, immagini e moduli. |
-| `-create-password` | `LVTT_CREATE_PASSWORD` | vuota | Se impostata, solo chi la conosce può **creare** nuove partite. Utile su un server raggiungibile da Internet. |
+| `-create-password` | `LVTT_CREATE_PASSWORD` | vuota | Se impostata, solo chi la conosce può **creare** nuove partite e **installare o rimuovere moduli**. Utile su un server raggiungibile da Internet. |
 | `-max-upload-mb` | `LVTT_MAX_UPLOAD_MB` | `25` | Dimensione massima di un'immagine caricata, in MB. |
+| `-store-url` | `LVTT_STORE_URL` | lo store ufficiale | Indirizzo dell'indice (`index.json`) dello store dei moduli. `off` per non usare nessuno store: i moduli si installano solo da `.zip`. |
 | `-version` | | | Mostra la versione ed esce. |
+| `-check-module` | | | Controlla un modulo (cartella o file `.zip`), stampa l'esito e l'impronta sha256, ed esce. Per chi crea moduli. |
 
 Esempio:
 
@@ -161,13 +163,14 @@ Un **modulo** aggiunge le schede e il compendio di un sistema di gioco. LightWeb
 
 1. nella Home, in fondo, clicca **Moduli del server** (oppure apri `http://indirizzo-del-server/admin`);
 2. se il server ha una [password per creare partite](#5-opzioni), scrivila e clicca **Sblocca**;
-3. trascina il file `.zip` del modulo nel riquadro tratteggiato, oppure clicca **scegli il file**.
+3. nella scheda **Store gratuito** scegli un modulo e clicca **Installa**; oppure, se hai il file `.zip` del modulo, nella scheda **Moduli installati** trascinalo nel riquadro tratteggiato (o clicca **scegli il file**).
 
 ![La pagina Moduli del server](img/moduli.png)
 
 Il modulo compare nell'elenco e si può scegliere subito in **Sistema di gioco** quando si crea una partita. Se qualcosa non va (un file non ammesso, una formula sbagliata), la pagina spiega cosa e non cambia nulla.
 
-- **Aggiornare**: carica allo stesso modo lo `.zip` della versione nuova. Le partite aperte con quel modulo si ricaricano da sole; le schede conservano i valori.
+- **Lo store** è l'elenco gratuito dei moduli scritti dalla comunità. Il server lo scarica solo quando apri la scheda, e controlla ogni file scaricato con la sua impronta (sha256): se non corrisponde, non installa nulla. Un modulo che richiede una versione più nuova di LightWebVTT è segnato **Richiede LightWebVTT …**: aggiorna prima il programma. Lo store serve al server un collegamento a Internet; senza, si usano gli `.zip`.
+- **Aggiornare**: nello store, **Aggiorna a …** compare quando c'è una versione nuova; oppure carica allo stesso modo lo `.zip` della versione nuova. Le partite aperte con quel modulo si ricaricano da sole; le schede conservano i valori.
 - **Rimuovere**: **Rimuovi** accanto al modulo. Le partite che lo usavano restano salvate e si aprono senza schede; se reinstalli il modulo tornano complete. Il modulo SRD 5.2 è incluso nel programma e non si rimuove.
 - Chiunque può aprire la pagina e vedere quali moduli ci sono; installare e rimuovere chiede la password per creare partite, se il server ne ha una. Senza quella password, come chiunque può creare partite, chiunque può gestire i moduli.
 

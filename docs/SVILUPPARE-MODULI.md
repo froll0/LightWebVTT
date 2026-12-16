@@ -113,6 +113,20 @@ controlla tutto prima di installarlo: se c'è un errore lo mostra nella
 pagina e lascia il modulo di prima com'era. Caricare un nuovo `.zip` con lo
 stesso `id` aggiorna il modulo, senza riavviare.
 
+Per controllare uno `.zip` senza installarlo, dalla riga di comando:
+
+```bash
+./lightwebvtt -check-module mio-modulo.zip
+```
+```
+OK: modulo esempio 1.0.0 (CC0-1.0), 1 tipi di scheda, 3 voci nel compendio
+sha256 16b7632d…
+per lo store: {"version":"1.0.0","lvtt":">=0.3.0","url":"https://…/mio-modulo.zip","sha256":"16b7632d…","size":3827}
+```
+
+Se c'è un errore la riga inizia con `ERRORE:` e il comando esce con il
+codice 1. L'ultima riga serve per pubblicare il modulo nello store.
+
 Nello `.zip` sono ammessi solo file `.json`, `.json.gz`, immagini `.png`,
 `.jpg` e `.webp`, testi `.md` e `.txt` e i file `LICENSE`, `NOTICE`,
 `README`, `AUTHORS`; nessun programma. Le cartelle nascoste e quelle che

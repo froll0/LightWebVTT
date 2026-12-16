@@ -22,7 +22,7 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-          go run . -addr 127.0.0.1:8099 -data "$RUNNER_TEMP/lvtt" &
+          go run . -addr 127.0.0.1:8099 -data "$RUNNER_TEMP/lvtt" -store-url http://127.0.0.1:8095/index.json &
           sleep 3
           node test/e2e.js
           node test/e2e-sheets.js

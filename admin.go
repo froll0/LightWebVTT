@@ -3,7 +3,9 @@ package main
 import (
 	"archive/zip"
 	"bytes"
+	"crypto/sha256"
 	"crypto/subtle"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -395,4 +397,56 @@ func failModule(w http.ResponseWriter, err error) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusBadRequest)
 	json.NewEncoder(w).Encode(map[string]string{"error": "bad_module", "detail": me.msg})
+}
+
+// runCheckModule controlla un modulo dalla riga di comando (-check-module): serve a
+// chi lo scrive e alla verifica automatica dello store. Restituisce il codice di uscita.
+func runCheckModule(p string, out io.Writer) int {
+	var m *Module
+	var sum string
+	var size int64
+	st, err := os.Stat(p)
+	switch {
+	case err != nil:
+	case st.IsDir():
+		m, err = LoadModule(os.DirFS(p), false)
+	default:
+		var b []byte
+		if b, err = os.ReadFile(p); err == nil {
+			if len(b) > maxModuleZip {
+				err = moduleErr("file troppo grande (al massimo %d MB)", maxModuleZip>>20)
+				break
+			}
+			var zm *zipModule
+			if zm, err = readModuleZip(b); err == nil {
+				m = zm.mod
+				h := sha256.Sum256(b)
+				sum, size = hex.EncodeToString(h[:]), int64(len(b))
+			}
+		}
+	}
+	if err != nil {
+		fmt.Fprintf(out, "ERRORE: %v\n", err)
+		return 1
+	}
+	entries := 0
+	for _, c := range m.comp {
+		entries += c.Count
+	}
+	fmt.Fprintf(out, "OK: modulo %s %s (%s), %d tipi di scheda, %d voci nel compendio\n", m.ID, m.Version, m.License, len(m.defs), entries)
+	if sum != "" {
+		// la riga per lo store: va in "versions" del file del modulo
+		var v bytes.Buffer
+		enc := json.NewEncoder(&v)
+		enc.SetEscapeHTML(false)
+		enc.Encode(struct {
+			Version string `json:"version"`
+			LVTT    string `json:"lvtt"`
+			URL     string `json:"url"`
+			SHA256  string `json:"sha256"`
+			Size    int64  `json:"size"`
+		}{m.Version, m.LVTT, "https://…/" + path.Base(p), sum, size})
+		fmt.Fprintf(out, "sha256 %s\nper lo store: %s", sum, v.String())
+	}
+	return 0
 }

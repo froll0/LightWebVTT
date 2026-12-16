@@ -47,12 +47,17 @@ func main() {
 	createPw := flag.String("create-password", env("LVTT_CREATE_PASSWORD", ""), "se impostata, serve per creare nuove partite (LVTT_CREATE_PASSWORD)")
 	maxMB, _ := strconv.Atoi(env("LVTT_MAX_UPLOAD_MB", "25"))
 	flag.IntVar(&maxMB, "max-upload-mb", maxMB, "dimensione massima di un'immagine caricata, in MB (LVTT_MAX_UPLOAD_MB)")
+	storeURL := flag.String("store-url", env("LVTT_STORE_URL", DefaultStoreURL), "indice dello store dei moduli; off per nessuno (LVTT_STORE_URL)")
 	showVersion := flag.Bool("version", false, "mostra la versione ed esci")
+	checkModule := flag.String("check-module", "", "controlla un modulo (cartella o file .zip), stampa la sua impronta ed esci")
 	flag.Parse()
 
 	if *showVersion {
 		fmt.Println("LightWebVTT", version)
 		return
+	}
+	if *checkModule != "" {
+		os.Exit(runCheckModule(*checkModule, os.Stdout))
 	}
 
 	builtin, err := fs.Sub(modulesFS, "modules")
@@ -74,7 +79,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	srv := &Server{store: store, modules: modules, web: web, createPassword: *createPw, maxUpload: int64(maxMB) << 20}
+	srv := &Server{store: store, modules: modules, catalog: NewCatalog(*storeURL), web: web, createPassword: *createPw, maxUpload: int64(maxMB) << 20}
 
 	stop := make(chan struct{})
 	saved := make(chan struct{})

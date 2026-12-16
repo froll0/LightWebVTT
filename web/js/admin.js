@@ -53,7 +53,82 @@
     }).join('');
     $('#drop').classList.toggle('off', !unlocked());
     $('#version').textContent = info.version;
+    if (store) renderStore();
   }
+
+  // ---------------- Store ----------------
+  let store = null, storeErr = '', wanted = new URLSearchParams(location.search).get('installa') || '';
+  const storeSite = () => store?.url ? store.url.replace(/[^/]*$/, '') : '';
+  function renderStore() {
+    const box = $('#store'), note = $('#store-note');
+    if (!store) { box.innerHTML = `<p class="note">${storeErr ? '' : t('adm.storeLoading')}</p>`; note.textContent = ''; return; }
+    if (!store.enabled) { box.innerHTML = `<p class="note">${t('adm.storeOff')}</p>`; note.textContent = ''; return; }
+    const q = $('#store-q').value.trim().toLowerCase();
+    const list = store.modules.filter(m => !q || [loc(m.name), loc(m.description), (m.authors || []).join(' '), m.id, m.category || ''].join(' ').toLowerCase().includes(q));
+    box.innerHTML = list.map(m => {
+      let act;
+      if (m.builtin) act = `<button type="button" disabled>${t('adm.builtinBtn')}</button>`;
+      else if (m.needs) act = `<button type="button" disabled>${t('adm.needs', { v: m.needs })}</button>`;
+      else if (m.installed === m.version) act = `<button type="button" disabled>${t('adm.isInstalled')}</button>`;
+      else if (m.installed) act = `<button type="button" class="primary" data-get ${unlocked() ? '' : 'disabled'}>${t('adm.update', { v: m.version })}</button>`;
+      else act = `<button type="button" class="primary" data-get ${unlocked() ? '' : 'disabled'}>${t('adm.install')}</button>`;
+      const meta = [(m.authors || []).join(', '), m.license, (m.languages || []).join(' · '), m.category, m.size ? Math.max(1, Math.round(m.size / 1024)) + ' KB' : ''].filter(Boolean);
+      return `<div class="mod ${m.needs ? 'dim' : ''} ${m.id === wanted ? 'want' : ''}" data-id="${esc(m.id)}">
+        ${icon(m)}
+        <div><b>${esc(loc(m.name))}</b> <small>v${esc(m.version || '')}${m.installed && m.installed !== m.version ? ' · ' + t('adm.have', { v: m.installed }) : ''}</small>
+          <p>${esc(loc(m.description))}</p>
+          <div class="meta">${meta.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+        </div>
+        <div class="acts">${m.homepage ? `<a class="btn" href="${esc(m.homepage)}" target="_blank" rel="noopener">${t('adm.site')}</a>` : ''}${act}</div>
+      </div>`;
+    }).join('') || `<p class="note">${t(store.modules.length ? 'adm.storeNone' : 'adm.storeEmpty')}</p>`;
+    note.innerHTML = storeSite() ? t('adm.storeSite', { url: esc(storeSite()) }) : '';
+    const w = box.querySelector('.want');
+    if (w) { w.scrollIntoView({ block: 'center' }); wanted = ''; }
+  }
+  async function loadStore(fresh) {
+    $('#store-err').hidden = true;
+    storeErr = '';
+    if (fresh) store = null;
+    renderStore();
+    try { store = await call('GET', '/api/admin/store' + (fresh ? '?fresh=1' : '')); } catch (e) {
+      storeErr = e.message;
+      const box = $('#store-err');
+      box.hidden = false;
+      box.textContent = e.message === 'store' ? t('adm.storeDown') : t('err.' + e.message) || t('err.error');
+    }
+    renderStore();
+  }
+  function showTab(name) {
+    document.querySelectorAll('#tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === name));
+    document.querySelectorAll('section[data-t]').forEach(x => { x.hidden = x.dataset.t !== name; });
+    if (name === 'store' && !store && !storeErr) loadStore(false);
+  }
+  $('#tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) showTab(b.dataset.t); };
+  $('#store-q').oninput = renderStore;
+  $('#store-reload').onclick = () => loadStore(true);
+  $('#store').onclick = async e => {
+    const b = e.target.closest('[data-get]');
+    if (!b || busy) return;
+    const m = store.modules.find(x => x.id === b.closest('[data-id]').dataset.id);
+    busy = true;
+    b.disabled = true;
+    b.textContent = t('adm.installing');
+    $('#store-err').hidden = true;
+    try {
+      const r = await call('POST', '/api/admin/store/install', JSON.stringify({ id: m.id }));
+      m.installed = r.version;
+      toast(r.previous ? t('adm.updated', { name: loc(m.name), from: r.previous, to: r.version }) : t('adm.added', { name: loc(m.name), v: r.version }));
+      load();
+    } catch (err) {
+      const box = $('#store-err');
+      box.hidden = false;
+      box.innerHTML = err.message === 'bad_module' ? `<b>${t('adm.badModule')}</b><code>${esc(err.detail)}</code>`
+        : esc(err.message === 'store' ? t('adm.storeDown') : err.message === 'forbidden' ? t('adm.wrongPw') : t('err.' + err.message) || t('err.error'));
+    }
+    busy = false;
+    renderStore();
+  };
 
   async function load() {
     try { info = await call('GET', '/api/admin/modules'); } catch (e) { $('#gate-err').textContent = t('err.' + e.message) || t('err.error'); return; }
@@ -141,4 +216,6 @@
   $('#lang').onchange = e => { I18N.set(e.target.value); if (info) render(); };
   I18N.apply();
   load();
+  // dal sito dello store: /admin?installa=<id> apre lo store su quel modulo
+  if (wanted) showTab('store');
 })();

@@ -3,9 +3,10 @@
 > Stato: **approvata, in sviluppo**. La versione 0.2 contiene il motore dei
 > moduli, le schede e il modulo SRD 5.2 con le schede di personaggio e
 > mostro; la 0.3 aggiunge il compendio, con tutto l'SRD 5.2 tranne le
-> classi. Nella 0.4, in sviluppo, c'è già la pagina dei moduli del server
-> (installazione da `.zip`, aggiornamento, rimozione); lo store arriverà
-> dopo. Il riferimento di quello che funziona oggi, per chi crea un
+> classi. Nella 0.4, in sviluppo, ci sono già la pagina dei moduli del
+> server (installazione da `.zip`, aggiornamento, rimozione) e la scheda
+> Store che legge l'indice; il repository e il sito dello store sono in
+> preparazione. Il riferimento di quello che funziona oggi, per chi crea un
 > modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
 > pagina e quella differiscono, vale quella.
 >
@@ -296,6 +297,35 @@ Un **sito statico**, gratuito per sempre e senza server da mantenere:
   server. Aggiornare = stessa cosa con la nuova versione.
 - Chi ospita LightWebVTT può indicare un altro indice (`-store-url`) o
   nessuno.
+
+Formato di `index.json` (versione 1), come lo legge LightWebVTT
+(`catalog.go`):
+
+```json
+{
+  "format": 1,
+  "updated": "2026-12-16T10:00:00Z",
+  "modules": [
+    {
+      "id": "esempio",
+      "name": { "it": "Esempio", "en": "Example" },
+      "description": { "it": "…", "en": "…" },
+      "authors": ["…"], "license": "CC0-1.0", "languages": ["it", "en"],
+      "homepage": "https://…", "category": "generico",
+      "versions": [
+        { "version": "1.0.0", "lvtt": ">=0.3.0", "url": "https://…/esempio-1.0.0.zip",
+          "sha256": "16b7632d…", "size": 3827, "date": "2026-12-16" }
+      ]
+    }
+  ]
+}
+```
+
+Il server sceglie la versione più recente compatibile con sé (`lvtt`),
+scarica lo zip (al massimo 32 MB), controlla l'impronta e che lo zip
+contenga davvero quell'`id` e quella versione, poi lo installa come uno
+zip caricato a mano. L'indice resta in memoria 10 minuti (**Aggiorna
+elenco** lo rilegge).
 
 Nessun account dello store, nessun pagamento, nessun tracciamento. Il
 numero di installazioni è facoltativo (si può contare dai download dei

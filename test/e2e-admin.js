@@ -1,8 +1,12 @@
 // Test end-to-end della pagina "Moduli del server" nel browser.
-// Come test/e2e.js: avvia un server su 127.0.0.1:8099 (senza password per creare partite) e poi
+// Come test/e2e.js: avvia un server su 127.0.0.1:8099 (senza password per creare partite),
+// con lo store finto di questo test:
+//   go run . -addr 127.0.0.1:8099 -data /tmp/lvtt -store-url http://127.0.0.1:8095/index.json
 //   node test/e2e-admin.js         (SHOTS=cartella per salvare le immagini)
 const { chromium } = require('playwright');
 const fs = require('fs');
+const http = require('http');
+const crypto = require('crypto');
 const path = require('path');
 const B = process.env.LVTT_URL || 'http://127.0.0.1:8099';
 const SHOTS = process.env.SHOTS;
@@ -107,6 +111,33 @@ function dirFiles(dir, prefix = '') {
   await gm.waitForSelector('#bar-tools');
   await gm.waitForTimeout(500);
   ok(await gm.isHidden('#btn-sheets') && await gm.isHidden('#btn-comp'), 'rimosso: la partita si apre senza schede né compendio');
+
+  // ---- store: un indice finto, servito da questo test ----
+  const z = zip(example), sha = crypto.createHash('sha256').update(z).digest('hex');
+  const index = { format: 1, updated: '2026-12-16', modules: [
+    { id: 'esempio', name: { it: 'Esempio', en: 'Example' }, description: { it: 'Un modulo minimo da copiare' }, authors: ['Comunità'], license: 'CC0-1.0', languages: ['it', 'en'], category: 'generico',
+      versions: [{ version: '1.0.0', lvtt: '>=0.3.0', url: 'http://127.0.0.1:8095/esempio.zip', sha256: sha, size: z.length, date: '2026-12-16' }] },
+    { id: 'srd52', name: { en: 'SRD 5.2' }, license: 'CC-BY-4.0', versions: [{ version: '0.3.0', url: 'http://127.0.0.1:8095/x.zip', sha256: sha }] },
+  ] };
+  const fake = http.createServer((req, res) => {
+    if (req.url === '/index.json') { res.setHeader('Content-Type', 'application/json'); return res.end(JSON.stringify(index)); }
+    if (req.url === '/esempio.zip') return res.end(z);
+    res.statusCode = 404; res.end();
+  }).listen(8095);
+  await adm.click('#tab-store');
+  await adm.waitForSelector('#store .mod[data-id="esempio"] [data-get]');
+  ok(await adm.textContent('#store .mod[data-id="srd52"] button') === 'Incluso', 'nello store il modulo incluso è segnato come tale');
+  await adm.click('#store .mod[data-id="esempio"] [data-get]');
+  await adm.waitForSelector('#store .mod[data-id="esempio"] button:text-is("Installato")');
+  await adm.waitForSelector('#mods .mod[data-id="esempio"]', { state: 'attached' });
+  ok(true, "installato dallo store, con l'impronta verificata");
+
+  // ---- il link del sito dello store apre la pagina sul modulo ----
+  await adm.goto(B + '/admin?installa=esempio');
+  await adm.waitForSelector('#store .mod.want[data-id="esempio"]');
+  ok(!(await adm.isHidden('section[data-t="store"]')), '?installa= apre lo store sul modulo');
+  if (SHOTS) await adm.screenshot({ path: `${SHOTS}/store.png` });
+  fake.close();
 
   if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
   console.log('OK: tutti i passaggi sui moduli del server sono riusciti');

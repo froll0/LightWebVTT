@@ -341,3 +341,10 @@ button.danger, .danger { color: var(--danger); }
 .admin footer { margin-top: 28px; color: var(--muted); font-size: 12px; display: flex; gap: 12px; align-items: center; }
 .admin footer select { padding: 3px 6px; font-size: 12px; }
 @media (max-width: 560px) { .mod { grid-template-columns: 36px 1fr; } .mod .ic { width: 36px; height: 36px; font-size: 12px; } .mod .acts { grid-column: 1 / -1; } }
+.tabs-top { display: flex; gap: 2px; border-bottom: 2px solid var(--surface); margin: 16px 0 8px; }
+.tabs-top button { background: transparent; border-radius: var(--r) var(--r) 0 0; padding: 9px 14px; color: var(--muted); }
+.tabs-top button.on { background: var(--surface); color: var(--text); }
+.admin .bar-top input { flex: 1; max-width: 340px; }
+.mod.dim { opacity: .55; }
+.mod.want { outline: 1px solid var(--accent); }
+.mod .acts button[disabled] { opacity: .7; cursor: default; }

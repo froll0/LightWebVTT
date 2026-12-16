@@ -19,7 +19,12 @@
   </form>
   <p class="err" id="gate-err"></p>
 
-  <div class="bar-top"><h2 id="count" data-i18n="adm.installed">Moduli installati</h2></div>
+  <div class="tabs-top" id="tabs">
+    <button type="button" class="on" data-t="inst" id="count" data-i18n="adm.installed">Moduli installati</button>
+    <button type="button" data-t="store" id="tab-store" data-i18n="adm.store">Store gratuito</button>
+  </div>
+
+  <section data-t="inst">
   <div class="mods" id="mods"></div>
 
   <div class="drop" id="drop">
@@ -29,6 +34,17 @@
   </div>
   <div class="mod-err" id="mod-err" hidden></div>
   <p class="note" data-i18n-html="adm.manual">In alternativa copia la cartella del modulo in data/modules/ e riavvia il server. Per crearne uno, leggi la guida per sviluppare moduli.</p>
+  </section>
+
+  <section data-t="store" hidden>
+    <div class="bar-top">
+      <input type="search" id="store-q" maxlength="60" autocomplete="off" data-i18n-ph="adm.storeSearch">
+      <button type="button" id="store-reload" data-i18n="adm.storeReload">Aggiorna elenco</button>
+    </div>
+    <div class="mods" id="store"></div>
+    <div class="mod-err" id="store-err" hidden></div>
+    <p class="note" id="store-note"></p>
+  </section>
 
   <footer>
     <a href="/" data-i18n="adm.home">Torna alla home</a>

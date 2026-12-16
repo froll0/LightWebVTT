@@ -96,6 +96,7 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | `dice.go` | Interprete e lancio dei dadi. |
 | `module.go` | Caricamento e controllo dei moduli: manifesto, schede, formule, tiri, valori. |
 | `admin.go` | Pagina "Moduli del server": installazione da `.zip` con i controlli, aggiornamento e rimozione a server acceso. |
+| `catalog.go` | Store dei moduli: lettura di `index.json`, scelta della versione compatibile, download con verifica sha256. |
 | `compendium.go` | Compendio dei moduli: caricamento e controllo delle raccolte, indice, ricerca. |
 | `modules/srd52/` | Il modulo SRD 5.2, incluso nell'eseguibile (il compendio in `compendium/*.json.gz`). |
 | `tools/srd52-extract.py` | Genera il compendio SRD 5.2 dal PDF ufficiale (Python 3 e PyMuPDF; serve solo a chi lo rigenera). |
@@ -187,7 +188,7 @@ Ogni azione è un `POST /api/games/{codice}/act` con le intestazioni `X-Player` 
 
 Eventi inviati su `/events`: `module` (il modulo della partita è stato installato, aggiornato o rimosso: il client si ricarica), `state` (vista della scena, con l'indice delle schede visibili), `chat-history`, `chat`, `ping`, `kicked`, `sheets` (tutte le schede visibili, all'ingresso), `sheet` (una scheda cambiata), `sheet-gone` (una scheda eliminata o non più visibile).
 
-I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (schede, testi ed elenco delle raccolte del compendio, con ETag). La pagina Moduli del server usa `GET /api/admin/modules` (elenco, con il numero di partite), `POST /api/admin/unlock` (controlla la password), `POST /api/admin/modules` (corpo: lo `.zip`) e `DELETE /api/admin/modules/{id}`; le ultime tre vogliono l'intestazione `X-Create-Password` (vuota se il server non ha password). Il compendio con `GET /api/modules/{id}/search?q=&c=&tag=` (nomi e riassunti, al massimo 400) e `GET /api/modules/{id}/entries/{raccolta}/{voce}` (una voce).
+I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (schede, testi ed elenco delle raccolte del compendio, con ETag). La pagina Moduli del server usa `GET /api/admin/modules` (elenco, con il numero di partite), `POST /api/admin/unlock` (controlla la password), `POST /api/admin/modules` (corpo: lo `.zip`) e `DELETE /api/admin/modules/{id}`; per lo store `GET /api/admin/store` (`?fresh=1` rilegge l'indice) e `POST /api/admin/store/install` (`{"id": …}`). Le richieste che cambiano qualcosa vogliono l'intestazione `X-Create-Password` (vuota se il server non ha password). Il compendio con `GET /api/modules/{id}/search?q=&c=&tag=` (nomi e riassunti, al massimo 400) e `GET /api/modules/{id}/entries/{raccolta}/{voce}` (una voce).
 
 ## 7. Decisioni prese
 
@@ -208,6 +209,6 @@ I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (s
 8. **Moduli** (sistemi di gioco), vedi [MODULI.md](MODULI.md):
    - ~~v0.2 motore dei moduli e schede, modulo SRD 5.2 con le schede di personaggio e mostro;~~
    - ~~v0.3 compendio e contenuti dell'SRD 5.2 (classi escluse, in inglese);~~
-   - v0.4 moduli del server (fatto: pagina `/admin`, installazione da `.zip`), store gratuito, classi e traduzione italiana dell'SRD 5.2.
+   - v0.4 moduli del server (fatto: pagina `/admin`, installazione da `.zip` e dallo store), store gratuito, classi e traduzione italiana dell'SRD 5.2.
 
 **Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.
