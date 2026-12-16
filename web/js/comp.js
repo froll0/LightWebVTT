@@ -12,6 +12,8 @@ const COMP = (() => {
   let colls = [];        // raccolte: {id, label, sheet, list, count}
   let cat = '';          // raccolta scelta ('' = tutte)
   let cur = null;        // voce aperta: {c, id, e}
+  let tag = null;        // filtro per etichetta, da un collegamento [[#raccolta/etichetta|Nome]]: {id, label}
+  let asking = null;     // "aggiungi alla scheda" di una voce con apply: id della scheda che chiede conferma
   let seq = 0, timer = null, searched = false;
   const cache = new Map();
   const win = $('#win-comp');
@@ -24,7 +26,8 @@ const COMP = (() => {
 
   // ---------------- Testo della voce: Markdown ridotto ----------------
   // **grassetto**, *corsivo*, ### titoli, - elenchi, tabelle | a | b |,
-  // [[1d20+4|+4]] tiri cliccabili, [[@raccolta/voce|Nome]] collegamenti.
+  // [[1d20+4|+4]] tiri cliccabili, [[@raccolta/voce|Nome]] collegamenti,
+  // [[#raccolta/etichetta|Nome]] l'elenco delle voci di una raccolta con quell'etichetta.
   const DICE = /^[0-9dkhlDKHL+\-]+$/;
   function inline(s, label) {
     let last = '';
@@ -35,6 +38,8 @@ const COMP = (() => {
       const expr = (bar < 0 ? x : x.slice(0, bar)).replace(/\s+/g, ''), shown = bar < 0 ? x : x.slice(bar + 1);
       const link = expr.match(/^@([a-z0-9-]+)\/([a-z0-9-]+)$/);
       if (link) return `<button type="button" class="roll-link" data-comp="${link[1]}/${link[2]}">${shown}</button>`;
+      const find = expr.match(/^#([a-z0-9-]+)\/([a-z0-9-]+)$/);
+      if (find) return `<button type="button" class="roll-link" data-find="${find[1]}/${find[2]}">${shown}</button>`;
       if (!DICE.test(expr)) return shown;
       const lbl = [label, last].filter(Boolean).join(' · ');
       return `<button type="button" class="roll-link" data-roll="${expr}" data-rl="${lbl}">${shown}</button>`;
@@ -101,13 +106,13 @@ const COMP = (() => {
     if (!mod) return;
     searched = true;
     const n = ++seq, q = $('#comp-q').value.trim();
-    const url = `${base()}/search?q=${encodeURIComponent(q)}&c=${encodeURIComponent(cat)}`;
+    const url = `${base()}/search?q=${encodeURIComponent(q)}&c=${encodeURIComponent(cat)}` + (tag ? '&tag=' + encodeURIComponent(tag.id) : '');
     LVTT.api(url).then(r => {
       if (n !== seq) return;
       const res = $('#comp-res');
-      res.innerHTML = r.results.map(x => `<button type="button" data-entry="${esc(x.c)}/${esc(x.id)}" class="${cur && cur.c === x.c && cur.id === x.id ? 'on' : ''}">
+      res.innerHTML = (tag ? `<p class="tagf">${esc(tag.label)}<button type="button" data-untag title="${t('comp.untag')}">×</button></p>` : '') + r.results.map(x => `<button type="button" data-entry="${esc(x.c)}/${esc(x.id)}" class="${cur && cur.c === x.c && cur.id === x.id ? 'on' : ''}">
         ${esc(loc(x.name))}<small>${cat ? '' : esc(SHEETS.ml(coll(x.c)?.label)) + ' · '}${esc(loc(x.summary))}</small></button>`).join('') +
-        (r.more ? `<p class="none">${t('comp.more')}</p>` : '') || `<p class="none">${t('comp.none')}</p>`;
+        (r.more ? `<p class="none">${t('comp.more')}</p>` : '') + (r.results.length ? '' : `<p class="none">${t('comp.none')}</p>`);
       res.scrollTop = 0;
     }, () => {});
   }
@@ -120,6 +125,7 @@ const COMP = (() => {
       cache.set(key, e);
     }
     cur = { c, id, e };
+    asking = null;
     if (win.hidden) UI.showWin(win, true);
     document.querySelectorAll('#comp-res [data-entry]').forEach(b => b.classList.toggle('on', b.dataset.entry === key));
     renderDetail();
@@ -129,14 +135,63 @@ const COMP = (() => {
     if (!cur) { det.innerHTML = `<p class="none">${t('comp.pick')}</p>`; return; }
     const { e } = cur, c = coll(cur.c), name = loc(e.name);
     const list = e.list || c.list;
-    const place = ctx.isGM() && c.sheet && !list;
-    const add = c.sheet && list && e.data;
+    const place = ctx.isGM() && c.sheet && !list && !e.apply;
+    const add = c.sheet && (list && e.data || e.apply);
     const name0 = mod.name?.[I18N.lang] || mod.name?.en || mod.id;
     det.innerHTML = `<h3>${esc(name)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
       <div class="acts">${place ? `<button type="button" class="primary" data-place>${t('comp.place')}</button>` : ''}${add ? `<button type="button" data-add>${t('comp.add')}</button>` : ''}<button type="button" data-chat>${t('comp.chat')}</button></div>
+      ${asking ? askHTML() : ''}
       <div class="ctext">${render(loc(e.text), esc(name))}</div>
       <div class="src" title="${esc(mod.attribution || '')}">${t('comp.source', { name: esc(name0), license: esc(mod.license || '') })}</div>`;
-    det.scrollTop = 0;
+    if (e.apply?.items?.length) markLevel(det);
+    if (!asking) det.scrollTop = 0;
+  }
+
+  // ---------------- "Aggiungi alla scheda" con apply (classi e simili) ----------------
+  const fieldLabel = (kind, f) => SHEETS.ml(SHEETS.module()?.sheets?.[kind]?.fields?.[f]?.label || f);
+  const levelOf = (sh, a) => Number(SHEETS.value(sh, a.level || 'level')) || 0;
+  // gli elementi fino al livello del personaggio che la scheda non ha ancora
+  function newItems(sh, a) {
+    const have = String(SHEETS.value(sh, a.append) || ''), lv = levelOf(sh, a);
+    return (a.items || []).filter(it => it.level <= lv && !have.includes(' · ' + loc(it.name) + ':'));
+  }
+  function askHTML() {
+    const { e } = cur, a = e.apply, kind = coll(cur.c).sheet, sh = asking, sname = esc(SHEETS.name(sh));
+    const set = Object.entries(a.set || {}).map(([f, v]) => `${esc(fieldLabel(kind, f))}: ${esc(loc(v))}`).join(' · ');
+    let items = '';
+    if (a.items?.length) {
+      const lv = levelOf(sh, a), todo = newItems(sh, a), field = esc(fieldLabel(kind, a.append));
+      items = todo.length
+        ? `<label><input type="checkbox" data-ai checked> ${t('comp.applyItems', { field, n: lv, names: esc(todo.map(it => loc(it.name)).join(', ')) })}</label>`
+        : `<p class="none">${t('comp.applyNone', { field, n: lv })}</p>`;
+    }
+    return `<div class="ask"><b>${t('comp.applyAsk', { name: esc(loc(e.name)), sheet: sname })}</b>
+      ${a.items?.length ? `<br>${t('comp.applyLevel', { sheet: sname, n: levelOf(sh, a) })}` : ''}
+      ${set ? `<label><input type="checkbox" data-as checked> ${set}</label>` : ''}${items}
+      <div class="row"><button type="button" class="primary" data-aok>${t('comp.applyOk')}</button><button type="button" data-ano>${t('ui.cancel')}</button></div></div>`;
+  }
+  function applyEntry() {
+    const { e } = cur, a = e.apply, sh = asking, det = $('#comp-det'), values = {};
+    if (det.querySelector('[data-as]')?.checked) for (const [f, v] of Object.entries(a.set || {})) values[f] = loc(v);
+    if (det.querySelector('[data-ai]')?.checked) {
+      const lines = newItems(sh, a).map(it => `${t('comp.lvl', { n: it.level })} · ${loc(it.name)}:` + (it.text ? ' ' + loc(it.text) : ''));
+      const have = String(SHEETS.value(sh, a.append) || '').replace(/\s+$/, '');
+      values[a.append] = (have ? have + '\n' : '') + lines.join('\n');
+    }
+    asking = null;
+    if (Object.keys(values).length && SHEETS.setValues(sh, values)) UI.toast(t('comp.added', { name: loc(e.name), sheet: SHEETS.name(sh) }));
+    renderDetail();
+  }
+  // nella tabella dei livelli, la riga del livello del personaggio
+  function markLevel(det) {
+    const sh = SHEETS.editable(coll(cur.c).sheet)[0];
+    if (!sh) return;
+    const lv = String(levelOf(sh.id, cur.e.apply));
+    det.querySelectorAll('.ctext table.ct').forEach(tb => {
+      const rows = [...tb.rows].slice(1);
+      if (rows.length < 10 || !rows.every(r => /^\d+$/.test(r.cells[0]?.textContent.trim()))) return;
+      rows.forEach(r => r.classList.toggle('me', r.cells[0].textContent.trim() === lv));
+    });
   }
 
   function placeEntry() {
@@ -146,7 +201,11 @@ const COMP = (() => {
   function addEntry(btn) {
     const { e } = cur, c = coll(cur.c), field = e.list || c.list;
     const targets = SHEETS.editable(c.sheet);
-    const go = sh => { if (SHEETS.addRow(sh.id, field, Object.assign({}, e.data))) UI.toast(t('comp.added', { name: loc(e.name), sheet: sh.name })); };
+    const go = sh => {
+      // una classe chiede prima conferma, con le caselle di quello che scrive
+      if (e.apply) { asking = sh.id; return renderDetail(); }
+      if (SHEETS.addRow(sh.id, field, Object.assign({}, e.data))) UI.toast(t('comp.added', { name: loc(e.name), sheet: sh.name }));
+    };
     if (!targets.length) return UI.toast(t('comp.noSheet'), true);
     if (targets.length === 1) return go(targets[0]);
     UI.openMenu(btn, targets.map(sh => ({ label: sh.name, act: () => go(sh) })));
@@ -166,22 +225,36 @@ const COMP = (() => {
       const b = e.target.closest('[data-cat]');
       if (!b) return;
       cat = b.dataset.cat;
+      tag = null;
       renderChips();
       search();
     };
     $('#comp-res').onclick = e => {
+      if (e.target.closest('[data-untag]')) { tag = null; return search(); }
       const b = e.target.closest('[data-entry]');
       if (b) { const [c, id] = b.dataset.entry.split('/'); openEntry(c, id); }
     };
     $('#comp-det').onclick = e => {
       if (e.target.closest('[data-place]')) return placeEntry();
       if (e.target.closest('[data-add]')) return addEntry(e.target.closest('[data-add]'));
+      if (e.target.closest('[data-aok]')) return applyEntry();
+      if (e.target.closest('[data-ano]')) { asking = null; return renderDetail(); }
       if (e.target.closest('[data-chat]')) return chatEntry();
       const r = e.target.closest('[data-roll]');
       if (r) return ctx.roll(r.dataset.roll, r.dataset.rl);
     };
     // collegamenti alle voci: nel compendio, in chat, ovunque
     document.addEventListener('click', e => {
+      const f = e.target.closest('[data-find]');
+      if (f && mod) {
+        const [c, id] = f.dataset.find.split('/');
+        if (!coll(c)) return;
+        cat = c; tag = { id, label: f.textContent };
+        $('#comp-q').value = '';
+        if (win.hidden) UI.showWin(win, true);
+        renderChips();
+        return search();
+      }
       const l = e.target.closest('[data-comp]');
       if (!l || !mod) return;
       const [c, id] = l.dataset.comp.split('/');

@@ -299,6 +299,13 @@ button.danger, .danger { color: var(--danger); }
 .det .acts { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0; }
 .det .acts button { font-size: 12px; padding: 5px 9px; }
 .ctext p { margin: 6px 0; }
+.det .ask { background: var(--surface-2); border-radius: var(--r); padding: 10px; margin: 8px 0; font-size: 13px; }
+.det .ask label { display: flex; gap: 6px; align-items: flex-start; color: var(--text); font-size: 13px; margin: 6px 0 0; }
+.det .ask input { width: auto; margin-top: 3px; }
+.det .ask .row { display: flex; gap: 6px; margin-top: 10px; }
+.ctext table.ct tr.me td { background: #f0b42926; }
+.tagf { display: flex; align-items: center; gap: 6px; margin: 4px 0; padding: 3px 4px 3px 9px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 12px; }
+.tagf button { margin-left: auto; background: transparent; color: inherit; padding: 0 6px; }
 .ctext h4, .ctext h5 { margin: 12px 0 4px; font-size: 13px; color: var(--accent); border-bottom: 1px solid var(--surface-2); }
 .ctext h5 { font-size: 12px; color: var(--text); }
 .ctext ul { margin: 4px 0; padding-left: 18px; }

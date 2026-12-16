@@ -688,6 +688,219 @@ def origin_entry(e, kind):
         'text': dice(to_md(e['lines'])),
     }
 
+# ---------------------------------------------------------------- classi
+
+CORE_LABELS = ['Primary Ability', 'Hit Point Die', 'Saving Throw Proficiencies', 'Skill Proficiencies',
+               'Weapon Proficiencies', 'Tool Proficiencies', 'Armor Training', 'Starting Equipment']
+
+
+def level_table(lines, title_line):
+    """La tabella "<Classe> Features", larga quanto la pagina: righe dei livelli 1-20."""
+    pg, y0 = title_line['p'], title_line['b']
+    spans = []
+    for l in lines:
+        if l['p'] != pg or l['b'] <= y0 or not is_table(l):
+            continue
+        for sp in l['spans']:
+            if sp['t'].strip():
+                spans.append({'x': sp['x0'], 'x1': sp['x1'], 'y': round(sp['y']), 't': re.sub(r'\s+', ' ', sp['t'].replace('\xa0', ' ')).strip(),
+                              'f': sp['f'], 'line': l})
+    rows = {}
+    for sp in spans:
+        rows.setdefault(sp['y'], []).append(sp)
+    ys = sorted(rows)
+    first = next(y for y in ys if min(rows[y], key=lambda c: c['x'])['t'] == '1')
+    ref = sorted(rows[first], key=lambda c: c['x'])
+    cols = [c['x'] for c in ref]
+    mids = [(c['x'] + c['x1']) / 2 for c in ref]
+    feat = 2  # Livello, Bonus di competenza, Privilegi: i privilegi sono allineati a sinistra
+
+    def col(c):
+        if abs(c['x'] - cols[feat]) < 4:
+            return feat
+        m = (c['x'] + c['x1']) / 2
+        return min((i for i in range(len(cols)) if i != feat), key=lambda i: abs(mids[i] - m))
+    head = [[] for _ in cols]
+    super_ = ''
+    for y in ys:
+        if y >= first:
+            break
+        for c in sorted(rows[y], key=lambda c: c['x']):
+            if c['t'].startswith('—'):
+                super_ = c['t'].strip('—').strip()
+            else:
+                head[col(c)].append(c['t'])
+    body, used = [], set()
+    for y in ys:
+        if y < first:
+            for c in rows[y]:
+                used.add(id(c['line']))
+            continue
+        cells = [''] * len(cols)
+        for c in sorted(rows[y], key=lambda c: c['x']):
+            i = col(c)
+            cells[i] = (cells[i] + ' ' + c['t']).strip()
+        if cells[0]:
+            if not cells[0].isdigit():
+                break
+            body.append(cells)
+        elif body:  # testo andato a capo nella colonna dei privilegi
+            for i, c in enumerate(cells):
+                if c:
+                    body[-1][i] = (body[-1][i] + ' ' + c).strip()
+        else:
+            break
+        for c in rows[y]:
+            used.add(id(c['line']))
+        if cells[0] == '20':
+            # eventuale riga a capo dopo il 20
+            continue
+    names = [' '.join(h) for h in head]
+    if super_:
+        # le colonne degli slot hanno per titolo solo il livello: 1, 2, 3…
+        names = [f'{n}°' if re.fullmatch(r'\d', n) else n for n in names]
+    md = '| ' + ' | '.join(names) + ' |\n|' + '---|' * len(names) + '\n'
+    md += ''.join('| ' + ' | '.join(r) + ' |\n' for r in body)
+    return md, body, names, used
+
+
+def split_heads(lines, level):
+    """Divide in sezioni a ogni titolo della dimensione data (titoli su due righe uniti)."""
+    out, cur = [], {'name': '', 'lines': []}
+    for l in lines:
+        if head(l) == level:
+            if cur['lines'] or cur['name'] == '':
+                out.append(cur)
+                cur = {'name': text(l), 'lines': [], 'p': l['p']}
+            else:
+                cur['name'] += ' ' + text(l)
+            continue
+        cur['lines'].append(l)
+    out.append(cur)
+    return [c for c in out if c['name'] or c['lines']]
+
+
+FEAT_RE = re.compile(r'^Level (\d+): (.+)$')
+
+
+def feature_items(md_sections):
+    """Le voci "Level N: Nome" → elementi per la scheda: livello, nome e la prima frase."""
+    items = []
+    for sec in md_sections:
+        m = FEAT_RE.match(sec['name'])
+        if not m:
+            continue
+        txt = plain(sec['md'])
+        first = re.split(r'(?<=[.!?])\s', txt, maxsplit=1)[0] if txt else ''
+        if re.search(r'(following|below)[^.]*[.:]$', first):
+            # "ottieni i benefici seguenti": meglio i loro nomi
+            names = re.findall(r'^\*\*([^*]+?)\.?\*\*', sec['md'], flags=re.M)
+            if names:
+                first = first.rstrip('.:') + ': ' + ', '.join(names) + '.'
+        if len(first) > 220:
+            first = first[:217].rsplit(' ', 1)[0] + '…'
+        items.append({'level': int(m.group(1)), 'name': m.group(2), 'text': first})
+    return items
+
+
+def class_sections(lines):
+    secs = []
+    for sec in split_heads(lines, 12.0):
+        md = dice(to_md(sec['lines']))
+        # motto della sottoclasse o prerequisito in corsivo a inizio paragrafo: riga a sé
+        md = re.sub(r'^(\*[^*]+\*) (?=\S)', r'\1\n\n', md)
+        secs.append({'name': sec['name'], 'md': md})
+    return secs
+
+
+def sections_md(secs):
+    out = []
+    for s in secs:
+        if s['name']:
+            out.append('### ' + s['name'])
+        if s['md']:
+            out.append(s['md'])
+    return '\n\n'.join(out)
+
+
+def classes(lines):
+    out = []
+    for cls in split_heads(lines, 18.0):
+        name = cls['name']
+        if not name or name == 'Classes':
+            continue
+        cid = slug(name)
+        parts = split_heads(cls['lines'], 14.0)
+        intro = parts[0] if not parts[0]['name'] else {'lines': []}
+        # tabella dei livelli: titolo da 10,5 "<Classe> Features"
+        tl = next(l for l in cls['lines'] if head(l) == 10.5 and text(l) == f'{name} Features')
+        table, rows, cols, used = level_table(cls['lines'], tl)
+        skip = lambda l: id(l) in used or l is tl
+        core_md = dice(to_md([l for l in intro['lines'] if not skip(l)]))
+        # "Weapon Proficiencies Simple…" arriva in una cella sola
+        for lab in CORE_LABELS:
+            core_md = re.sub(rf'^\| {lab} ([^|]+?) \|  \|$', rf'| {lab} | \1 |', core_md, flags=re.M)
+        m = re.search(r'Hit Point Die \| D(\d+)', core_md)
+        hit_die = f'd{m.group(1)}' if m else ''
+        m = re.search(r'Primary Ability \| ([^|]+?) \|', core_md)
+        primary = m.group(1).strip() if m else ''
+        body, subs, opts = [], [], []
+        for part in parts:
+            pname = part['name']
+            ls = [l for l in part['lines'] if not skip(l)]
+            if not pname:
+                continue
+            if pname.endswith('Spell List'):
+                # niente copia dell'elenco: un collegamento agli incantesimi con l'etichetta della classe
+                body.append(f'### {pname}\n\n[[#spells/{cid}|{name} spells]]')
+                continue
+            if 'Subclass:' in pname:
+                sname = pname.split(':', 1)[1].strip()
+                secs = class_sections(ls)
+                desc = secs[0]['md'] if secs and not secs[0]['name'] else ''
+                sub_tag = secs[0]['md'].split('\n')[0] if desc else ''
+                subs.append({
+                    'id': slug(sname), 'name': sname, 'summary': f'{name} Subclass', 'tags': ['subclass', cid],
+                    'apply': {'set': {'subclass': sname}, 'append': 'classFeatures', 'items': feature_items(secs)},
+                    'text': f'*{name} Subclass*\n\n' + sections_md(secs),
+                })
+                continue
+            if pname.endswith('Options'):
+                kind = pname[:-len(' Options')]
+                secs = class_sections(ls)
+                lead = secs[0]['md'] if secs and not secs[0]['name'] else ''
+                for sec in secs:
+                    if not sec['name']:
+                        continue
+                    sub, txt = '', sec['md']
+                    mm = re.match(r'\*Prerequisite: ([^*]+)\*\n\n', txt)
+                    if mm:
+                        sub, txt = mm.group(1), txt[mm.end():]
+                    opts.append({
+                        'id': slug(sec['name']), 'name': sec['name'],
+                        'summary': f'{kind} Option' + (f' · {sub}' if sub else ''), 'tags': ['option', slug(kind), cid],
+                        'text': f'*{kind} Option*' + (f'\n\n*Prerequisite: {sub}*' if sub else '') + '\n\n' + txt,
+                    })
+                body.append(f'### {pname}\n\n' + (lead + '\n\n' if lead else '') +
+                            ', '.join(f'[[@classes/{slug(s["name"])}|{s["name"]}]]' for s in class_sections(ls) if s['name']))
+                continue
+            secs = class_sections(ls)
+            if pname.endswith('Class Features'):
+                feats = feature_items(secs)
+                body.append(f'### {pname}\n\n' + (secs[0]['md'] if secs and not secs[0]['name'] else ''))
+                body.append(f'#### {name} Features\n\n' + table)
+                body.append(sections_md([s for s in secs if s['name']]).replace('\n### ', '\n#### ').replace('### ', '#### ', 1))
+            else:
+                body.append(f'### {pname}\n\n' + sections_md(secs).replace('### ', '#### '))
+        body.append('### Subclasses\n\n' + ', '.join(f'[[@classes/{s["id"]}|{s["name"]}]]' for s in subs))
+        out.append({
+            'id': cid, 'name': name, 'summary': f'Class · {hit_die} · {primary}', 'tags': ['class', cid],
+            'apply': {'set': {'class': name, 'hitDie': hit_die}, 'append': 'classFeatures', 'items': feats},
+            'text': core_md + '\n\n' + '\n\n'.join(b for b in body if b.strip()),
+        })
+        out += subs + opts
+    return out
+
 # ---------------------------------------------------------------- collegamenti fra voci
 
 
@@ -730,6 +943,7 @@ def main(pdf, out):
         e['list'] = 'weapons'
     feats = [feat_entry(e) for e in entries(pages(L, 87, 88))]
     rules = [rule_entry(e) for e in entries(pages(L, 176, 191))]
+    clss = classes(pages(L, 28, 82))
     origins = [origin_entry(e, 'Background' if e['ctx'].get(14.0) == 'Background Descriptions' else 'Species')
                for e in entries(pages(L, 83, 86)) if e['ctx'].get(14.0) in ('Background Descriptions', 'Species Descriptions')]
     colls = {
@@ -737,6 +951,7 @@ def main(pdf, out):
         'spells': {'label': 'comp.spells', 'sheet': 'character', 'list': 'spells', 'entries': spells},
         'items': {'label': 'comp.items', 'sheet': 'character', 'list': 'equipment', 'entries': items},
         'equipment': {'label': 'comp.equipment', 'sheet': 'character', 'list': 'equipment', 'entries': equip},
+        'classes': {'label': 'comp.classes', 'sheet': 'character', 'entries': clss},
         'feats': {'label': 'comp.feats', 'entries': feats},
         'origins': {'label': 'comp.origins', 'entries': origins},
         'rules': {'label': 'comp.rules', 'entries': rules},

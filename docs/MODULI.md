@@ -385,8 +385,8 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   magici, 149 voci di equipaggiamento (armi, armature, strumenti, oggetti
   d'avventura), 17 talenti, specie e background, 155 voci di regole e
   condizioni (il glossario).
-- **Classi** (0.4, approvato sul mockup `mockup/compendio.html`): una
-  nuova raccolta *Classi* con
+- **Classi** (0.4, fatto; progetto approvato sul mockup
+  `mockup/compendio.html`): una nuova raccolta *Classi*, 62 voci, con
   - le 12 classi: tratti base, tabella dei livelli (con evidenziata la
     riga del livello del personaggio), poi i privilegi livello per livello;
   - le 12 sottoclassi, voci a sé collegate alla loro classe;

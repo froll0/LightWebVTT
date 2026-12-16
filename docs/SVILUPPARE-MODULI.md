@@ -488,6 +488,9 @@ Dipende da `sheet` e `list`:
   diventa una nuova riga della lista. Le chiavi di `data` sono allora le
   `key` delle colonne.
 - **senza `sheet`** (es. regole, talenti): la voce si legge soltanto.
+- **con `apply`** (es. le classi), in una raccolta con `sheet`: **Aggiungi
+  alla scheda** scrive più campi insieme, dopo una conferma con le caselle
+  di quello che cambia. Vedi sotto.
 
 Tutti possono **mostrare in chat** una voce: in chat compare un
 collegamento che apre la voce a chi lo clicca.
@@ -495,6 +498,40 @@ collegamento che apre la voce a chi lo clicca.
 Al caricamento il server controlla `data` come se fosse scritto da un
 giocatore: un campo o una colonna che non esiste, un campo calcolato o un
 valore del tipo sbagliato fermano il modulo con un messaggio.
+
+#### `apply`: una classe nella scheda
+
+```json
+{
+  "id": "ranger",
+  "name": { "it": "Ranger", "en": "Ranger" },
+  "apply": {
+    "set": { "class": { "it": "Ranger", "en": "Ranger" }, "hitDie": "d10" },
+    "append": "classFeatures",
+    "level": "level",
+    "items": [
+      { "level": 1, "name": { "it": "Nemico prescelto", "en": "Favored Enemy" },
+        "text": { "it": "Hai sempre preparato Marchio del cacciatore.", "en": "You always have Hunter’s Mark prepared." } },
+      { "level": 5, "name": { "it": "Attacco extra", "en": "Extra Attack" } }
+    ]
+  },
+  "text": "…"
+}
+```
+
+- `set`: campi della scheda e il loro valore, uno per tutti o uno per
+  lingua. Non si possono scrivere campi calcolati né liste.
+- `items`: in `append`, un campo `textarea`, aggiunge una riga per ogni
+  elemento con `level` fino al valore del campo `level` della scheda
+  (predefinito: `level`), nella forma `Liv. 1 · Nemico prescelto: testo`.
+  Un elemento che la scheda ha già non si aggiunge di nuovo: dopo un
+  passaggio di livello, ripetere **Aggiungi alla scheda** aggiunge solo i
+  nuovi.
+- Nel testo della voce, una tabella con una riga per livello (prima colonna
+  1, 2, 3…) evidenzia la riga del livello del personaggio.
+
+Anche `apply` si controlla al caricamento: un campo che non esiste o un
+valore sbagliato fermano il modulo con un messaggio.
 
 ### Il testo delle voci
 
@@ -510,6 +547,7 @@ Il testo usa un Markdown ridotto, sicuro: niente HTML, niente immagini.
 | `[[1d20+4]]` | un tiro cliccabile, mostrato come `1d20+4` |
 | `[[1d20+4\|+4]]` | un tiro cliccabile, mostrato come `+4` |
 | `[[@incantesimi/palla-di-fuoco\|Palla di fuoco]]` | un collegamento a un'altra voce (raccolta/voce) |
+| `[[#incantesimi/ranger\|Incantesimi del ranger]]` | un collegamento all'elenco delle voci di una raccolta con un'etichetta (raccolta/etichetta) |
 
 Il tiro va in chat con il nome della voce e l'ultimo grassetto che lo
 precede (`Goblin · Scimitarra`); in una tabella, con l'intestazione della

@@ -41,7 +41,7 @@ const SHOTS = process.env.SHOTS;
   // ---- ricerca e lettura ----
   await gm.keyboard.press('l');
   await gm.waitForSelector('#win-comp:not([hidden]) #comp-res [data-entry]');
-  ok(await gm.$$eval('#comp-cat button', x => x.length) === 8, 'una categoria per raccolta, più Tutto');
+  ok(await gm.$$eval('#comp-cat button', x => x.length) === 9, 'una categoria per raccolta, più Tutto');
   await gm.click('#comp-cat button:has-text("Mostri")');
   await gm.fill('#comp-q', 'goblin');
   await gm.waitForSelector('#comp-res [data-entry="monsters/goblin-boss"]');
@@ -94,6 +94,38 @@ const SHOTS = process.env.SHOTS;
   await pl.waitForSelector('.sheet-win:not([hidden]) [data-list="spells"]', { state: 'attached' });
   await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Fireball'));
   ok(true, 'e ci resta dopo la ricarica');
+
+  // ---- una classe: la riga del livello, poi "aggiungi alla scheda" con conferma ----
+  const sw = '.sheet-win:not([hidden])';
+  await pl.fill(`${sw} input[data-f="level"]`, '3');
+  await pl.press(`${sw} input[data-f="level"]`, 'Tab');
+  await pl.click('#comp-cat button:has-text("Classi")');
+  await pl.fill('#comp-q', 'ranger');
+  await pl.click('#comp-res [data-entry="classes/ranger"]');
+  await pl.waitForSelector('#comp-det h3:text-is("Ranger")');
+  ok(await pl.$eval('#comp-det tr.me td', x => x.textContent) === '3', 'la tabella dei livelli evidenzia il livello 3');
+  await pl.click('#comp-det [data-add]');
+  await pl.waitForSelector('#comp-det .ask [data-aok]');
+  const ask = await pl.textContent('#comp-det .ask');
+  ok(ask.includes('Ranger') && ask.includes('d10') && ask.includes('Favored Enemy') && !ask.includes('Extra Attack'), 'la conferma elenca classe, dado vita e i privilegi fino al livello 3');
+  await shot(pl, 'classe');
+  await pl.click('#comp-det [data-aok]');
+  await pl.waitForSelector('.toast:has-text("Ranger aggiunto a Arianna")');
+  ok(await pl.inputValue(`${sw} input[data-f="class"]`) === 'Ranger' && await pl.inputValue(`${sw} input[data-f="hitDie"]`) === 'd10', 'classe e dado vita sono nella scheda');
+  const feats = await pl.$eval(`${sw} textarea[data-f="classFeatures"]`, x => x.value);
+  ok(feats.includes('Liv. 1 · Favored Enemy:') && feats.includes('Liv. 3 · Ranger Subclass:') && !feats.includes('Liv. 5'), 'i privilegi fino al livello 3 sono nei Privilegi di classe');
+  await pl.click('#comp-det [data-add]');
+  await pl.waitForSelector('#comp-det .ask');
+  ok((await pl.textContent('#comp-det .ask')).includes('niente di nuovo'), 'ripetuto allo stesso livello non aggiunge niente');
+  await pl.click('#comp-det [data-ano]');
+  // il collegamento agli incantesimi della classe filtra la raccolta
+  await pl.click('#comp-det [data-find="spells/ranger"]');
+  await pl.waitForSelector('#comp-res .tagf');
+  await pl.waitForSelector('#comp-res [data-entry="spells/hunters-mark"]');
+  ok(!(await pl.$('#comp-res [data-entry="spells/fireball"]')), 'gli incantesimi del ranger, senza Fireball');
+  await pl.click('#comp-res [data-untag]');
+  await pl.waitForSelector('#comp-res [data-entry="spells/fireball"]');
+  ok(true, 'il filtro si toglie');
 
   // ---- lingua ----
   await pl.click('#btn-menu');

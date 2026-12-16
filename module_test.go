@@ -93,8 +93,11 @@ func TestBadModules(t *testing.T) {
 
 	// compendio: ogni errore dell'autore viene segnalato al caricamento
 	comp := strings.Replace(good, `"sheets"`, `"compendium":[{"id":"c","file":"c.json"}],"sheets"`, 1)
-	sheetL := `{"fields":{"a":{"type":"number"},"d":{"calc":"@a"},"l":{"type":"list","columns":[{"key":"n","label":"n"}]}},"tabs":[{"label":"t","blocks":[{"type":"fields","items":["a"]}]}]}`
+	sheetL := `{"fields":{"a":{"type":"number"},"c":{"type":"text"},"f":{"type":"textarea"},"d":{"calc":"@a"},"l":{"type":"list","columns":[{"key":"n","label":"n"}]}},"tabs":[{"label":"t","blocks":[{"type":"fields","items":["a"]}]}]}`
 	coll := `{"label":"C","sheet":"pg","entries":[{"id":"e1","name":"Uno","text":"**ciao** [[1d20+1]]","data":{"a":3},"size":2}]}`
+	withApply := func(a string) string {
+		return strings.Replace(strings.Replace(coll, `"size":2`, `"size":2,"apply":`+a, 1), `"data":{"a":3},`, ``, 1)
+	}
 	ccases := map[string]string{
 		"ok":                 coll,
 		"ok in lingue":       strings.Replace(coll, `"Uno"`, `{"it":"Uno","en":"One"}`, 1),
@@ -111,6 +114,19 @@ func TestBadModules(t *testing.T) {
 		"data senza scheda":  strings.Replace(coll, `"sheet":"pg",`, ``, 1),
 		"taglia":             strings.Replace(coll, `"size":2`, `"size":9`, 1),
 		"chiave ignota":      strings.Replace(coll, `"label"`, `"script":1,"label"`, 1),
+		"ok apply":           withApply(`{"set":{"c":{"it":"Mago","en":"Wizard"}},"append":"f","level":"a","items":[{"level":1,"name":{"it":"Uno","en":"One"},"text":"y"}]}`),
+		"ok apply solo set":  withApply(`{"set":{"c":"Mago"}}`),
+		"apply vuoto":        withApply(`{}`),
+		"apply calcolato":    withApply(`{"set":{"d":1}}`),
+		"apply set lista":    withApply(`{"set":{"l":[]}}`),
+		"apply valore":       withApply(`{"set":{"a":"tre"}}`),
+		"apply append":       withApply(`{"append":"c","level":"a","items":[{"level":1,"name":"X"}]}`),
+		"apply level":        withApply(`{"append":"f","level":"c","items":[{"level":1,"name":"X"}]}`),
+		"apply senza level":  withApply(`{"append":"f","items":[{"level":1,"name":"X"}]}`),
+		"apply senza nome":   withApply(`{"append":"f","level":"a","items":[{"level":1}]}`),
+		"apply livello":      withApply(`{"append":"f","level":"a","items":[{"level":-1,"name":"X"}]}`),
+		"apply chiave":       withApply(`{"set":{"c":"x"},"run":1}`),
+		"apply senza scheda": strings.Replace(withApply(`{"set":{"c":"x"}}`), `"sheet":"pg",`, ``, 1),
 	}
 	for name, c := range ccases {
 		fsys := fstest.MapFS{"module.json": {Data: []byte(comp)}, "pg.json": {Data: []byte(sheetL)}, "c.json": {Data: []byte(c)}}
@@ -258,7 +274,7 @@ func TestCompendium(t *testing.T) {
 	for _, c := range m.comp {
 		counts[c.ID] = c.Count
 	}
-	for id, min := range map[string]int{"monsters": 300, "spells": 330, "items": 250, "equipment": 140, "feats": 15, "origins": 13, "rules": 150} {
+	for id, min := range map[string]int{"monsters": 300, "spells": 330, "items": 250, "equipment": 140, "classes": 60, "feats": 15, "origins": 13, "rules": 150} {
 		if counts[id] < min {
 			t.Errorf("raccolta %s: %d voci, attese almeno %d", id, counts[id], min)
 		}
@@ -285,6 +301,21 @@ func TestCompendium(t *testing.T) {
 	}
 	if string(e.Data["ac"]) != "15" || string(e.Data["hpRoll"]) != `"3d6"` || e.Size != 1 || !strings.Contains(e.Text, "[[1d20+4|+4]]") {
 		t.Fatalf("goblin warrior: %v %d", e.Data, e.Size)
+	}
+	// una classe: tabella dei livelli e "aggiungi alla scheda"
+	var cl struct {
+		Text  string    `json:"text"`
+		Apply compApply `json:"apply"`
+	}
+	if err := json.Unmarshal(m.Entry("classes", "ranger"), &cl); err != nil {
+		t.Fatal(err)
+	}
+	if string(cl.Apply.Set["class"]) != `"Ranger"` || string(cl.Apply.Set["hitDie"]) != `"d10"` || cl.Apply.Append != "classFeatures" ||
+		len(cl.Apply.Items) < 15 || cl.Apply.Items[0].Level != 1 || !strings.Contains(cl.Text, "| 20 | +6 | Foe Slayer |") {
+		t.Fatalf("ranger: %+v", cl.Apply)
+	}
+	if res, _ := m.Search("classes", "", "subclass"); len(res) != 12 {
+		t.Fatalf("sottoclassi: %d", len(res))
 	}
 	if m.Entry("monsters", "nope") != nil || m.Entry("nope", "goblin-warrior") != nil {
 		t.Fatal("voce inesistente")

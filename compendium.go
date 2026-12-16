@@ -43,10 +43,29 @@ type compEntry struct {
 	List    string                     `json:"list"` // lista diversa da quella della raccolta
 	Data    map[string]json.RawMessage `json:"data"`
 	Text    json.RawMessage            `json:"text"`
+	Apply   *compApply                 `json:"apply"` // "aggiungi alla scheda" per classi e simili
 
 	search []string // nomi in minuscolo, in tutte le lingue
 	raw    []byte   // la voce completa, già in JSON
 }
+
+// compApply: cosa scrive nella scheda "Aggiungi alla mia scheda" su una voce come una
+// classe: alcuni campi (set) e, in un campo di testo (append), una riga per ogni
+// elemento fino al livello del personaggio (letto dal campo level).
+type compApply struct {
+	Set    map[string]json.RawMessage `json:"set"`
+	Append string                     `json:"append"`
+	Level  string                     `json:"level"`
+	Items  []applyItem                `json:"items"`
+}
+
+type applyItem struct {
+	Level int             `json:"level"`
+	Name  json.RawMessage `json:"name"`
+	Text  json.RawMessage `json:"text"`
+}
+
+const maxApplyItems = 100
 
 type collectionFile struct {
 	Label   string      `json:"label"`
@@ -153,9 +172,12 @@ func (m *Module) checkCollection(c *Collection) error {
 		if err := checkEntryData(e, c, def); err != nil {
 			return fmt.Errorf("voce %s: %v", e.ID, err)
 		}
+		if err := checkApply(e.Apply, def); err != nil {
+			return fmt.Errorf("voce %s: apply: %v", e.ID, err)
+		}
 		raw, err := json.Marshal(map[string]any{
 			"id": e.ID, "c": c.ID, "name": e.Name, "summary": e.Summary, "tags": e.Tags,
-			"size": e.Size, "list": e.List, "data": e.Data, "text": e.Text,
+			"size": e.Size, "list": e.List, "data": e.Data, "text": e.Text, "apply": e.Apply,
 		})
 		if err != nil {
 			return err
@@ -208,6 +230,65 @@ func checkEntryData(e *compEntry, c *Collection, def *SheetDef) error {
 		}
 		if _, err := f.normalize(v); err != nil {
 			return fmt.Errorf("data: valore non valido per il campo %q", k)
+		}
+	}
+	return nil
+}
+
+// checkApply controlla "apply" con le regole della scheda, come checkEntryData.
+func checkApply(a *compApply, def *SheetDef) error {
+	if a == nil {
+		return nil
+	}
+	if def == nil {
+		return errors.New("serve una scheda (sheet) nella raccolta")
+	}
+	if len(a.Set) == 0 && len(a.Items) == 0 {
+		return errors.New("vuoto: servono set o items")
+	}
+	for k, v := range a.Set {
+		f := def.Fields[k]
+		if f == nil || f.Calc != "" || f.Type == "list" {
+			return fmt.Errorf("set: %q non è un campo della scheda che si può scrivere", k)
+		}
+		// un valore, o un valore per lingua
+		var byLang map[string]json.RawMessage
+		if json.Unmarshal(v, &byLang) == nil && len(byLang) > 0 {
+			for _, lv := range byLang {
+				if _, err := f.normalize(lv); err != nil {
+					return fmt.Errorf("set: valore non valido per %q", k)
+				}
+			}
+		} else if _, err := f.normalize(v); err != nil {
+			return fmt.Errorf("set: valore non valido per %q", k)
+		}
+	}
+	if len(a.Items) == 0 {
+		return nil
+	}
+	if len(a.Items) > maxApplyItems {
+		return fmt.Errorf("items: al massimo %d", maxApplyItems)
+	}
+	if f := def.Fields[a.Append]; f == nil || f.Calc != "" || f.Type != "textarea" {
+		return fmt.Errorf("append: %q non è un campo di testo lungo (textarea) della scheda", a.Append)
+	}
+	if a.Level == "" {
+		a.Level = "level"
+	}
+	if f := def.Fields[a.Level]; f == nil || f.Type != "number" {
+		return fmt.Errorf("level: %q non è un campo numerico della scheda", a.Level)
+	}
+	for i, it := range a.Items {
+		if it.Level < 0 || it.Level > 100 {
+			return fmt.Errorf("items %d: level va da 0 a 100", i+1)
+		}
+		if _, err := localized(it.Name); err != nil {
+			return fmt.Errorf("items %d: name %v", i+1, err)
+		}
+		if len(it.Text) > 0 {
+			if _, err := localized(it.Text); err != nil {
+				return fmt.Errorf("items %d: text %v", i+1, err)
+			}
 		}
 	}
 	return nil

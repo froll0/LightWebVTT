@@ -8,7 +8,7 @@
     "it": "Quinta edizione 2024 (System Reference Document 5.2.1): schede del personaggio e del mostro, compendio con mostri, incantesimi, oggetti ed equipaggiamento, talenti, specie, background e regole.",
     "en": "Fifth edition 2024 (System Reference Document 5.2.1): character and monster sheets, compendium of monsters, spells, items and equipment, feats, species, backgrounds and rules."
   },
-  "version": "0.3.0",
+  "version": "0.4.0",
   "lvtt": ">=0.3.0",
   "authors": [
     "LightWebVTT"
@@ -40,6 +40,10 @@
     {
       "id": "equipment",
       "file": "compendium/equipment.json.gz"
+    },
+    {
+      "id": "classes",
+      "file": "compendium/classes.json.gz"
     },
     {
       "id": "feats",

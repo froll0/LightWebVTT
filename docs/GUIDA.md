@@ -193,7 +193,7 @@ Altri sistemi di gioco si aggiungono con i **moduli**: vedi [Installare un modul
 
 ## 8. Il compendio
 
-Se il sistema di gioco ha un compendio (SRD 5.2 sì), nella barra degli strumenti c'è il pulsante con il **libro** (tasto `L`). Apre la finestra **Compendio**: mostri, incantesimi, oggetti magici, equipaggiamento, talenti, specie e background, regole e condizioni. Il contenuto dell'SRD 5.2 è per ora in inglese.
+Se il sistema di gioco ha un compendio (SRD 5.2 sì), nella barra degli strumenti c'è il pulsante con il **libro** (tasto `L`). Apre la finestra **Compendio**: mostri, incantesimi, oggetti magici, equipaggiamento, classi, talenti, specie e background, regole e condizioni. Il contenuto dell'SRD 5.2 è per ora in inglese.
 
 ![Il compendio: un mostro aperto e messo sulla mappa](img/compendio.png)
 
@@ -206,12 +206,18 @@ Se il sistema di gioco ha un compendio (SRD 5.2 sì), nella barra degli strument
 Nel testo, le parti **sottolineate a puntini** si cliccano:
 
 - i **tiri** (`+4`, `1d6 + 2`, `8d6`): il dado va in chat con il nome della voce e dell'azione, per esempio `Goblin Warrior · Scimitar`;
-- i **collegamenti** a un'altra voce (un incantesimo citato da un mostro, per esempio): la aprono.
+- i **collegamenti** a un'altra voce (un incantesimo citato da un mostro, per esempio): la aprono;
+- in una classe, **Incantesimi del …** (per esempio *Ranger spells*): mostra a sinistra solo gli incantesimi di quella classe. La **×** sulla striscia gialla in cima all'elenco toglie il filtro.
+
+Le **classi** hanno i tratti base, la tabella dei livelli (con evidenziata la riga del livello del tuo personaggio) e i privilegi livello per livello. Nella stessa categoria ci sono le sottoclassi e le opzioni da scegliere una per una, come la Metamagia e le Invocazioni occulte.
 
 ### 8.2 Usare le voci
 
 - **Metti sulla mappa** (master, mostri): nasce un token al centro della vista, della taglia giusta (un drago adulto occupa 3×3 caselle), con la sua **scheda del mostro** già compilata e collegata. I punti ferita del token sono quelli della scheda. Il token è visibile a tutti: nascondilo dal suo riquadro se serve.
 - **Aggiungi alla scheda** (incantesimi, oggetti, equipaggiamento): la voce diventa una riga della tua scheda, nella tabella giusta (le armi tra le armi, con i danni pronti da tirare). Se puoi modificare più schede, scegli a quale dal menu.
+- **Aggiungi alla scheda** su una classe o una sottoclasse: prima chiede conferma, con le caselle di quello che scrive. La classe scrive nella scheda la classe e il dado vita, e aggiunge ai **Privilegi di classe** una riga per ogni privilegio fino al livello del personaggio (per esempio `Liv. 1 · Favored Enemy: …`). Quando il personaggio sale di livello, cambia il livello nella scheda e ripeti: aggiunge solo i privilegi nuovi.
+
+  ![Aggiungere il ranger alla scheda: la conferma con le caselle](img/classe.png)
 - **Mostra in chat**: in chat compare il nome della voce, e chiunque lo clicchi la apre nel proprio compendio. Utile per dire a tutti "ecco la regola" o "ho lanciato questo".
 
 ## 9. Sistemare l'interfaccia

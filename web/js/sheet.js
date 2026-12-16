@@ -472,6 +472,22 @@ const SHEETS = (() => {
     }
     return true;
   }
+  // Scrive più campi insieme (dal compendio: "aggiungi alla scheda" di una classe).
+  function setValues(id, values) {
+    const sh = sheets.get(id), def = sh && defOf(sh);
+    if (!def || !canEdit(sh)) return false;
+    if (Object.keys(values).some(k => !def.fields[k] || def.fields[k].calc)) return false;
+    sh.values = Object.assign({}, sh.values, values);
+    const w = wins.get(id);
+    if (w) update(w);
+    ctx.act('sheet.update', { id, values }).catch(() => {});
+    return true;
+  }
+  // valore attuale di un campo (anche il predefinito)
+  function value(id, field) {
+    const sh = sheets.get(id), def = sh && defOf(sh);
+    return def ? raw(sh, def, field) : undefined;
+  }
   // schede di un tipo che l'utente può modificare (le sue per prime)
   const editable = kind => [...sheets.values()].filter(sh => sh.kind === kind && canEdit(sh))
     .sort((a, b) => isMine(b) - isMine(a) || a.name.localeCompare(b.name));
@@ -480,5 +496,5 @@ const SHEETS = (() => {
   const has = id => sheets.has(id);
   const name = id => sheets.get(id)?.name;
 
-  return { init, state, ready, setAll, set, remove, open, relabel, kinds, has, name, compile, rollExpr, addRow, editable, ml, module: () => mod };
+  return { init, state, ready, setAll, set, remove, open, relabel, kinds, has, name, compile, rollExpr, addRow, setValues, value, editable, ml, module: () => mod };
 })();
