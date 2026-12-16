@@ -583,6 +583,8 @@ clic, dalla scheda **Store** di **Moduli del server**. Lo store conserva
 solo il link al tuo `.zip` e la sua impronta: il modulo resta tuo. Serve
 un account GitHub.
 
+![Il sito dello store](img/store-sito.png)
+
 1. **Controlla** lo `.zip` con `./lightwebvtt -check-module mio-modulo.zip`
    (vedi [Come provarlo](#2-come-provarlo)): deve stampare `OK`.
 2. **Mettilo online** a un indirizzo `https://` che non cambierà, per
