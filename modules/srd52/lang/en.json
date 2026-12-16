@@ -148,5 +148,12 @@
  "tab.features": "Features",
  "tab.more": "More actions",
  "tab.spells": "Spells",
- "tab.statblock": "Stat block"
+ "tab.statblock": "Stat block",
+ "comp.monsters": "Monsters",
+ "comp.spells": "Spells",
+ "comp.items": "Magic items",
+ "comp.equipment": "Equipment",
+ "comp.feats": "Feats",
+ "comp.origins": "Species and backgrounds",
+ "comp.rules": "Rules"
 }

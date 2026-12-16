@@ -63,7 +63,7 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 
 **Prima versione (MVP)**: partite, scene, mappa con griglia, token con PF, movimento sincronizzato, nebbia di guerra a rettangoli, righello, disegno, ping, chat, dadi, persistenza, link d'invito.
 
-**Moduli** (dalla 0.2): le schede di un sistema di gioco arrivano da un modulo, una cartella di file JSON senza codice; il tavolo resta agnostico. Vedi [MODULI.md](MODULI.md) e [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md).
+**Moduli** (dalla 0.2): le schede di un sistema di gioco arrivano da un modulo, una cartella di file JSON senza codice; il tavolo resta agnostico. Dalla 0.3 un modulo può avere un **compendio** (mostri, incantesimi, oggetti, regole) da cercare, leggere, mettere sulla mappa o aggiungere alle schede. Vedi [MODULI.md](MODULI.md) e [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md).
 
 **Esplicitamente escluso** (per restare leggeri): illuminazione dinamica/linea di vista, audio/video, codice nei moduli, account utente.
 
@@ -95,11 +95,14 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | `store.go` | Partite in memoria, salvataggio su disco, invio degli aggiornamenti ai client. |
 | `dice.go` | Interprete e lancio dei dadi. |
 | `module.go` | Caricamento e controllo dei moduli: manifesto, schede, formule, tiri, valori. |
-| `modules/srd52/` | Il modulo SRD 5.2, incluso nell'eseguibile. |
+| `compendium.go` | Compendio dei moduli: caricamento e controllo delle raccolte, indice, ricerca. |
+| `modules/srd52/` | Il modulo SRD 5.2, incluso nell'eseguibile (il compendio in `compendium/*.json.gz`). |
+| `tools/srd52-extract.py` | Genera il compendio SRD 5.2 dal PDF ufficiale (Python 3 e PyMuPDF; serve solo a chi lo rigenera). |
 | `web/` | Interfaccia: `index.html` (Home), `table.html` (Tavolo), `css/app.css`, `js/`. |
 | `web/js/i18n.js` | Tutti i testi in italiano e inglese. |
 | `web/js/sheet.js` | Finestre delle schede: disegno dei blocchi, formule, tiri. |
-| `lvtt_test.go`, `module_test.go`, `test/e2e.js`, `test/e2e-sheets.js` | Test del server e test nel browser. |
+| `web/js/comp.js` | Finestra del compendio: ricerca, testo delle voci, tiri, mostri sulla mappa, voci nelle schede. |
+| `lvtt_test.go`, `module_test.go`, `test/e2e.js`, `test/e2e-sheets.js`, `test/e2e-comp.js` | Test del server e test nel browser. |
 
 ### Scelte
 
@@ -115,10 +118,11 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 
 | | |
 |---|---|
-| Eseguibile del server | ~6 MB, nessuna dipendenza |
-| Codice scaricato dal browser | ~34 KB compressi (118 KB non compressi), nessuna libreria |
+| Eseguibile del server | ~7 MB, nessuna dipendenza (di cui ~330 KB il compendio SRD 5.2, compresso) |
+| Codice scaricato dal browser | ~40 KB compressi (131 KB non compressi), nessuna libreria |
 | Schede del modulo SRD 5.2 | ~6 KB compressi, solo nelle partite che lo usano |
-| Memoria del server | circa 10 MB più le partite aperte |
+| Compendio | solo quello che si cerca o si apre: una ricerca pesa poche centinaia di byte, una voce 1-2 KB |
+| Memoria del server | circa 20 MB (con il compendio SRD 5.2) più le partite aperte |
 
 ## 5. Modello dati
 
@@ -177,10 +181,11 @@ Ogni azione è un `POST /api/games/{codice}/act` con le intestazioni `X-Player` 
 | `sheet.update` | chi può modificarla | `id`, `values` (campo → valore; `null` torna al predefinito) |
 | `sheet.set` | master | `id`, `owner`, `access` (`private`, `read`, `edit`) |
 | `sheet.delete` | proprietario o master | `id` |
+| `comp.place` | master | `c` (raccolta), `entry` (voce), `x`, `y`, `hidden`: crea un token con la scheda della voce collegata |
 
 Eventi inviati su `/events`: `state` (vista della scena, con l'indice delle schede visibili), `chat-history`, `chat`, `ping`, `kicked`, `sheets` (tutte le schede visibili, all'ingresso), `sheet` (una scheda cambiata), `sheet-gone` (una scheda eliminata o non più visibile).
 
-I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (schede e testi, con ETag).
+I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (schede, testi ed elenco delle raccolte del compendio, con ETag). Il compendio con `GET /api/modules/{id}/search?q=&c=&tag=` (nomi e riassunti, al massimo 400) e `GET /api/modules/{id}/entries/{raccolta}/{voce}` (una voce).
 
 ## 7. Decisioni prese
 
@@ -200,7 +205,7 @@ I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (s
 7. ~~Prima versione pubblicata (0.1.0).~~
 8. **Moduli** (sistemi di gioco), vedi [MODULI.md](MODULI.md):
    - ~~v0.2 motore dei moduli e schede, modulo SRD 5.2 con le schede di personaggio e mostro;~~
-   - v0.3 compendio e contenuti completi dell'SRD 5.2;
+   - ~~v0.3 compendio e contenuti dell'SRD 5.2 (classi escluse, in inglese);~~
    - v0.4 moduli del server, store gratuito.
 
 **Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.

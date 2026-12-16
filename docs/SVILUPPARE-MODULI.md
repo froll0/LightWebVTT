@@ -1,12 +1,12 @@
 # Sviluppare un modulo
 
 Questa guida spiega come creare un **modulo** per LightWebVTT: l'integrazione
-di un sistema di gioco di ruolo, con le sue schede. Non serve saper
+di un sistema di gioco di ruolo, con le sue schede e il suo compendio. Non serve saper
 programmare: un modulo è una cartella di file JSON, senza codice.
 
 Per il progetto generale dei moduli (store, compendio, pagina di
 amministrazione) vedi [MODULI.md](MODULI.md). Questa pagina è il
-riferimento di quello che funziona oggi, nella versione 0.2.
+riferimento di quello che funziona oggi, nella versione 0.3.
 
 **Indice**
 
@@ -20,8 +20,9 @@ riferimento di quello che funziona oggi, nella versione 0.2.
 8. [La disposizione: blocchi e tab](#8-la-disposizione-blocchi-e-tab)
 9. [Le lingue](#9-le-lingue)
 10. [Schede e token](#10-schede-e-token)
-11. [Limiti e controlli](#11-limiti-e-controlli)
-12. [Licenza dei contenuti](#12-licenza-dei-contenuti)
+11. [Il compendio](#11-il-compendio)
+12. [Limiti e controlli](#12-limiti-e-controlli)
+13. [Licenza dei contenuti](#13-licenza-dei-contenuti)
 
 ---
 
@@ -35,6 +36,9 @@ esempio-modulo/
 ├── module.json        chi è il modulo e che licenza ha
 ├── sheets/
 │   └── eroe.json      la scheda "Eroe"
+├── compendium/
+│   ├── armi.json      le armi, da aggiungere alla scheda
+│   └── regole.json    una regola, da leggere
 └── lang/
     ├── it.json        i testi in italiano
     └── en.json        i testi in inglese
@@ -110,13 +114,16 @@ conservati, anche se nel frattempo hai aggiunto o tolto campi.
   "name": { "it": "Esempio", "en": "Example" },
   "description": { "it": "Un modulo minimo da copiare", "en": "A minimal module to copy" },
   "version": "1.0.0",
-  "lvtt": ">=0.2.0",
+  "lvtt": ">=0.3.0",
   "authors": ["Il tuo nome"],
   "license": "CC0-1.0",
   "attribution": "",
   "languages": ["it", "en"],
   "homepage": "https://…",
-  "sheets": { "eroe": "sheets/eroe.json" }
+  "sheets": { "eroe": "sheets/eroe.json" },
+  "compendium": [
+    { "id": "mostri", "file": "compendium/mostri.json" }
+  ]
 }
 ```
 
@@ -126,13 +133,14 @@ conservati, anche se nel frattempo hai aggiunto o tolto campi.
 | `name` | sì | Il nome mostrato, per lingua. |
 | `description` | | Una riga di descrizione, per lingua. |
 | `version` | sì | Nel formato `1.2.3` ([semver](https://semver.org/lang/it/)). |
-| `lvtt` | | Le versioni di LightWebVTT con cui funziona, nella forma `>=0.2.0`. Su una versione più vecchia il modulo non viene caricato. |
+| `lvtt` | | Le versioni di LightWebVTT con cui funziona, nella forma `>=0.3.0`. Un modulo con il compendio richiede almeno la 0.3.0. Su una versione più vecchia il modulo non viene caricato. |
 | `authors` | | Elenco di nomi. |
 | `license` | sì | La licenza dei contenuti, con il suo identificativo [SPDX](https://spdx.org/licenses/): `CC-BY-4.0`, `CC0-1.0`, `MIT`… |
 | `attribution` | | Il testo di attribuzione, se la licenza lo richiede (le CC-BY lo richiedono). |
 | `languages` | sì | Le lingue dei testi, la prima è quella di riserva. |
 | `homepage` | | Dove trovare il modulo. |
 | `sheets` | sì | I tipi di scheda: nome del tipo → file. Da 1 a 20. Il nome del tipo segue le regole dei nomi dei campi. |
+| `compendium` | | Le raccolte del compendio, nell'ordine in cui compaiono: `id` (come i nomi dei campi) e `file`. Fino a 30. Vedi [Il compendio](#11-il-compendio). |
 
 Chiavi sconosciute sono un errore: così un errore di battitura non passa
 inosservato.
@@ -380,7 +388,111 @@ I campi `hp` e `hpMax` devono essere di tipo `number`. Tutte e tre le
 chiavi sono facoltative. Se un tipo di scheda non ha `token`, le sue
 schede non si collegano.
 
-## 11. Limiti e controlli
+## 11. Il compendio
+
+Il compendio è la raccolta di tutto il contenuto del gioco: mostri,
+incantesimi, oggetti, regole. Nel tavolo si apre con il pulsante
+**Compendio** (tasto `L`), che compare solo se il modulo ne ha uno. Il
+browser non scarica mai tutto il compendio: chiede al server i risultati
+di una ricerca e poi la sola voce che si apre.
+
+Ogni **raccolta** è un file JSON elencato in `compendium` nel manifesto:
+
+```json
+{
+  "label": "comp.mostri",
+  "sheet": "mostro",
+  "entries": [
+    {
+      "id": "goblin",
+      "name": { "it": "Goblin", "en": "Goblin" },
+      "summary": "Umanoide piccolo · GS 1/4",
+      "tags": ["gs-1-4", "umanoide"],
+      "size": 1,
+      "data": { "name": "Goblin", "ca": 15, "pf": 7, "pfMax": 7 },
+      "text": "**CA** 15 · **PF** 7 ([[2d6]])\n\n#### Azioni\n\n**Scimitarra.** [[1d20+4|+4]] per colpire, [[1d6+2]] taglienti."
+    }
+  ]
+}
+```
+
+Le chiavi della raccolta:
+
+| Chiave | Obbligatoria | Significato |
+|---|:-:|---|
+| `label` | | Il nome della raccolta, mostrato come categoria. Può essere una chiave dei file di lingua (vedi [Le lingue](#9-le-lingue)). Se manca, l'`id`. |
+| `sheet` | | Il tipo di scheda a cui vanno i `data` delle voci. |
+| `list` | | Un campo `list` della scheda `sheet`: se c'è, le voci diventano righe di quella lista. |
+| `entries` | sì | Le voci, fino a 5000 per raccolta. |
+
+Le chiavi di una voce:
+
+| Chiave | Obbligatoria | Significato |
+|---|:-:|---|
+| `id` | sì | Minuscole, cifre e trattini, fino a 80 caratteri, unico nella raccolta. Non deve cambiare: i collegamenti lo usano. |
+| `name` | sì | Il nome, testo o oggetto lingua → testo. La ricerca guarda i nomi in tutte le lingue. |
+| `summary` | | Una riga sotto il nome: tipo, livello, rarità. |
+| `tags` | | Parole chiave (minuscole): la ricerca trova anche quelle. |
+| `text` | | Il testo completo, nel formato descritto sotto. Testo o oggetto lingua → testo, fino a 200 KB. |
+| `data` | | I valori da copiare nella scheda (vedi sotto). |
+| `list` | | Per questa voce, una lista diversa da quella della raccolta (es. le armi in una raccolta di equipaggiamento). |
+| `size` | | Le caselle occupate dal token, da 1 a 4 (mostri grandi). |
+
+### Che cosa si può fare con una voce
+
+Dipende da `sheet` e `list`:
+
+- **`sheet` senza `list`** (es. i mostri): il master vede **Metti sulla
+  mappa**. Nasce un token al centro della vista, grande `size` caselle,
+  con una scheda nuova di tipo `sheet` collegata e già compilata con
+  `data`.
+- **`sheet` con `list`** (es. incantesimi, oggetti): chi ha una scheda di
+  tipo `sheet` che può modificare vede **Aggiungi alla scheda**: `data`
+  diventa una nuova riga della lista. Le chiavi di `data` sono allora le
+  `key` delle colonne.
+- **senza `sheet`** (es. regole, talenti): la voce si legge soltanto.
+
+Tutti possono **mostrare in chat** una voce: in chat compare un
+collegamento che apre la voce a chi lo clicca.
+
+Al caricamento il server controlla `data` come se fosse scritto da un
+giocatore: un campo o una colonna che non esiste, un campo calcolato o un
+valore del tipo sbagliato fermano il modulo con un messaggio.
+
+### Il testo delle voci
+
+Il testo usa un Markdown ridotto, sicuro: niente HTML, niente immagini.
+
+| Scrivi | Ottieni |
+|---|---|
+| `**grassetto**`, `*corsivo*` | **grassetto**, *corsivo* |
+| `### Titolo`, `#### Sottotitolo` | un titolo di sezione |
+| `- voce` | un elenco puntato |
+| una riga vuota | un nuovo paragrafo |
+| `\| a \| b \|` su più righe, la seconda `\|---\|---\|` | una tabella |
+| `[[1d20+4]]` | un tiro cliccabile, mostrato come `1d20+4` |
+| `[[1d20+4\|+4]]` | un tiro cliccabile, mostrato come `+4` |
+| `[[@incantesimi/palla-di-fuoco\|Palla di fuoco]]` | un collegamento a un'altra voce (raccolta/voce) |
+
+Il tiro va in chat con il nome della voce e l'ultimo grassetto che lo
+precede (`Goblin · Scimitarra`); in una tabella, con l'intestazione della
+colonna e la prima cella della riga.
+
+### File grandi: `.json.gz`
+
+Un file di raccolta può essere compresso con gzip: basta che il nome
+finisca in `.json.gz` (es. `compendium/mostri.json.gz`). Il limite di
+4 MB vale per il file compresso; decompresso può arrivare a 32 MB. Il
+modulo SRD 5.2 incluso fa così: i suoi sette file pesano circa 330 KB.
+
+### Generare un compendio da un documento
+
+Scrivere centinaia di voci a mano è lungo. Il compendio del modulo SRD 5.2
+è generato dal PDF ufficiale con lo script
+[`tools/srd52-extract.py`](../tools/srd52-extract.py) (Python 3 e
+PyMuPDF): può fare da esempio per scriverne uno per un altro documento.
+
+## 12. Limiti e controlli
 
 All'avvio il server controlla tutto il modulo e lo rifiuta, spiegando
 perché nel terminale, se:
@@ -390,13 +502,15 @@ perché nel terminale, se:
 - una formula non è valida o un campo calcolato dipende da se stesso;
 - un tipo di campo o di colonna è sconosciuto;
 - mancano `id`, `name`, `version`, `license` o `languages`;
-- la versione di LightWebVTT è più vecchia di quella richiesta in `lvtt`.
+- la versione di LightWebVTT è più vecchia di quella richiesta in `lvtt`;
+- una voce del compendio ha un `id` non valido o ripetuto, non ha `name`,
+  o ha `data` che la scheda non accetta.
 
 Altri limiti:
 
 | Cosa | Limite |
 |---|---|
-| File del modulo | 4 MB l'uno |
+| File del modulo | 4 MB l'uno (32 MB decompresso, se `.json.gz`) |
 | Tipi di scheda | 20 |
 | Campi per scheda | 1000 |
 | Righe di una lista | `maxRows`, normale 100 |
@@ -404,12 +518,16 @@ Altri limiti:
 | Schede in una partita | 300 |
 | Dati di una scheda | 64 KB |
 | Schede di un giocatore (create da lui) | 10 |
+| Raccolte del compendio | 30 |
+| Voci di una raccolta | 5000 |
+| Testo di una voce | 200 KB |
+| Risultati di una ricerca | 400 |
 
 Il server controlla anche ogni valore scritto dai giocatori: un numero
 fuori da `min`/`max` viene riportato nei limiti, un testo troppo lungo
 viene tagliato, un valore che non è fra le `options` viene rifiutato.
 
-## 12. Licenza dei contenuti
+## 13. Licenza dei contenuti
 
 `license` è obbligatoria: chi installa un modulo deve sapere se può
 usarlo e condividerlo. Pubblica solo contenuti che hai il diritto di

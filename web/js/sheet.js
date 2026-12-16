@@ -410,6 +410,7 @@ const SHEETS = (() => {
     if (!mod && !loading) {
       loading = LVTT.api('/api/modules/' + encodeURIComponent(v.system)).then(m => {
         mod = m;
+        ctx.onModule?.(m);
         sheets.forEach(sh => { if (UI.wasOpen('win-sheet-' + sh.id)) open(sh.id); });
       }, () => { loading = null; });
     }
@@ -458,9 +459,26 @@ const SHEETS = (() => {
     });
   }
 
+  // Aggiunge una riga a un elenco della scheda (dal compendio).
+  function addRow(id, field, row) {
+    const sh = sheets.get(id), def = sh && defOf(sh);
+    if (!def || !canEdit(sh) || def.fields[field]?.type !== 'list') return false;
+    const rows = (raw(sh, def, field) || []).concat([row]);
+    const w = wins.get(id);
+    if (w) setValue(w, field, rows);
+    else {
+      sh.values = Object.assign({}, sh.values, { [field]: rows });
+      ctx.act('sheet.update', { id, values: { [field]: rows } }).catch(() => {});
+    }
+    return true;
+  }
+  // schede di un tipo che l'utente può modificare (le sue per prime)
+  const editable = kind => [...sheets.values()].filter(sh => sh.kind === kind && canEdit(sh))
+    .sort((a, b) => isMine(b) - isMine(a) || a.name.localeCompare(b.name));
+
   const kinds = () => mod ? Object.entries(mod.sheets).map(([k, d]) => ({ kind: k, label: ml(d.label), players: !!d.players })) : [];
   const has = id => sheets.has(id);
   const name = id => sheets.get(id)?.name;
 
-  return { init, state, ready, setAll, set, remove, open, relabel, kinds, has, name, compile, rollExpr };
+  return { init, state, ready, setAll, set, remove, open, relabel, kinds, has, name, compile, rollExpr, addRow, editable, ml, module: () => mod };
 })();

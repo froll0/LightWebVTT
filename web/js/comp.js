@@ -1,0 +1,214 @@
+// LightWebVTT — compendio del modulo: ricerca, lettura, dadi, mostri sulla mappa, voci nelle schede.
+// Il contenuto sta sul server (/api/modules/{id}/search e /entries): qui si carica solo ciò che si apre.
+'use strict';
+
+const COMP = (() => {
+  const $ = s => document.querySelector(s);
+  const esc = LVTT.esc;
+  const { t } = I18N;
+
+  let ctx = null;        // collegamento con il tavolo: act, isGM, center, roll
+  let mod = null;        // modulo (dal motore delle schede)
+  let colls = [];        // raccolte: {id, label, sheet, list, count}
+  let cat = '';          // raccolta scelta ('' = tutte)
+  let cur = null;        // voce aperta: {c, id, e}
+  let seq = 0, timer = null, searched = false;
+  const cache = new Map();
+  const win = $('#win-comp');
+
+  // testo localizzato di una voce (stringa o {lingua: testo})
+  const loc = v => v == null ? '' : typeof v === 'string' ? v
+    : v[I18N.lang] ?? v[mod?.languages?.[0]] ?? Object.values(v)[0] ?? '';
+  const coll = id => colls.find(c => c.id === id);
+  const base = () => '/api/modules/' + encodeURIComponent(mod.id);
+
+  // ---------------- Testo della voce: Markdown ridotto ----------------
+  // **grassetto**, *corsivo*, ### titoli, - elenchi, tabelle | a | b |,
+  // [[1d20+4|+4]] tiri cliccabili, [[@raccolta/voce|Nome]] collegamenti.
+  const DICE = /^[0-9dkhlDKHL+\-]+$/;
+  function inline(s, label) {
+    let last = '';
+    const run = str => str.replace(/\*\*(.+?)\*\*|\*(.+?)\*|\[\[(.+?)\]\]/g, (m, b, i, x) => {
+      if (b != null) { last = b.replace(/<[^>]*>/g, '').replace(/[.:]\s*$/, ''); return `<b>${run(b)}</b>`; }
+      if (i != null) return `<i>${run(i)}</i>`;
+      const bar = x.indexOf('|');
+      const expr = (bar < 0 ? x : x.slice(0, bar)).replace(/\s+/g, ''), shown = bar < 0 ? x : x.slice(bar + 1);
+      const link = expr.match(/^@([a-z0-9-]+)\/([a-z0-9-]+)$/);
+      if (link) return `<button type="button" class="roll-link" data-comp="${link[1]}/${link[2]}">${shown}</button>`;
+      if (!DICE.test(expr)) return shown;
+      const lbl = [label, last].filter(Boolean).join(' · ');
+      return `<button type="button" class="roll-link" data-roll="${expr}" data-rl="${lbl}">${shown}</button>`;
+    });
+    return run(s);
+  }
+  // divide una riga di tabella senza spezzare [[…|…]]
+  function cells(line) {
+    const out = [];
+    let c = '', depth = 0;
+    line = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+    for (let i = 0; i < line.length; i++) {
+      if (line.startsWith('[[', i)) { depth++; c += '[['; i++; continue; }
+      if (line.startsWith(']]', i) && depth) { depth--; c += ']]'; i++; continue; }
+      if (line[i] === '|' && !depth) { out.push(c.trim()); c = ''; continue; }
+      c += line[i];
+    }
+    out.push(c.trim());
+    return out;
+  }
+  // name arriva già sicuro (esc): finisce negli attributi dei tiri
+  function render(text, name) {
+    const lines = esc(text).split('\n');
+    let html = '', para = [], i = 0;
+    const flush = () => { if (para.length) html += `<p>${inline(para.join(' '), name)}</p>`; para = []; };
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) { flush(); i++; continue; }
+      const h = l.match(/^(#{3,4})\s+(.*)/);
+      if (h) { flush(); html += `<h${h[1].length + 1}>${inline(h[2], name)}</h${h[1].length + 1}>`; i++; continue; }
+      if (/^- /.test(l)) {
+        flush();
+        html += '<ul>';
+        while (i < lines.length && /^- /.test(lines[i])) html += `<li>${inline(lines[i++].slice(2), name)}</li>`;
+        html += '</ul>';
+        continue;
+      }
+      if (/^\|/.test(l)) {
+        flush();
+        const rows = [];
+        while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+        const head = cells(rows[0]), body = rows.slice(/^\|[\s|:-]+\|$/.test(rows[1] || '') ? 2 : 1).map(cells);
+        const hd = head.map(x => x.replace(/\*/g, ''));
+        html += `<div class="ctw"><table class="ct"><tr>${head.map(x => `<th>${inline(x, name)}</th>`).join('')}</tr>` +
+          body.map(r => `<tr>${r.map((x, j) => {
+            const lbl = [name, hd[j], j ? r[0].replace(/\*/g, '') : ''].filter(Boolean).join(' · ');
+            return `<td>${inline(x, lbl)}</td>`;
+          }).join('')}</tr>`).join('') + '</table></div>';
+        continue;
+      }
+      para.push(l);
+      i++;
+    }
+    flush();
+    return html;
+  }
+
+  // ---------------- Finestra ----------------
+  function renderChips() {
+    const all = [{ id: '', label: t('comp.all') }, ...colls.map(c => ({ id: c.id, label: SHEETS.ml(c.label) }))];
+    $('#comp-cat').innerHTML = all.map(c => `<button type="button" class="${c.id === cat ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
+  }
+  function search() {
+    if (!mod) return;
+    searched = true;
+    const n = ++seq, q = $('#comp-q').value.trim();
+    const url = `${base()}/search?q=${encodeURIComponent(q)}&c=${encodeURIComponent(cat)}`;
+    LVTT.api(url).then(r => {
+      if (n !== seq) return;
+      const res = $('#comp-res');
+      res.innerHTML = r.results.map(x => `<button type="button" data-entry="${esc(x.c)}/${esc(x.id)}" class="${cur && cur.c === x.c && cur.id === x.id ? 'on' : ''}">
+        ${esc(loc(x.name))}<small>${cat ? '' : esc(SHEETS.ml(coll(x.c)?.label)) + ' · '}${esc(loc(x.summary))}</small></button>`).join('') +
+        (r.more ? `<p class="none">${t('comp.more')}</p>` : '') || `<p class="none">${t('comp.none')}</p>`;
+      res.scrollTop = 0;
+    }, () => {});
+  }
+  async function openEntry(c, id) {
+    if (!mod || !coll(c)) return;
+    const key = c + '/' + id;
+    let e = cache.get(key);
+    if (!e) {
+      try { e = await LVTT.api(`${base()}/entries/${encodeURIComponent(c)}/${encodeURIComponent(id)}`); } catch (err) { return UI.toast(t('comp.missing'), true); }
+      cache.set(key, e);
+    }
+    cur = { c, id, e };
+    if (win.hidden) UI.showWin(win, true);
+    document.querySelectorAll('#comp-res [data-entry]').forEach(b => b.classList.toggle('on', b.dataset.entry === key));
+    renderDetail();
+  }
+  function renderDetail() {
+    const det = $('#comp-det');
+    if (!cur) { det.innerHTML = `<p class="none">${t('comp.pick')}</p>`; return; }
+    const { e } = cur, c = coll(cur.c), name = loc(e.name);
+    const list = e.list || c.list;
+    const place = ctx.isGM() && c.sheet && !list;
+    const add = c.sheet && list && e.data;
+    const name0 = mod.name?.[I18N.lang] || mod.name?.en || mod.id;
+    det.innerHTML = `<h3>${esc(name)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
+      <div class="acts">${place ? `<button type="button" class="primary" data-place>${t('comp.place')}</button>` : ''}${add ? `<button type="button" data-add>${t('comp.add')}</button>` : ''}<button type="button" data-chat>${t('comp.chat')}</button></div>
+      <div class="ctext">${render(loc(e.text), esc(name))}</div>
+      <div class="src" title="${esc(mod.attribution || '')}">${t('comp.source', { name: esc(name0), license: esc(mod.license || '') })}</div>`;
+    det.scrollTop = 0;
+  }
+
+  function placeEntry() {
+    const { c, id, e } = cur, p = ctx.center();
+    ctx.act('comp.place', { c, entry: id, x: p.x, y: p.y }).then(() => UI.toast(t('comp.placed', { name: loc(e.name) })), () => {});
+  }
+  function addEntry(btn) {
+    const { e } = cur, c = coll(cur.c), field = e.list || c.list;
+    const targets = SHEETS.editable(c.sheet);
+    const go = sh => { if (SHEETS.addRow(sh.id, field, Object.assign({}, e.data))) UI.toast(t('comp.added', { name: loc(e.name), sheet: sh.name })); };
+    if (!targets.length) return UI.toast(t('comp.noSheet'), true);
+    if (targets.length === 1) return go(targets[0]);
+    UI.openMenu(btn, targets.map(sh => ({ label: sh.name, act: () => go(sh) })));
+  }
+  function chatEntry() {
+    const { c, id, e } = cur;
+    const sum = loc(e.summary).slice(0, 300);
+    ctx.act('chat', { text: `[[@${c}/${id}|${loc(e.name).replace(/[[\]|]/g, '')}]]${sum ? ' · ' + sum : ''}` }).catch(() => {});
+  }
+
+  function bind() {
+    $('#comp-q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 150); });
+    $('#comp-q').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); $('#comp-res [data-entry]')?.click(); }
+    });
+    $('#comp-cat').onclick = e => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      cat = b.dataset.cat;
+      renderChips();
+      search();
+    };
+    $('#comp-res').onclick = e => {
+      const b = e.target.closest('[data-entry]');
+      if (b) { const [c, id] = b.dataset.entry.split('/'); openEntry(c, id); }
+    };
+    $('#comp-det').onclick = e => {
+      if (e.target.closest('[data-place]')) return placeEntry();
+      if (e.target.closest('[data-add]')) return addEntry(e.target.closest('[data-add]'));
+      if (e.target.closest('[data-chat]')) return chatEntry();
+      const r = e.target.closest('[data-roll]');
+      if (r) return ctx.roll(r.dataset.roll, r.dataset.rl);
+    };
+    // collegamenti alle voci: nel compendio, in chat, ovunque
+    document.addEventListener('click', e => {
+      const l = e.target.closest('[data-comp]');
+      if (!l || !mod) return;
+      const [c, id] = l.dataset.comp.split('/');
+      openEntry(c, id);
+    });
+    UI.onWin((w, show) => { if (w === win && show && !searched) { search(); $('#comp-q').focus(); } });
+  }
+
+  // ---------------- Interfaccia pubblica ----------------
+  function init(c) { ctx = c; bind(); }
+  // il modulo è arrivato: il pulsante compare solo se ha un compendio
+  function setModule(m) {
+    mod = m;
+    colls = m.compendium || [];
+    $('#btn-comp').hidden = !colls.length;
+    if (!colls.length) { if (!win.hidden) UI.showWin(win, false); return; }
+    win.querySelector('.win-head b').textContent = t('comp.title', { name: m.name?.[I18N.lang] || m.name?.en || m.id });
+    renderChips();
+    renderDetail();
+    if (!win.hidden) search();
+  }
+  const available = () => colls.length > 0;
+  function toggle() { if (available()) UI.showWin(win, win.hidden); }
+  function relabel() { if (mod) { setModule(mod); if (searched) search(); } }
+  // in chat i collegamenti [[@raccolta/voce|Nome]] diventano pulsanti (il testo è già sicuro)
+  const links = html => html.replace(/\[\[@([a-z0-9-]+)\/([a-z0-9-]+)\|([^\]]+)\]\]/g,
+    (_, c, id, n) => `<button type="button" class="roll-link" data-comp="${c}/${id}">${n}</button>`);
+
+  return { init, setModule, available, toggle, relabel, links, render };
+})();

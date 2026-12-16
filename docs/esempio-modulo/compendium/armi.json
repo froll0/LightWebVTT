@@ -1,0 +1,26 @@
+{
+  "label": "comp.armi",
+  "sheet": "eroe",
+  "list": "armi",
+  "entries": [
+    {
+      "id": "spada",
+      "name": { "it": "Spada", "en": "Sword" },
+      "summary": { "it": "Arma da mischia", "en": "Melee weapon" },
+      "tags": ["mischia"],
+      "data": { "nome": "Spada", "danni": "1d8" },
+      "text": {
+        "it": "Una lama dritta e affidabile. Danni [[1d8]].\n\nCon **Esperto**, aggiungi il doppio alla [[@regole/prova|prova di forza]].",
+        "en": "A straight, reliable blade. Damage [[1d8]].\n\nWith **Expert**, add double to the [[@regole/prova|might test]]."
+      }
+    },
+    {
+      "id": "arco",
+      "name": { "it": "Arco", "en": "Bow" },
+      "summary": { "it": "Arma a distanza", "en": "Ranged weapon" },
+      "tags": ["distanza"],
+      "data": { "nome": "Arco", "danni": "1d6" },
+      "text": { "it": "Colpisce fino a 30 caselle. Danni [[1d6]].", "en": "Hits up to 30 squares away. Damage [[1d6]]." }
+    }
+  ]
+}

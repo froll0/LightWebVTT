@@ -11,9 +11,10 @@ Questa guida spiega passo passo come preparare e giocare una partita. Se LightWe
 5. [Gli strumenti](#5-gli-strumenti)
 6. [Chat e dadi](#6-chat-e-dadi)
 7. [Le schede dei personaggi](#7-le-schede-dei-personaggi)
-8. [Sistemare l'interfaccia](#8-sistemare-linterfaccia)
-9. [Scorciatoie da tastiera](#9-scorciatoie-da-tastiera)
-10. [Domande frequenti](#10-domande-frequenti)
+8. [Il compendio](#8-il-compendio)
+9. [Sistemare l'interfaccia](#9-sistemare-linterfaccia)
+10. [Scorciatoie da tastiera](#10-scorciatoie-da-tastiera)
+11. [Domande frequenti](#11-domande-frequenti)
 
 ---
 
@@ -190,18 +191,41 @@ Quando una scheda è collegata a un token, il token prende il **nome** e i **pun
 
 Altri sistemi di gioco si aggiungono con i **moduli**: vedi [Installare un modulo](INSTALLAZIONE.md#installare-un-modulo) e, per crearne uno, [Sviluppare un modulo](SVILUPPARE-MODULI.md).
 
-## 8. Sistemare l'interfaccia
+## 8. Il compendio
+
+Se il sistema di gioco ha un compendio (SRD 5.2 sì), nella barra degli strumenti c'è il pulsante con il **libro** (tasto `L`). Apre la finestra **Compendio**: mostri, incantesimi, oggetti magici, equipaggiamento, talenti, specie e background, regole e condizioni. Il contenuto dell'SRD 5.2 è per ora in inglese.
+
+![Il compendio: un mostro aperto e messo sulla mappa](img/compendio.png)
+
+### 8.1 Cercare e leggere
+
+1. Scrivi nella casella in alto una parte del nome (`fireb`, `goblin`, `potion`): i risultati compaiono a sinistra mentre scrivi. Si trova anche per parola chiave: `level-3`, `dragon`, `cr-5`, `condition`.
+2. Le **categorie** sotto la casella restringono la ricerca a una raccolta (Mostri, Incantesimi…); **Tutto** cerca ovunque. Con la casella vuota vedi l'elenco della categoria.
+3. Clicca un risultato (o premi Invio per il primo): a destra compare la voce completa.
+
+Nel testo, le parti **sottolineate a puntini** si cliccano:
+
+- i **tiri** (`+4`, `1d6 + 2`, `8d6`): il dado va in chat con il nome della voce e dell'azione, per esempio `Goblin Warrior · Scimitar`;
+- i **collegamenti** a un'altra voce (un incantesimo citato da un mostro, per esempio): la aprono.
+
+### 8.2 Usare le voci
+
+- **Metti sulla mappa** (master, mostri): nasce un token al centro della vista, della taglia giusta (un drago adulto occupa 3×3 caselle), con la sua **scheda del mostro** già compilata e collegata. I punti ferita del token sono quelli della scheda. Il token è visibile a tutti: nascondilo dal suo riquadro se serve.
+- **Aggiungi alla scheda** (incantesimi, oggetti, equipaggiamento): la voce diventa una riga della tua scheda, nella tabella giusta (le armi tra le armi, con i danni pronti da tirare). Se puoi modificare più schede, scegli a quale dal menu.
+- **Mostra in chat**: in chat compare il nome della voce, e chiunque lo clicchi la apre nel proprio compendio. Utile per dire a tutti "ecco la regola" o "ho lanciato questo".
+
+## 9. Sistemare l'interfaccia
 
 Tutto quello che sta sopra la mappa si può spostare:
 
 - **Barre** (partita in alto, strumenti, zoom): trascinale dai **puntini ⋮** all'estremità. Con un **doppio click sui puntini** una barra passa da verticale a orizzontale e viceversa.
-- **Finestre** (Chat, Scena): trascinale dal titolo e ridimensionale dall'angolo in basso a destra. **—** le riduce a una sola riga (anche con un doppio click sul titolo), **×** le chiude.
+- **Finestre** (Chat, Scena, Compendio, schede): trascinale dal titolo e ridimensionale dall'angolo in basso a destra. **—** le riduce a una sola riga (anche con un doppio click sul titolo), **×** le chiude.
 
 La disposizione resta salvata nel tuo browser. Per rimettere tutto al proprio posto: **menu → Rimetti barre e finestre al loro posto**.
 
 Dal **menu** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal tavolo.
 
-## 9. Scorciatoie da tastiera
+## 10. Scorciatoie da tastiera
 
 | Tasto | Azione |
 |:-:|---|
@@ -215,13 +239,14 @@ Dal **menu** puoi anche cambiare la **lingua** (italiano o inglese) e uscire dal
 | `C` | Apri o chiudi la chat |
 | `S` | Apri o chiudi la finestra Scena (master) |
 | `K` | Menu delle schede (se la partita ha un sistema di gioco) |
+| `L` | Apri o chiudi il compendio (se il sistema di gioco ne ha uno) |
 | `Invio` | Scrivi in chat |
 | `Spazio` + trascina | Sposta la vista |
 | `Esc` | Chiude il riquadro del token, i menu e i dialoghi |
 
 Le scorciatoie non si attivano mentre scrivi in un campo di testo: clicca sulla mappa per tornare a usarle.
 
-## 10. Domande frequenti
+## 11. Domande frequenti
 
 **Le partite restano salvate se spengo il server?**
 Sì. Ogni modifica viene scritta su disco entro un secondo e, allo spegnimento, il server salva tutto prima di uscire.

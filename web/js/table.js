@@ -632,6 +632,7 @@
       if (V) onState(V);
       renderChat();
       SHEETS.relabel();
+      COMP.relabel();
     }
 
     // ---------------- Finestra Scena (master) ----------------
@@ -688,7 +689,7 @@
     let unread = 0;
     function msgHTML(m) {
       const who = `<b style="color:${esc(m.color)}">${esc(m.author)}</b>`;
-      if (!m.roll) return `<div class="msg"><span class="who" style="color:${esc(m.color)}">${esc(m.author)}</span><span class="txt">${esc(m.text)}</span></div>`;
+      if (!m.roll) return `<div class="msg"><span class="who" style="color:${esc(m.color)}">${esc(m.author)}</span><span class="txt">${COMP.links(esc(m.text))}</span></div>`;
       const r = m.roll;
       const det = r.parts.map((p, i) => {
         const sign = p.sign < 0 ? '− ' : i ? '+ ' : '';
@@ -744,14 +745,19 @@
       if (k === 'c') UI.showWin($('#win-chat'), $('#win-chat').hidden);
       if (k === 's' && isGM()) UI.showWin($('#win-scene'), $('#win-scene').hidden);
       if (k === 'k') sheetsMenu($('#btn-sheets'));
+      if (k === 'l') COMP.toggle();
       if (k === 'enter') { UI.showWin($('#win-chat'), true); $('#say-in').focus(); e.preventDefault(); }
     });
     addEventListener('keyup', e => { if (e.key === ' ') spaceDown = false; });
 
-    SHEETS.init({
-      act, me: () => V?.me, isGM, players,
-      roll: (expr, label) => act('chat', { text: `/r ${expr} # ${label}` }).catch(() => {}),
-    });
+    const roll = (expr, label) => act('chat', { text: `/r ${expr} # ${label}` }).catch(() => {});
+    SHEETS.init({ act, me: () => V?.me, isGM, players, roll, onModule: m => COMP.setModule(m) });
+    // centro della vista, in caselle: lì il compendio mette i mostri
+    const center = () => {
+      const c = geom().cell;
+      return { x: Math.max(0, Math.floor((innerWidth / 2 - view.x) / view.z / c)), y: Math.max(0, Math.floor((innerHeight / 2 - view.y) / view.z / c)) };
+    };
+    COMP.init({ act, isGM, roll, center });
     I18N.apply();
     renderChat();
     connect();

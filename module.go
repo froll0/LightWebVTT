@@ -33,9 +33,11 @@ type Module struct {
 	Languages   []string          `json:"languages"`
 	Homepage    string            `json:"homepage"`
 	Sheets      map[string]string `json:"sheets"` // tipo di scheda → file
+	Compendium  []CompRef         `json:"compendium"`
 
 	Builtin bool                 `json:"builtin"`
 	defs    map[string]*SheetDef // tipi di scheda
+	comp    []*Collection        // raccolte del compendio
 	payload []byte               // tutto quello che serve al browser, già in JSON
 	etag    string
 }
@@ -157,6 +159,11 @@ func readJSONFile(fsys fs.FS, name string, v any) error {
 	if len(b) > maxModuleFile {
 		return fmt.Errorf("%s: file troppo grande", name)
 	}
+	if strings.HasSuffix(name, ".gz") {
+		if b, err = gunzipLimited(b, 8*maxModuleFile); err != nil {
+			return fmt.Errorf("%s: %v", name, err)
+		}
+	}
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(v); err != nil {
@@ -226,16 +233,30 @@ func LoadModule(fsys fs.FS, isBuiltin bool) (*Module, error) {
 		b, _ := json.Marshal(dict)
 		lang[l] = b
 	}
+	if err := m.loadCompendium(fsys, m.Compendium); err != nil {
+		return nil, err
+	}
+	comp := m.comp
+	if comp == nil {
+		comp = []*Collection{}
+	}
 	p, err := json.Marshal(map[string]any{
 		"id": m.ID, "name": m.Name, "version": m.Version, "license": m.License,
 		"attribution": m.Attribution, "languages": m.Languages, "sheets": raw, "lang": lang,
+		"compendium": comp,
 	})
 	if err != nil {
 		return nil, err
 	}
 	m.payload = p
-	sum := sha256.Sum256(p)
-	m.etag = `"` + hex.EncodeToString(sum[:8]) + `"`
+	h := sha256.New()
+	h.Write(p)
+	for _, c := range m.comp {
+		for i := range c.entries {
+			h.Write(c.entries[i].raw)
+		}
+	}
+	m.etag = `"` + hex.EncodeToString(h.Sum(nil)[:8]) + `"`
 	return m, nil
 }
 

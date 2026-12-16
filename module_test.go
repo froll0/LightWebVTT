@@ -90,6 +90,39 @@ func TestBadModules(t *testing.T) {
 			t.Errorf("%s: errore = %v", name, err)
 		}
 	}
+
+	// compendio: ogni errore dell'autore viene segnalato al caricamento
+	comp := strings.Replace(good, `"sheets"`, `"compendium":[{"id":"c","file":"c.json"}],"sheets"`, 1)
+	sheetL := `{"fields":{"a":{"type":"number"},"d":{"calc":"@a"},"l":{"type":"list","columns":[{"key":"n","label":"n"}]}},"tabs":[{"label":"t","blocks":[{"type":"fields","items":["a"]}]}]}`
+	coll := `{"label":"C","sheet":"pg","entries":[{"id":"e1","name":"Uno","text":"**ciao** [[1d20+1]]","data":{"a":3},"size":2}]}`
+	ccases := map[string]string{
+		"ok":                 coll,
+		"ok in lingue":       strings.Replace(coll, `"Uno"`, `{"it":"Uno","en":"One"}`, 1),
+		"ok lista":           strings.Replace(strings.Replace(coll, `"sheet":"pg"`, `"sheet":"pg","list":"l"`, 1), `{"a":3}`, `{"n":"x"}`, 1),
+		"id non valido":      strings.Replace(coll, `"e1"`, `"E 1"`, 1),
+		"id ripetuto":        strings.Replace(coll, `]}`, `,{"id":"e1","name":"Due","text":""}]}`, 1),
+		"senza nome":         strings.Replace(coll, `"name":"Uno",`, ``, 1),
+		"scheda inesistente": strings.Replace(coll, `"sheet":"pg"`, `"sheet":"zz"`, 1),
+		"lista inesistente":  strings.Replace(coll, `"sheet":"pg"`, `"sheet":"pg","list":"a"`, 1),
+		"campo inesistente":  strings.Replace(coll, `{"a":3}`, `{"b":3}`, 1),
+		"campo calcolato":    strings.Replace(coll, `{"a":3}`, `{"d":3}`, 1),
+		"valore sbagliato":   strings.Replace(coll, `{"a":3}`, `{"a":"tre"}`, 1),
+		"colonna sbagliata":  strings.Replace(strings.Replace(coll, `"sheet":"pg"`, `"sheet":"pg","list":"l"`, 1), `{"a":3}`, `{"z":"x"}`, 1),
+		"data senza scheda":  strings.Replace(coll, `"sheet":"pg",`, ``, 1),
+		"taglia":             strings.Replace(coll, `"size":2`, `"size":9`, 1),
+		"chiave ignota":      strings.Replace(coll, `"label"`, `"script":1,"label"`, 1),
+	}
+	for name, c := range ccases {
+		fsys := fstest.MapFS{"module.json": {Data: []byte(comp)}, "pg.json": {Data: []byte(sheetL)}, "c.json": {Data: []byte(c)}}
+		_, err := LoadModule(fsys, false)
+		if (err == nil) != strings.HasPrefix(name, "ok") {
+			t.Errorf("compendio %s: errore = %v", name, err)
+		}
+	}
+	missing := fstest.MapFS{"module.json": {Data: []byte(comp)}, "pg.json": {Data: []byte(sheetL)}}
+	if _, err := LoadModule(missing, false); err == nil {
+		t.Error("compendio: file mancante accettato")
+	}
 }
 
 func TestSheets(t *testing.T) {
@@ -214,7 +247,76 @@ func TestExampleModule(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.ID != "esempio" || m.defs["eroe"] == nil {
+	if m.ID != "esempio" || m.defs["eroe"] == nil || len(m.comp) != 2 {
 		t.Fatalf("modulo di esempio: %+v", m)
+	}
+}
+
+func TestCompendium(t *testing.T) {
+	m := srd(t).Get("srd52")
+	counts := map[string]int{}
+	for _, c := range m.comp {
+		counts[c.ID] = c.Count
+	}
+	for id, min := range map[string]int{"monsters": 300, "spells": 330, "items": 250, "equipment": 140, "feats": 15, "origins": 13, "rules": 150} {
+		if counts[id] < min {
+			t.Errorf("raccolta %s: %d voci, attese almeno %d", id, counts[id], min)
+		}
+	}
+	res, _ := m.Search("", "fireb", "")
+	if len(res) == 0 || res[0].ID != "fireball" || res[0].C != "spells" {
+		t.Fatalf("ricerca di fireb: %+v", res)
+	}
+	res, _ = m.Search("monsters", "goblin", "")
+	if len(res) < 2 {
+		t.Fatalf("goblin: %+v", res)
+	}
+	res, _ = m.Search("spells", "", "level-9")
+	if len(res) < 10 {
+		t.Fatalf("incantesimi di 9° livello: %d", len(res))
+	}
+	var e struct {
+		Size int                        `json:"size"`
+		Data map[string]json.RawMessage `json:"data"`
+		Text string                     `json:"text"`
+	}
+	if err := json.Unmarshal(m.Entry("monsters", "goblin-warrior"), &e); err != nil {
+		t.Fatal(err)
+	}
+	if string(e.Data["ac"]) != "15" || string(e.Data["hpRoll"]) != `"3d6"` || e.Size != 1 || !strings.Contains(e.Text, "[[1d20+4|+4]]") {
+		t.Fatalf("goblin warrior: %v %d", e.Data, e.Size)
+	}
+	if m.Entry("monsters", "nope") != nil || m.Entry("nope", "goblin-warrior") != nil {
+		t.Fatal("voce inesistente")
+	}
+}
+
+// Il master mette un mostro del compendio sulla mappa: token e scheda collegati, con i dati del modulo.
+func TestCompPlace(t *testing.T) {
+	g, gm := NewGame("BAKO-1234", "Prova", "segreta", "Mara", srd(t).Get("srd52"))
+	pl, _ := g.Join("Arianna", "", never)
+	place := func(p *Player, c, e string) (Result, error) {
+		return g.Apply(p, &Action{Type: "comp.place", C: c, Entry: e, X: ptr(3), Y: ptr(2)})
+	}
+	if _, err := place(pl, "monsters", "goblin-warrior"); err != ErrForbidden {
+		t.Fatal("solo il master mette mostri sulla mappa")
+	}
+	if _, err := place(gm, "spells", "fireball"); err != ErrNotFound {
+		t.Fatal("un incantesimo non va sulla mappa")
+	}
+	if _, err := place(gm, "monsters", "nope"); err != ErrNotFound {
+		t.Fatal("voce inesistente")
+	}
+	res, err := place(gm, "monsters", "adult-red-dragon")
+	if err != nil || res.Sheet == nil {
+		t.Fatal(err)
+	}
+	sh := res.Sheet
+	tk := g.Active().Tokens[len(g.Active().Tokens)-1]
+	if tk.Sheet != sh.ID || tk.Name != "Adult Red Dragon" || tk.Size != 3 || tk.X != 3 || tk.Y != 2 {
+		t.Fatalf("token: %+v", tk)
+	}
+	if tk.HP != 256 || tk.HPMax != 256 || string(sh.Values["ac"]) != "19" || sh.Owner != "" || sh.Kind != "monster" {
+		t.Fatalf("PF %d/%d, valori %v", tk.HP, tk.HPMax, sh.Values)
 	}
 }

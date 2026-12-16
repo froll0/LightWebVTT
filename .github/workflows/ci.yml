@@ -26,3 +26,4 @@ jobs:
           sleep 3
           node test/e2e.js
           node test/e2e-sheets.js
+          node test/e2e-comp.js

@@ -148,5 +148,12 @@
  "tab.features": "Privilegi",
  "tab.more": "Altre azioni",
  "tab.spells": "Incantesimi",
- "tab.statblock": "Statistiche"
+ "tab.statblock": "Statistiche",
+ "comp.monsters": "Mostri",
+ "comp.spells": "Incantesimi",
+ "comp.items": "Oggetti magici",
+ "comp.equipment": "Equipaggiamento",
+ "comp.feats": "Talenti",
+ "comp.origins": "Specie e background",
+ "comp.rules": "Regole"
 }

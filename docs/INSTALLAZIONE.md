@@ -19,7 +19,7 @@ LightWebVTT è un solo programma. Chi lo avvia (di solito il master) fa da **ser
 
 ## 1. Requisiti
 
-- **Server**: qualsiasi PC con Windows 10 o successivo, macOS 11 o successivo, oppure Linux (anche Raspberry Pi 3 o successivo). Bastano circa 10 MB di memoria; lo spazio su disco dipende dalle mappe che carichi.
+- **Server**: qualsiasi PC con Windows 10 o successivo, macOS 11 o successivo, oppure Linux (anche Raspberry Pi 3 o successivo). Bastano circa 20 MB di memoria; lo spazio su disco dipende dalle mappe che carichi.
 - **Giocatori**: un browser recente: Firefox, Chrome, Edge o Safari, su PC o tablet.
 
 ## 2. Scaricare LightWebVTT
@@ -157,7 +157,7 @@ Su Windows, per dare delle opzioni crea nella stessa cartella un file `avvia.bat
 
 ### Installare un modulo
 
-Un **modulo** aggiunge le schede di un sistema di gioco. LightWebVTT include già il modulo **SRD 5.2** (la quinta edizione 2024 del gioco di ruolo più diffuso). Per aggiungerne un altro:
+Un **modulo** aggiunge le schede e il compendio di un sistema di gioco. LightWebVTT include già il modulo **SRD 5.2** (la quinta edizione 2024 del gioco di ruolo più diffuso). Per aggiungerne un altro:
 
 1. spegni il server;
 2. copia la cartella del modulo dentro `data/modules/` (per esempio `data/modules/mio-sistema/module.json`);

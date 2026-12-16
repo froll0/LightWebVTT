@@ -6,5 +6,6 @@
   "c.nome": "Name", "c.danni": "Damage",
   "s.bonus": "Bonus", "r.prova": "Might test",
   "t.scheda": "Sheet", "t.note": "Notes",
-  "n.aiuto": "Click the bonus or a weapon's damage to roll."
+  "n.aiuto": "Click the bonus or a weapon's damage to roll.",
+  "comp.armi": "Weapons", "comp.regole": "Rules"
 }

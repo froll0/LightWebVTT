@@ -1,0 +1,350 @@
+package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"regexp"
+	"sort"
+	"strings"
+)
+
+// Il compendio di un modulo: raccolte di voci (mostri, incantesimi, oggetti, regole…).
+// Il server le legge all'avvio e tiene un indice dei nomi: il browser chiede i
+// risultati di una ricerca e poi la singola voce, mai tutto il compendio.
+
+type CompRef struct {
+	ID   string `json:"id"`
+	File string `json:"file"`
+}
+
+// Collection è una raccolta del compendio.
+type Collection struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+	Sheet string `json:"sheet,omitempty"` // tipo di scheda a cui vanno i dati delle voci
+	List  string `json:"list,omitempty"`  // se c'è: le voci diventano righe di questa lista della scheda
+	Count int    `json:"count"`
+
+	entries []compEntry
+	byID    map[string]int
+}
+
+type compEntry struct {
+	ID      string                     `json:"id"`
+	Name    json.RawMessage            `json:"name"`    // testo, o testo per lingua
+	Summary json.RawMessage            `json:"summary"` // idem
+	Tags    []string                   `json:"tags"`
+	Size    int                        `json:"size"` // caselle occupate dal token (mostri)
+	List    string                     `json:"list"` // lista diversa da quella della raccolta
+	Data    map[string]json.RawMessage `json:"data"`
+	Text    json.RawMessage            `json:"text"`
+
+	search []string // nomi in minuscolo, in tutte le lingue
+	raw    []byte   // la voce completa, già in JSON
+}
+
+type collectionFile struct {
+	Label   string      `json:"label"`
+	Sheet   string      `json:"sheet"`
+	List    string      `json:"list"`
+	Entries []compEntry `json:"entries"`
+}
+
+var entryIDRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,79}$`)
+
+const (
+	maxEntries   = 5000
+	maxEntryText = 200 << 10
+)
+
+// localized legge un testo semplice o un oggetto lingua → testo.
+func localized(raw json.RawMessage) (map[string]string, error) {
+	if len(raw) == 0 {
+		return nil, errors.New("manca")
+	}
+	var s string
+	if json.Unmarshal(raw, &s) == nil {
+		return map[string]string{"": s}, nil
+	}
+	m := map[string]string{}
+	if err := json.Unmarshal(raw, &m); err != nil || len(m) == 0 {
+		return nil, errors.New("deve essere un testo o un oggetto lingua → testo")
+	}
+	return m, nil
+}
+
+func (m *Module) loadCompendium(fsys fs.FS, refs []CompRef) error {
+	if len(refs) > 30 {
+		return errors.New("module.json: al massimo 30 raccolte nel compendio")
+	}
+	seen := map[string]bool{}
+	for _, ref := range refs {
+		if !fieldIDRe.MatchString(ref.ID) || seen[ref.ID] {
+			return fmt.Errorf("module.json: raccolta %q non valida o ripetuta", ref.ID)
+		}
+		seen[ref.ID] = true
+		var cf collectionFile
+		if err := readJSONFile(fsys, ref.File, &cf); err != nil {
+			return err
+		}
+		c := &Collection{ID: ref.ID, Label: cf.Label, Sheet: cf.Sheet, List: cf.List, entries: cf.Entries, byID: map[string]int{}}
+		if c.Label == "" {
+			c.Label = ref.ID
+		}
+		if err := m.checkCollection(c); err != nil {
+			return fmt.Errorf("%s: %v", ref.File, err)
+		}
+		c.Count = len(c.entries)
+		m.comp = append(m.comp, c)
+	}
+	return nil
+}
+
+func (m *Module) checkCollection(c *Collection) error {
+	if len(c.entries) > maxEntries {
+		return fmt.Errorf("troppe voci (al massimo %d)", maxEntries)
+	}
+	var def *SheetDef
+	if c.Sheet != "" {
+		if def = m.defs[c.Sheet]; def == nil {
+			return fmt.Errorf("sheet: il tipo di scheda %q non esiste", c.Sheet)
+		}
+	}
+	if c.List != "" && (def == nil || def.Fields[c.List] == nil || def.Fields[c.List].Type != "list") {
+		return fmt.Errorf("list: %q non è una lista della scheda %q", c.List, c.Sheet)
+	}
+	for i := range c.entries {
+		e := &c.entries[i]
+		if !entryIDRe.MatchString(e.ID) {
+			return fmt.Errorf("voce %d: id %q non valido (minuscole, cifre e trattini)", i+1, e.ID)
+		}
+		if _, dup := c.byID[e.ID]; dup {
+			return fmt.Errorf("voce %s: id ripetuto", e.ID)
+		}
+		c.byID[e.ID] = i
+		names, err := localized(e.Name)
+		if err != nil {
+			return fmt.Errorf("voce %s: name %v", e.ID, err)
+		}
+		for _, n := range names {
+			e.search = append(e.search, strings.ToLower(n))
+		}
+		if len(e.Summary) > 0 {
+			if _, err := localized(e.Summary); err != nil {
+				return fmt.Errorf("voce %s: summary %v", e.ID, err)
+			}
+		}
+		if len(e.Text) > maxEntryText {
+			return fmt.Errorf("voce %s: testo troppo lungo", e.ID)
+		}
+		if len(e.Text) > 0 {
+			if _, err := localized(e.Text); err != nil {
+				return fmt.Errorf("voce %s: text %v", e.ID, err)
+			}
+		}
+		if e.Size < 0 || e.Size > 4 {
+			return fmt.Errorf("voce %s: size va da 1 a 4", e.ID)
+		}
+		if err := checkEntryData(e, c, def); err != nil {
+			return fmt.Errorf("voce %s: %v", e.ID, err)
+		}
+		raw, err := json.Marshal(map[string]any{
+			"id": e.ID, "c": c.ID, "name": e.Name, "summary": e.Summary, "tags": e.Tags,
+			"size": e.Size, "list": e.List, "data": e.Data, "text": e.Text,
+		})
+		if err != nil {
+			return err
+		}
+		e.raw = raw
+	}
+	return nil
+}
+
+// checkEntryData controlla i dati di una voce con le regole della scheda a cui vanno:
+// così un errore del modulo si vede all'avvio e non durante la partita.
+func checkEntryData(e *compEntry, c *Collection, def *SheetDef) error {
+	if len(e.Data) == 0 {
+		return nil
+	}
+	if def == nil {
+		return errors.New("data senza una scheda (sheet) nella raccolta")
+	}
+	list := e.List
+	if list == "" {
+		list = c.List
+	}
+	if list != "" {
+		f := def.Fields[list]
+		if f == nil || f.Type != "list" {
+			return fmt.Errorf("list: %q non è una lista della scheda", list)
+		}
+		cols := map[string]bool{}
+		for _, col := range f.Columns {
+			cols[col.Key] = true
+		}
+		for k := range e.Data {
+			if !cols[k] {
+				return fmt.Errorf("data: la colonna %q non esiste nella lista %s", k, list)
+			}
+		}
+		row, _ := json.Marshal([]any{e.Data})
+		if _, err := f.normalize(row); err != nil {
+			return fmt.Errorf("data: valori non validi per la lista %s", list)
+		}
+		return nil
+	}
+	for k, v := range e.Data {
+		f := def.Fields[k]
+		if f == nil {
+			return fmt.Errorf("data: il campo %q non esiste nella scheda", k)
+		}
+		if f.Calc != "" {
+			return fmt.Errorf("data: il campo %q è calcolato", k)
+		}
+		if _, err := f.normalize(v); err != nil {
+			return fmt.Errorf("data: valore non valido per il campo %q", k)
+		}
+	}
+	return nil
+}
+
+// CompResult è una riga dei risultati di ricerca.
+type CompResult struct {
+	C       string          `json:"c"`
+	ID      string          `json:"id"`
+	Name    json.RawMessage `json:"name"`
+	Summary json.RawMessage `json:"summary,omitempty"`
+}
+
+const maxResults = 400
+
+// Search cerca nei nomi (in tutte le lingue) e nelle etichette. Una raccolta vuota cerca in tutte.
+// Prima i nomi che iniziano con il testo cercato, poi quelli che lo contengono.
+func (m *Module) Search(coll, q, tag string) ([]CompResult, bool) {
+	q = strings.ToLower(strings.TrimSpace(q))
+	type hit struct {
+		rank int
+		name string
+		r    CompResult
+	}
+	var hits []hit
+	for _, c := range m.comp {
+		if coll != "" && c.ID != coll {
+			continue
+		}
+		for i := range c.entries {
+			e := &c.entries[i]
+			if tag != "" && !containsStr(e.Tags, tag) {
+				continue
+			}
+			rank := -1
+			for _, n := range e.search {
+				switch {
+				case q == "" || strings.HasPrefix(n, q):
+					rank = 0
+				case rank < 0 && strings.Contains(n, q):
+					rank = 1
+				}
+			}
+			if rank < 0 && q != "" && containsStr(e.Tags, q) {
+				rank = 2
+			}
+			if rank < 0 {
+				continue
+			}
+			hits = append(hits, hit{rank, e.search[0], CompResult{C: c.ID, ID: e.ID, Name: e.Name, Summary: e.Summary}})
+		}
+	}
+	sort.SliceStable(hits, func(i, j int) bool {
+		if hits[i].rank != hits[j].rank {
+			return hits[i].rank < hits[j].rank
+		}
+		return hits[i].name < hits[j].name
+	})
+	more := len(hits) > maxResults
+	if more {
+		hits = hits[:maxResults]
+	}
+	out := make([]CompResult, len(hits))
+	for i, h := range hits {
+		out[i] = h.r
+	}
+	return out, more
+}
+
+// compEntry trova una voce e la sua raccolta (nil se il modulo non c'è).
+func (m *Module) compEntry(coll, id string) (*Collection, *compEntry) {
+	if m == nil {
+		return nil, nil
+	}
+	for _, c := range m.comp {
+		if c.ID == coll {
+			if i, ok := c.byID[id]; ok {
+				return c, &c.entries[i]
+			}
+		}
+	}
+	return nil, nil
+}
+
+// title è il nome che la voce dà alla scheda e al token: il campo titolo dei dati, o il nome della voce.
+func (e *compEntry) title(def *SheetDef) string {
+	var s string
+	if def != nil && def.Title != "" && json.Unmarshal(e.Data[def.Title], &s) == nil && s != "" {
+		return s
+	}
+	names, _ := localized(e.Name)
+	for _, l := range []string{"", "en", "it"} {
+		if names[l] != "" {
+			return names[l]
+		}
+	}
+	for _, n := range names {
+		return n
+	}
+	return "?"
+}
+
+// Entry restituisce una voce completa, in JSON.
+func (m *Module) Entry(coll, id string) []byte {
+	for _, c := range m.comp {
+		if c.ID == coll {
+			if i, ok := c.byID[id]; ok {
+				return c.entries[i].raw
+			}
+		}
+	}
+	return nil
+}
+
+func containsStr(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
+// gunzip, per i file del modulo compressi (.json.gz): i compendi grandi pesano un quarto.
+func gunzipLimited(b []byte, limit int64) ([]byte, error) {
+	zr, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		return nil, err
+	}
+	defer zr.Close()
+	var out bytes.Buffer
+	n, err := out.ReadFrom(io.LimitReader(zr, limit+1))
+	if err != nil {
+		return nil, err
+	}
+	if n > limit {
+		return nil, errors.New("file troppo grande una volta decompresso")
+	}
+	return out.Bytes(), nil
+}

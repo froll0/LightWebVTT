@@ -2,10 +2,11 @@
 
 > Stato: **approvata, in sviluppo**. La versione 0.2 contiene il motore dei
 > moduli, le schede e il modulo SRD 5.2 con le schede di personaggio e
-> mostro. Il riferimento di quello che funziona oggi, per chi crea un
+> mostro; la 0.3 aggiunge il compendio, con tutto l'SRD 5.2 tranne le
+> classi. Il riferimento di quello che funziona oggi, per chi crea un
 > modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
-> pagina e quella differiscono, vale quella. Compendio, pagina dei moduli
-> del server e store arriveranno con le versioni successive.
+> pagina e quella differiscono, vale quella. Pagina dei moduli del server
+> e store arriveranno con le versioni successive.
 >
 > Le schermate sono nel mockup: `mockup/tavolo.html` (finestre Scheda e
 > Compendio), `mockup/home.html` (scelta del sistema), `mockup/admin.html`
@@ -204,14 +205,21 @@ Una raccolta è un file JSON con un elenco di voci:
 ```
 
 - `text` è Markdown ridotto (grassetto, corsivo, elenchi, tabelle).
-  `[[1d20+4]]` diventa un tiro cliccabile; `[[@srd52/spells/fireball]]`
-  un collegamento a un'altra voce.
+  `[[1d20+4]]` diventa un tiro cliccabile, `[[1d20+4|+4]]` lo stesso tiro
+  mostrato come `+4`; `[[@spells/fireball|Fireball]]` un collegamento a
+  un'altra voce dello stesso modulo.
 - `data` riempie la scheda quando la voce diventa un token (mostri) o
-  viene aggiunta a una scheda (incantesimi, oggetti).
+  viene aggiunta a una scheda (incantesimi, oggetti). La raccolta dice a
+  quale tipo di scheda (`sheet`) e, per le righe, a quale lista (`list`).
 - Il server indicizza il compendio all'avvio: il browser chiede
-  `GET /api/modules/srd52/search?q=gob&c=monsters` e riceve solo i nomi;
-  poi la singola voce. Un compendio di migliaia di voci non pesa sul
-  browser.
+  `GET /api/modules/srd52/search?q=gob&c=monsters` e riceve solo nomi e
+  riassunti (al massimo 400); poi la singola voce con
+  `GET /api/modules/srd52/entries/monsters/goblin-warrior`. Un compendio di
+  migliaia di voci non pesa sul browser.
+- Un mostro va sulla mappa con l'azione `comp.place` (solo il master): il
+  server crea il token e la scheda collegata dai dati della voce, così il
+  browser non deve fidarsi di sé stesso.
+- I file grandi possono essere compressi (`.json.gz`).
 
 ### 3.4 Lingue
 
@@ -326,8 +334,12 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   PF (con la formula), velocità, caratteristiche con modificatore e tiro
   salvezza, abilità, sensi, lingue, grado di sfida e PE, tratti, azioni,
   note del master.
-- Compendio di mostri, incantesimi, oggetti magici, equipaggiamento,
-  classi, specie, background, talenti, condizioni e regole.
+- **Compendio** (dalla 0.3), generato dal PDF ufficiale con
+  `tools/srd52-extract.py`: 330 mostri, 339 incantesimi, 258 oggetti
+  magici, 149 voci di equipaggiamento (armi, armature, strumenti, oggetti
+  d'avventura), 17 talenti, specie e background, 155 voci di regole e
+  condizioni (il glossario). Le **classi** non ci sono ancora: le loro
+  tabelle dei livelli chiedono un lavoro a parte.
 - **Lingue**: l'SRD ufficiale è in inglese. La versione italiana va
   tradotta (la licenza lo consente) o presa da una traduzione ufficiale,
   se esiste sotto la stessa licenza: da verificare.
@@ -336,7 +348,7 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
 
 Scritta insieme al codice: [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md),
 con un modulo di esempio in [`esempio-modulo`](esempio-modulo). Oggi copre
-i punti 1, 2 (schede) e 5; il compendio, la pubblicazione nello store e
+i punti 1, 2 (schede e compendio) e 5; la pubblicazione nello store e
 l'opzione `-dev-module` arriveranno con le versioni successive. Contenuto
 previsto:
 
@@ -359,9 +371,9 @@ previsto:
 
 1. ~~**v0.2**~~ (fatto) Motore dei moduli: manifesto, schede dichiarative, formule,
    finestra Scheda, schede collegate ai token, campo "Sistema di gioco".
-2. **v0.3** Compendio: indice e ricerca lato server, finestra Compendio,
-   mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2 incluso
-   (prima in inglese).
+2. ~~**v0.3**~~ (fatto) Compendio: indice e ricerca lato server, finestra
+   Compendio, mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2
+   incluso, in inglese, senza le classi.
 3. **v0.4** "Moduli del server", installazione da zip, store gratuito
    (repository, sito, pubblicazione), guida per sviluppare moduli.
-   Traduzione italiana dell'SRD 5.2.
+   Traduzione italiana dell'SRD 5.2, classi nel compendio.

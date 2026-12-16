@@ -1,16 +1,57 @@
 {
- "id": "srd52",
- "name": { "it": "SRD 5.2", "en": "SRD 5.2" },
- "description": {
-  "it": "Quinta edizione 2024 (System Reference Document 5.2.1): schede del personaggio e del mostro.",
-  "en": "Fifth edition 2024 (System Reference Document 5.2.1): character and monster sheets."
- },
- "version": "0.2.0",
- "lvtt": ">=0.2.0",
- "authors": ["LightWebVTT"],
- "license": "CC-BY-4.0",
- "attribution": "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
- "languages": ["it", "en"],
- "homepage": "https://github.com/froll0/LightWebVTT",
- "sheets": { "character": "sheets/character.json", "monster": "sheets/monster.json" }
+  "id": "srd52",
+  "name": {
+    "it": "SRD 5.2",
+    "en": "SRD 5.2"
+  },
+  "description": {
+    "it": "Quinta edizione 2024 (System Reference Document 5.2.1): schede del personaggio e del mostro, compendio con mostri, incantesimi, oggetti ed equipaggiamento, talenti, specie, background e regole.",
+    "en": "Fifth edition 2024 (System Reference Document 5.2.1): character and monster sheets, compendium of monsters, spells, items and equipment, feats, species, backgrounds and rules."
+  },
+  "version": "0.3.0",
+  "lvtt": ">=0.3.0",
+  "authors": [
+    "LightWebVTT"
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "This work includes material from the System Reference Document 5.2.1 (\"SRD 5.2.1\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "languages": [
+    "it",
+    "en"
+  ],
+  "homepage": "https://github.com/froll0/LightWebVTT",
+  "sheets": {
+    "character": "sheets/character.json",
+    "monster": "sheets/monster.json"
+  },
+  "compendium": [
+    {
+      "id": "monsters",
+      "file": "compendium/monsters.json.gz"
+    },
+    {
+      "id": "spells",
+      "file": "compendium/spells.json.gz"
+    },
+    {
+      "id": "items",
+      "file": "compendium/items.json.gz"
+    },
+    {
+      "id": "equipment",
+      "file": "compendium/equipment.json.gz"
+    },
+    {
+      "id": "feats",
+      "file": "compendium/feats.json.gz"
+    },
+    {
+      "id": "origins",
+      "file": "compendium/origins.json.gz"
+    },
+    {
+      "id": "rules",
+      "file": "compendium/rules.json.gz"
+    }
+  ]
 }

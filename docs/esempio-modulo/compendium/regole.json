@@ -1,0 +1,14 @@
+{
+  "label": "comp.regole",
+  "entries": [
+    {
+      "id": "prova",
+      "name": { "it": "Prova di forza", "en": "Might test" },
+      "summary": { "it": "Regola", "en": "Rule" },
+      "text": {
+        "it": "Tira [[2d6]] e aggiungi il **Bonus**.\n\n| Risultato | Esito |\n|---|---|\n| 6 o meno | Fallisci |\n| 7-9 | Riesci, con un costo |\n| 10 o più | Riesci |",
+        "en": "Roll [[2d6]] and add your **Bonus**.\n\n| Result | Outcome |\n|---|---|\n| 6 or less | You fail |\n| 7-9 | You succeed, at a cost |\n| 10 or more | You succeed |"
+      }
+    }
+  ]
+}

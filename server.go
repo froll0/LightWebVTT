@@ -48,6 +48,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/info", s.info)
 	mux.Handle("GET /api/modules", gzipped(http.HandlerFunc(s.moduleList)))
 	mux.Handle("GET /api/modules/{id}", gzipped(http.HandlerFunc(s.module)))
+	mux.Handle("GET /api/modules/{id}/search", gzipped(http.HandlerFunc(s.compSearch)))
+	mux.Handle("GET /api/modules/{id}/entries/{c}/{entry}", gzipped(http.HandlerFunc(s.compEntry)))
 	mux.HandleFunc("POST /api/games", s.create)
 	mux.HandleFunc("GET /api/games/{code}", s.gameInfo)
 	mux.HandleFunc("POST /api/games/{code}/join", s.join)
@@ -221,6 +223,49 @@ func (s *Server) module(w http.ResponseWriter, r *http.Request) {
 	w.Write(m.payload)
 }
 
+// compSearch cerca nel compendio: ?q=testo&c=raccolta&tag=etichetta. Restituisce solo nomi e riassunti.
+func (s *Server) compSearch(w http.ResponseWriter, r *http.Request) {
+	m := s.modules.Get(r.PathValue("id"))
+	if m == nil {
+		fail(w, ErrNotFound)
+		return
+	}
+	q := r.URL.Query()
+	if len(q.Get("q")) > 100 {
+		fail(w, ErrBadInput)
+		return
+	}
+	res, more := m.Search(q.Get("c"), q.Get("q"), q.Get("tag"))
+	if res == nil {
+		res = []CompResult{}
+	}
+	w.Header().Set("Cache-Control", "no-cache")
+	writeJSON(w, map[string]any{"results": res, "more": more})
+}
+
+// compEntry invia una voce del compendio.
+func (s *Server) compEntry(w http.ResponseWriter, r *http.Request) {
+	m := s.modules.Get(r.PathValue("id"))
+	if m == nil {
+		fail(w, ErrNotFound)
+		return
+	}
+	b := m.Entry(r.PathValue("c"), r.PathValue("entry"))
+	if b == nil {
+		fail(w, ErrNotFound)
+		return
+	}
+	// le voci cambiano solo con il modulo: si possono tenere finché il modulo è lo stesso
+	w.Header().Set("ETag", m.etag)
+	w.Header().Set("Cache-Control", "no-cache")
+	if r.Header.Get("If-None-Match") == m.etag {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(b)
+}
+
 type credentials struct {
 	Code   string `json:"code"`
 	Game   string `json:"game"`
@@ -342,7 +387,7 @@ func (s *Server) act(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	out := map[string]any{"ok": true}
-	if a.Type == "sheet.add" && res.Sheet != nil {
+	if (a.Type == "sheet.add" || a.Type == "comp.place") && res.Sheet != nil {
 		out["id"] = res.Sheet.ID
 	}
 	writeJSON(w, out)

@@ -6,5 +6,6 @@
   "c.nome": "Nome", "c.danni": "Danni",
   "s.bonus": "Bonus", "r.prova": "Prova di forza",
   "t.scheda": "Scheda", "t.note": "Note",
-  "n.aiuto": "Clicca il bonus o i danni di un'arma per tirare."
+  "n.aiuto": "Clicca il bonus o i danni di un'arma per tirare.",
+  "comp.armi": "Armi", "comp.regole": "Regole"
 }

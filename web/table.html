@@ -65,6 +65,8 @@
     <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="count" id="unread" hidden>0</span></button>
   <button id="btn-sheets" data-i18n-title="tool.sheets" hidden>
     <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <button id="btn-comp" data-win="win-comp" data-i18n-title="tool.comp" hidden>
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/></svg></button>
   <button class="gm-only" data-win="win-scene" data-i18n-title="tool.scene">
     <svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div>
@@ -102,6 +104,17 @@
   <div class="list" id="scene-panel"></div>
 </section>
 
+<!-- FINESTRA COMPENDIO (dal modulo) -->
+<section class="float win" id="win-comp" style="right:324px;top:72px;width:600px;height:500px" hidden>
+  <header class="win-head">
+    <span class="grip"></span><b data-i18n="comp.title0">Compendio</b>
+    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
+  </header>
+  <div class="search"><input id="comp-q" type="search" maxlength="100" autocomplete="off" data-i18n-ph="comp.search"></div>
+  <div class="chips" id="comp-cat"></div>
+  <div class="comp"><div class="res" id="comp-res"></div><div class="det" id="comp-det"></div></div>
+</section>
+
 <div class="menu" id="menu" hidden></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
@@ -109,6 +122,7 @@
 <script src="/js/common.js"></script>
 <script src="/js/ui.js"></script>
 <script src="/js/sheet.js"></script>
+<script src="/js/comp.js"></script>
 <script src="/js/table.js"></script>
 </body>
 </html>
