@@ -1,0 +1,777 @@
+{
+ "ability-check": {
+  "name": "Prova di caratteristica",
+  "summary": "Regola",
+  "text": "Una prova di caratteristica è una prova del d20 che rappresenta l'uso di una delle sei caratteristiche, o di un'abilità specifica associata a una caratteristica, per superare una sfida. *Vedi anche* «Come si gioca» («Prove del d20» e «Competenza»)."
+ },
+ "ability-score-and-modifier": {
+  "name": "Punteggio e modificatore di caratteristica",
+  "summary": "Regola",
+  "text": "Una creatura ha sei punteggi di caratteristica (Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma), ognuno con il proprio modificatore. Aggiungi il modificatore quando effettui una prova del d20 con la caratteristica corrispondente o quando una regola ti dice di farlo. *Vedi anche* «Come si gioca» («Le sei caratteristiche»)."
+ },
+ "action": {
+  "name": "Azione",
+  "summary": "Regola",
+  "text": "Nel tuo turno puoi effettuare un'azione. Scegli quale azione effettuare tra quelle sotto o tra le azioni speciali concesse dai tuoi privilegi. *Vedi anche* «Come si gioca» («Azioni»). Queste azioni sono definite altrove in questo glossario: Attacco, Schivata, Influenzare, Cercare, Scatto, Aiuto, Magia, Studiare, Disimpegno, Nascondersi, Preparare, Usare."
+ },
+ "advantage": {
+  "name": "Vantaggio",
+  "summary": "Regola",
+  "text": "Se hai vantaggio a una prova del d20, tira due d20 e usa il risultato più alto. Un tiro non può essere influenzato da più di un vantaggio, e vantaggio e svantaggio sullo stesso tiro si annullano a vicenda. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "adventure": {
+  "name": "Avventura",
+  "summary": "Regola",
+  "text": "Un'avventura è una serie di incontri. Giocandoli, emerge una storia. *Vedi anche* «Incontro»."
+ },
+ "alignment": {
+  "name": "Allineamento",
+  "summary": "Regola",
+  "text": "L'allineamento di una creatura descrive a grandi linee i suoi atteggiamenti etici e i suoi ideali. L'allineamento è la combinazione di due fattori: uno indica la morale (buono, malvagio o neutrale), l'altro l'atteggiamento verso l'ordine (legale, caotico o neutrale). Questi fattori permettono nove combinazioni possibili, come legale buono e neutrale malvagio. *Vedi anche* «Creazione del personaggio» («Crea il tuo personaggio»)."
+ },
+ "ally": {
+  "name": "Alleato",
+  "summary": "Regola",
+  "text": "Una creatura è tua alleata se fa parte del tuo gruppo di avventurieri, è tua amica, sta dalla tua parte in combattimento, o se le regole o il GM la designano come tua alleata."
+ },
+ "area-of-effect": {
+  "name": "Area d'effetto",
+  "summary": "Regola",
+  "text": "La descrizione di molti incantesimi e altri privilegi specifica che hanno un'area d'effetto, che di solito ha una di sei forme. Queste forme sono definite altrove in questo glossario: Cono, Cilindro, Linea, Cubo, Emanazione, Sfera. Un'area d'effetto ha un punto di origine, un luogo da cui l'energia dell'effetto si sprigiona. Le regole di ogni forma specificano come posizionarne il punto di origine. Se tutte le linee rette che vanno dal punto di origine a un luogo dell'area d'effetto sono bloccate, quel luogo non fa parte dell'area d'effetto. Per bloccare una linea, un ostacolo deve fornire copertura totale. *Vedi anche* «Copertura».\n\nSe chi crea un'area d'effetto la colloca in un punto che non vede e c'è un ostacolo (come un muro) tra lui e quel punto, il punto di origine si forma dal lato vicino dell'ostacolo."
+ },
+ "armor-class": {
+  "name": "Classe Armatura",
+  "summary": "Regola",
+  "text": "La Classe Armatura (CA) è il numero da raggiungere con un tiro per colpire. La CA rappresenta quanto è difficile colpire un bersaglio.\n\nIl calcolo base della tua CA è 10 più il tuo modificatore di Destrezza. Se una regola ti fornisce un altro calcolo base della CA, scegli quale calcolo usare; non puoi usarne più di uno. *Vedi anche* «Tiro per colpire»."
+ },
+ "armor-training": {
+  "name": "Addestramento nelle armature",
+  "summary": "Regola",
+  "text": "L'addestramento nelle armature ti permette di usare armature di una certa categoria senza gli svantaggi seguenti. Se indossi un'armatura leggera, media o pesante e non sei addestrato a usarla, hai svantaggio a ogni prova del d20 che coinvolge Forza o Destrezza, e non puoi lanciare incantesimi. Se usi uno scudo e non sei addestrato a usarlo, non ottieni il suo bonus alla CA. *Vedi anche* «Svantaggio» ed «Equipaggiamento» («Armature»)."
+ },
+ "attack": {
+  "name": "Attacco",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Attacco, puoi effettuare un tiro per colpire con un'arma o un colpo senz'armi.\n\n**Impugnare e riporre armi.** Quando effettui un attacco come parte di questa azione, puoi impugnare oppure riporre un'arma. Lo fai prima o dopo l'attacco. Se impugni un'arma prima di un attacco, non sei obbligato a usarla per quell'attacco. Impugnare un'arma comprende estrarla dal fodero o raccoglierla. Riporre un'arma comprende rinfoderarla, metterla via o lasciarla cadere.\n\n**Muoversi tra un attacco e l'altro.** Se ti muovi nel tuo turno e hai un privilegio, come Attacco extra, che ti concede più di un attacco come parte dell'azione Attacco, puoi usare parte o tutto quel movimento per spostarti tra un attacco e l'altro."
+ },
+ "attack-roll": {
+  "name": "Tiro per colpire",
+  "summary": "Regola",
+  "text": "Un tiro per colpire è una prova del d20 che rappresenta un attacco con un'arma, un colpo senz'armi o un incantesimo. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "attitude": {
+  "name": "Atteggiamento",
+  "summary": "Regola",
+  "text": "Un mostro ha un atteggiamento iniziale verso un personaggio giocante: amichevole, ostile o indifferente. *Vedi anche* «Amichevole», «Ostile», «Indifferente» e «Influenzare»."
+ },
+ "attunement": {
+  "name": "Sintonia",
+  "summary": "Regola",
+  "text": "Alcuni oggetti magici richiedono che una creatura stringa con loro un legame, chiamato sintonia, prima di poterne usare le proprietà magiche. Una creatura può essere in sintonia con non più di tre oggetti magici alla volta. *Vedi anche* «Equipaggiamento» («Oggetti magici»)."
+ },
+ "blinded": {
+  "name": "Accecato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Accecato, subisci gli effetti seguenti.\n\n**Non vedi.** Non puoi vedere e fallisci automaticamente ogni prova di caratteristica che richiede la vista.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio, e i tuoi tiri per colpire hanno svantaggio."
+ },
+ "blindsight": {
+  "name": "Vista cieca",
+  "summary": "Regola",
+  "text": "Se hai vista cieca, puoi vedere entro un certo raggio senza affidarti alla vista fisica. Entro quel raggio puoi vedere tutto ciò che non si trova dietro copertura totale, anche se hai la condizione Accecato o sei nell'oscurità. Inoltre, entro quel raggio puoi vedere ciò che ha la condizione Invisibile."
+ },
+ "bloodied": {
+  "name": "Sanguinante",
+  "summary": "Regola",
+  "text": "Una creatura è sanguinante finché le restano metà dei suoi punti ferita o meno."
+ },
+ "bonus-action": {
+  "name": "Azione bonus",
+  "summary": "Regola",
+  "text": "Un'azione bonus è un'azione speciale che puoi effettuare nello stesso turno in cui effettui un'azione. Non puoi effettuare più di un'azione bonus per turno, e hai un'azione bonus da effettuare solo se una regola lo dice esplicitamente. *Vedi anche* «Come si gioca» («Azioni»)."
+ },
+ "breaking-objects": {
+  "name": "Rompere oggetti",
+  "summary": "Regola",
+  "text": "Gli oggetti possono essere danneggiati da attacchi e da alcuni incantesimi, con le regole seguenti. Se un oggetto è estremamente fragile, il GM può permettere a una creatura di romperlo automaticamente con l'azione Attacco o Usare.\n\n**Classe Armatura.** La tabella Classe Armatura degli oggetti suggerisce la CA di vari materiali.\n\n#### Classe Armatura degli oggetti\n\n| CA | Materiale | CA | Materiale |\n|---|---|---|---|\n| 11 | Stoffa, carta, corda | 19 | Ferro, acciaio |\n| 13 | Cristallo, vetro, ghiaccio | 21 | Mithral |\n| 15 | Legno | 23 | Adamantio |\n| 17 | Pietra |  |  |\n\n**Punti ferita.** Un oggetto è distrutto quando ha 0 punti ferita. La tabella Punti ferita degli oggetti suggerisce i punti ferita di oggetti fragili e resistenti di taglia Grande o inferiore. Per tenere il conto dei punti ferita di un oggetto Enorme o Mastodontico, dividilo in sezioni di taglia Grande o inferiore e tieni il conto dei punti ferita di ogni sezione separatamente. Il GM stabilisce se distruggere una parte di un oggetto lo fa crollare tutto.\n\n#### Punti ferita degli oggetti\n\n| Taglia | Fragile | Resistente |\n|---|---|---|\n| Minuscola (bottiglia, serratura) | 2 ([[1d4]]) | 5 ([[2d4]]) |\n| Piccola (forziere, liuto) | 3 ([[1d6]]) | 10 ([[3d6]]) |\n| Media (barile, lampadario) | 4 ([[1d8]]) | 18 ([[4d8]]) |\n| Grande (carro, tavolo da pranzo) | 5 ([[1d10]]) | 27 ([[5d10]]) |\n\n**Tipi di danno e oggetti.** Gli oggetti hanno immunità ai danni da veleno e psichici. Il GM può decidere che alcuni tipi di danno siano più o meno efficaci contro un oggetto. Per esempio, i danni contundenti funzionano bene per frantumare, ma non per tagliare. Gli oggetti di carta o di stoffa potrebbero avere vulnerabilità ai danni da fuoco.\n\n**Soglia di danno.** Gli oggetti grandi, come le mura di un castello, hanno spesso una resistenza in più, rappresentata da una soglia di danno. *Vedi anche* «Soglia di danno».\n\n**Niente punteggi di caratteristica.** Un oggetto non ha punteggi di caratteristica, a meno che una regola non glieli assegni. Senza punteggi di caratteristica, un oggetto non può effettuare prove di caratteristica e fallisce tutti i tiri salvezza."
+ },
+ "bright-light": {
+  "name": "Luce intensa",
+  "summary": "Regola",
+  "text": "La luce intensa è l'illuminazione normale. *Vedi anche* «Come si gioca» («Esplorazione»)."
+ },
+ "burning": {
+  "name": "In fiamme",
+  "summary": "Pericolo",
+  "text": "Una creatura o un oggetto in fiamme subisce [[1d4]] danni da fuoco all'inizio di ogni suo turno. Come azione, puoi spegnere il fuoco che ti avvolge dandoti la condizione Prono e rotolandoti a terra. Il fuoco si spegne anche se viene bagnato, sommerso o soffocato."
+ },
+ "burrow-speed": {
+  "name": "Velocità di scavo",
+  "summary": "Regola",
+  "text": "Una creatura che ha una velocità di scavo può usarla per muoversi attraverso sabbia, terra, fango o ghiaccio. La creatura non può scavare nella roccia solida, a meno che non abbia un tratto che glielo permetta. *Vedi anche* «Velocità»."
+ },
+ "campaign": {
+  "name": "Campagna",
+  "summary": "Regola",
+  "text": "Una campagna è una serie di avventure. *Vedi anche* «Avventura»."
+ },
+ "cantrip": {
+  "name": "Trucchetto",
+  "summary": "Regola",
+  "text": "Un trucchetto è un incantesimo di livello 0, che si lancia senza uno slot incantesimo. *Vedi anche* «Incantesimi»."
+ },
+ "carrying-capacity": {
+  "name": "Capacità di carico",
+  "summary": "Regola",
+  "text": "La tua taglia e il tuo punteggio di Forza determinano il peso massimo in chilogrammi che puoi trasportare, come mostra la tabella Capacità di carico. La tabella mostra anche il peso massimo che puoi trascinare, sollevare o spingere.\n\nMentre trascini, sollevi o spingi un peso superiore al peso massimo che puoi trasportare, la tua velocità non può essere superiore a 1,5 metri.\n\n#### Capacità di carico\n\n| Taglia della creatura | Trasportare | Trascinare/Sollevare/Spingere |\n|---|---|---|\n| Minuscola | For. × 3,75 kg | For. × 7,5 kg |\n| Piccola/Media | For. × 7,5 kg | For. × 15 kg |\n| Grande | For. × 15 kg | For. × 30 kg |\n| Enorme | For. × 30 kg | For. × 60 kg |\n| Mastodontica | For. × 60 kg | For. × 120 kg |"
+ },
+ "challenge-rating": {
+  "name": "Grado di Sfida",
+  "summary": "Regola",
+  "text": "Il Grado di Sfida (GS) riassume la minaccia che un mostro rappresenta per un gruppo di quattro personaggi giocanti. Confronta il GS di un mostro con il livello dei personaggi. Se il GS è più alto, il mostro è probabilmente un pericolo. Se il GS è più basso, il mostro probabilmente rappresenta una minaccia modesta. Ma le circostanze e il numero di personaggi giocanti possono cambiare molto quanto un mostro sia pericoloso al tavolo. «Strumenti di gioco» («Incontri di combattimento») dà al GM indicazioni su come usare il GS quando prepara possibili incontri di combattimento. *Vedi anche* «Blocco di statistiche»."
+ },
+ "character-sheet": {
+  "name": "Scheda del personaggio",
+  "summary": "Regola",
+  "text": "La scheda del personaggio è un documento, cartaceo o digitale, che usi per tenere traccia delle informazioni sul tuo personaggio. *Vedi anche* «Creazione del personaggio»."
+ },
+ "charmed": {
+  "name": "Affascinato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Affascinato, subisci gli effetti seguenti.\n\n**Non puoi nuocere a chi ti ha affascinato.** Non puoi attaccare chi ti ha affascinato né sceglierlo come bersaglio di capacità dannose o effetti magici.\n\n**Vantaggio sociale.** Chi ti ha affascinato ha vantaggio a ogni prova di caratteristica per interagire socialmente con te."
+ },
+ "climb-speed": {
+  "name": "Velocità di scalata",
+  "summary": "Regola",
+  "text": "Una velocità di scalata si può usare al posto della velocità per attraversare una superficie verticale senza spendere il movimento extra che di solito richiede scalare. *Vedi anche* «Scalare» e «Velocità»."
+ },
+ "climbing": {
+  "name": "Scalare",
+  "summary": "Regola",
+  "text": "Mentre scali, ogni metro di movimento costa 1 metro extra (2 metri extra in terreno difficile). Ignori questo costo extra se hai una velocità di scalata e la usi per scalare.\n\nA discrezione del GM, scalare una superficie scivolosa o con pochi appigli può richiedere una prova di Forza (Atletica) con CD 15 superata."
+ },
+ "concentration": {
+  "name": "Concentrazione",
+  "summary": "Regola",
+  "text": "Alcuni incantesimi e altri effetti richiedono concentrazione per restare attivi, come indicato nella loro descrizione. Se chi ha creato l'effetto perde la concentrazione, l'effetto termina. Se l'effetto ha una durata massima, la sua descrizione specifica per quanto tempo chi lo ha creato può concentrarsi su di esso: fino a 1 minuto, 1 ora o un'altra durata. Chi ha creato l'effetto può interrompere la concentrazione in qualsiasi momento (non richiede un'azione). I fattori seguenti interrompono la concentrazione.\n\n**Un altro effetto a concentrazione.** Perdi la concentrazione su un effetto nel momento in cui inizi a lanciare un incantesimo che richiede concentrazione o attivi un altro effetto che richiede concentrazione.\n\n**Danni.** Se subisci danni, devi superare un tiro salvezza su Costituzione per mantenere la concentrazione. La CD è pari a 10 o alla metà dei danni subiti (arrotondata per difetto), il valore più alto tra i due, fino a una CD massima di 30.\n\n**Incapacitato o morto.** La tua concentrazione termina se hai la condizione Incapacitato o se muori."
+ },
+ "condition": {
+  "name": "Condizione",
+  "summary": "Regola",
+  "text": "Una condizione è uno stato di gioco temporaneo. La definizione di una condizione dice come influisce su chi la riceve, e varie regole stabiliscono come porvi fine. Questo glossario definisce queste condizioni: Accecato, Afferrato, Avvelenato, Affascinato, Incapacitato, Prono, Assordato, Invisibile, Trattenuto, Indebolimento, Paralizzato, Stordito, Spaventato, Pietrificato, Privo di sensi. Una condizione non si cumula con se stessa: chi la riceve o ha una condizione o non ce l'ha. La condizione Indebolimento è un'eccezione a questa regola."
+ },
+ "cone": {
+  "name": "Cono",
+  "summary": "Area d'effetto",
+  "text": "Un cono è un'area d'effetto che si estende in linee rette da un punto di origine nella direzione scelta da chi lo crea. In qualsiasi punto della sua lunghezza, la larghezza di un cono è pari alla distanza di quel punto dal punto di origine. Per esempio, un cono è largo 4,5 metri nel punto della sua lunghezza che si trova a 4,5 metri dal punto di origine. L'effetto che crea un cono ne specifica la lunghezza massima.\n\nIl punto di origine di un cono non fa parte dell'area d'effetto, a meno che chi lo crea non decida altrimenti."
+ },
+ "cover": {
+  "name": "Copertura",
+  "summary": "Regola",
+  "text": "La copertura fornisce un certo grado di protezione a un bersaglio che si trova dietro di essa. Ci sono tre gradi di copertura, ognuno con un beneficio diverso per il bersaglio: mezza copertura (bonus di +2 alla CA e ai tiri salvezza su Destrezza), copertura tre quarti (bonus di +5 alla CA e ai tiri salvezza su Destrezza) e copertura totale (non può essere bersagliato direttamente). Se si trova dietro più gradi di copertura, un bersaglio beneficia solo del grado più protettivo. *Vedi anche* «Come si gioca» («Combattimento»)."
+ },
+ "crawling": {
+  "name": "Strisciare",
+  "summary": "Regola",
+  "text": "Mentre strisci, ogni metro di movimento costa 1 metro extra (2 metri extra in terreno difficile). *Vedi anche* «Velocità»."
+ },
+ "creature": {
+  "name": "Creatura",
+  "summary": "Regola",
+  "text": "Ogni essere del gioco, compreso il personaggio di un giocatore, è una creatura. *Vedi anche* «Tipo di creatura»."
+ },
+ "creature-type": {
+  "name": "Tipo di creatura",
+  "summary": "Regola",
+  "text": "Ogni creatura, compreso ogni personaggio giocante, ha nelle regole un'etichetta che indica di che tipo di creatura si tratta. La maggior parte dei personaggi giocanti è di tipo Umanoide. Questi sono i tipi di creatura del gioco: Aberrazione, Elementale, Mostruosità, Bestia, Folletto, Melma, Celestiale, Immondo, Vegetale, Costrutto, Gigante, Non morto, Drago, Umanoide. I tipi non hanno regole proprie, ma alcune regole del gioco influiscono in modo diverso sulle creature di certi tipi."
+ },
+ "critical-hit": {
+  "name": "Colpo critico",
+  "summary": "Regola",
+  "text": "Se ottieni 20 sul d20 di un tiro per colpire, metti a segno un colpo critico, e l'attacco va a segno indipendentemente da qualsiasi modificatore o dalla CA del bersaglio. Un colpo critico ti permette di tirare dadi extra per i danni dell'attacco contro il bersaglio. Tira due volte tutti i dadi dei danni dell'attacco e sommali. Poi aggiungi gli eventuali modificatori. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "cube": {
+  "name": "Cubo",
+  "summary": "Area d'effetto",
+  "text": "Un cubo è un'area d'effetto che si estende in linee rette da un punto di origine situato in qualsiasi punto di una faccia del cubo. L'effetto che crea un cubo ne specifica la dimensione, cioè la lunghezza di ogni lato.\n\nIl punto di origine di un cubo non fa parte dell'area d'effetto, a meno che chi lo crea non decida altrimenti."
+ },
+ "curses": {
+  "name": "Maledizioni",
+  "summary": "Regola",
+  "text": "Alcuni effetti di gioco maledicono una creatura o un oggetto. L'effetto che conferisce una maledizione definisce cosa fa la maledizione. Le maledizioni possono essere rimosse dagli incantesimi [[@spells/remove-curse|Rimuovi maledizione]] e [[@spells/greater-restoration|Ristorare superiore]] o da altra magia che ponga esplicitamente fine alle maledizioni."
+ },
+ "cylinder": {
+  "name": "Cilindro",
+  "summary": "Area d'effetto",
+  "text": "Un cilindro è un'area d'effetto che si estende in linee rette da un punto di origine situato al centro della base circolare superiore o inferiore del cilindro. L'effetto che crea un cilindro ne specifica il raggio della base e l'altezza.\n\nIl punto di origine di un cilindro fa parte dell'area d'effetto."
+ },
+ "d20-test": {
+  "name": "Prova del d20",
+  "summary": "Regola",
+  "text": "Le prove del d20 comprendono i tre principali tiri del d20 del gioco: prove di caratteristica, tiri per colpire e tiri salvezza. Se qualcosa nel gioco influisce sulle prove del d20, influisce su tutti e tre questi tiri. Il GM stabilisce se in una certa circostanza serve una prova del d20. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "damage": {
+  "name": "Danni",
+  "summary": "Regola",
+  "text": "I danni rappresentano le ferite che fanno perdere punti ferita a una creatura o a un oggetto."
+ },
+ "damage-roll": {
+  "name": "Tiro per i danni",
+  "summary": "Regola",
+  "text": "Un tiro per i danni è un tiro di dadi, modificato dagli eventuali modificatori applicabili, che infligge danni a un bersaglio. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "damage-threshold": {
+  "name": "Soglia di danno",
+  "summary": "Regola",
+  "text": "Una creatura o un oggetto che ha una soglia di danno ha immunità a tutti i danni, a meno che non subisca da un singolo attacco o effetto una quantità di danni pari o superiore alla sua soglia di danno: in quel caso subisce tutti quei danni. I danni che non raggiungono o superano la soglia di danno sono superficiali e non riducono i punti ferita. Per esempio, se un oggetto ha una soglia di danno di 10, non subisce danni se gli vengono inflitti 9 danni, perché quei danni non superano la soglia. Se allo stesso oggetto vengono inflitti 11 danni, li subisce tutti."
+ },
+ "damage-types": {
+  "name": "Tipi di danno",
+  "summary": "Regola",
+  "text": "Gli attacchi e gli altri effetti dannosi infliggono tipi di danno diversi. I tipi di danno non hanno regole proprie, ma altre regole, come la resistenza, si basano su di essi. La tabella Tipi di danno offre esempi per aiutare il GM ad assegnare un tipo a un nuovo effetto.\n\n#### Tipi di danno\n\n| Tipo | Esempi |\n|---|---|\n| Acido | Liquidi corrosivi, enzimi digestivi |\n| Contundenti | Oggetti smussati, stritolamento, cadute |\n| Freddo | Acqua gelida, raffiche ghiacciate |\n| Fuoco | Fiamme, calore insopportabile |\n| Forza | Pura energia magica |\n| Fulmine | Elettricità |\n| Necrotici | Energia che prosciuga la vita |\n| Perforanti | Zanne, oggetti appuntiti |\n| Veleno | Gas tossici, veleno |\n| Psichici | Energia che lacera la mente |\n| Radiosi | Energia sacra, radiazioni brucianti |\n| Taglienti | Artigli, oggetti affilati |\n| Tuono | Suoni assordanti |"
+ },
+ "darkness": {
+  "name": "Oscurità",
+  "summary": "Regola",
+  "text": "Un'area di oscurità è pesantemente oscurata. *Vedi anche* «Pesantemente oscurato» e «Come si gioca» («Esplorazione»)."
+ },
+ "darkvision": {
+  "name": "Scurovisione",
+  "summary": "Regola",
+  "text": "Se hai scurovisione, entro un certo raggio puoi vedere nella luce fioca come se fosse luce intensa e nell'oscurità come se fosse luce fioca. Nell'oscurità distingui i colori solo come sfumature di grigio. *Vedi anche* «Come si gioca» («Esplorazione»)."
+ },
+ "dash": {
+  "name": "Scatto",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Scatto, ottieni movimento extra per il turno in corso. L'aumento è pari alla tua velocità, dopo aver applicato gli eventuali modificatori. Con una velocità di 9 metri, per esempio, puoi muoverti fino a 18 metri nel tuo turno se scatti. Se la tua velocità di 9 metri è ridotta a 4,5 metri, puoi muoverti fino a 9 metri in questo turno se scatti.\n\nSe hai una velocità speciale, come una velocità di volo o di nuoto, quando effettui questa azione puoi usare quella velocità al posto della tua velocità. Scegli quale velocità usare ogni volta che la effettui. *Vedi anche* «Velocità»."
+ },
+ "dead": {
+  "name": "Morto",
+  "summary": "Regola",
+  "text": "Una creatura morta non ha punti ferita e non può recuperarne, a meno che prima non venga riportata in vita da una magia come l'incantesimo [[@spells/raise-dead|Rianimare morti]] o [[@spells/revivify|Rinascita]]. Quando un incantesimo simile viene lanciato, lo spirito sa chi lo sta lanciando e può rifiutare. Lo spirito di una creatura morta ha lasciato il corpo ed è partito per i Piani Esterni, e riportare in vita la creatura richiede di richiamare lo spirito.\n\nSe la creatura torna in vita, l'effetto che la fa rivivere ne determina i punti ferita attuali. Salvo indicazione contraria, la creatura torna in vita con le condizioni, i contagi magici o le maledizioni che la affliggevano al momento della morte, se la durata di quegli effetti non è ancora terminata. Se la creatura è morta con dei livelli di Indebolimento, torna con 1 livello in meno. Se la creatura era in sintonia con uno o più oggetti magici, non lo è più."
+ },
+ "deafened": {
+  "name": "Assordato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Assordato, subisci l'effetto seguente.\n\n**Non senti.** Non puoi sentire e fallisci automaticamente ogni prova di caratteristica che richiede l'udito."
+ },
+ "death-saving-throw": {
+  "name": "Tiro salvezza contro la morte",
+  "summary": "Regola",
+  "text": "Un personaggio giocante deve effettuare un tiro salvezza contro la morte (detto anche TS contro la morte) se inizia il suo turno con 0 punti ferita. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "dehydration": {
+  "name": "Disidratazione",
+  "summary": "Pericolo",
+  "text": "Una creatura ha bisogno ogni giorno di una quantità d'acqua che dipende dalla sua taglia, come mostra la tabella Fabbisogno d'acqua giornaliero. Una creatura che in un giorno beve meno della metà dell'acqua necessaria ottiene 1 livello di Indebolimento alla fine della giornata. L'Indebolimento causato dalla disidratazione non può essere rimosso finché la creatura non beve tutta l'acqua necessaria per un giorno. *Vedi anche* «Indebolimento».\n\n#### Fabbisogno d'acqua giornaliero\n\n| Taglia | Acqua | Taglia | Acqua |\n|---|---|---|---|\n| Minuscola | 1 litro | Grande | 16 litri |\n| Piccola | 4 litri | Enorme | 64 litri |\n| Media | 4 litri | Mastodontica | 256 litri |"
+ },
+ "difficult-terrain": {
+  "name": "Terreno difficile",
+  "summary": "Regola",
+  "text": "Se uno spazio è terreno difficile, ogni metro di movimento in quello spazio costa 1 metro extra. Per esempio, muoversi di 1,5 metri attraverso terreno difficile costa 3 metri di movimento. Il terreno difficile non è cumulativo: uno spazio o è terreno difficile o non lo è.\n\nUno spazio è terreno difficile se contiene una delle cose seguenti o qualcosa di simile:\n\n- Una creatura che non è Minuscola né tua alleata\n\n- Mobili adatti a creature della tua taglia o più grandi\n\n- Neve alta, ghiaccio, macerie o sottobosco fitto\n\n- Un liquido profondo tra lo stinco e la vita\n\n- Un'apertura stretta, adatta a una creatura di una taglia più piccola di te\n\n- Un pendio di 20 gradi o più"
+ },
+ "difficulty-class": {
+  "name": "Classe Difficoltà",
+  "summary": "Regola",
+  "text": "La Classe Difficoltà (CD) è il numero da raggiungere con una prova di caratteristica o un tiro salvezza. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "dim-light": {
+  "name": "Luce fioca",
+  "summary": "Regola",
+  "text": "Un'area di luce fioca è leggermente oscurata. *Vedi anche* «Leggermente oscurato» e «Come si gioca» («Esplorazione»)."
+ },
+ "disadvantage": {
+  "name": "Svantaggio",
+  "summary": "Regola",
+  "text": "Se hai svantaggio a una prova del d20, tira due d20 e usa il risultato più basso. Un tiro non può essere influenzato da più di uno svantaggio, e vantaggio e svantaggio sullo stesso tiro si annullano a vicenda. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "disengage": {
+  "name": "Disimpegno",
+  "summary": "Azione",
+  "text": "Se effettui l'azione Disimpegno, il tuo movimento non provoca attacchi di opportunità per il resto del turno in corso."
+ },
+ "dodge": {
+  "name": "Schivata",
+  "summary": "Azione",
+  "text": "Se effettui l'azione Schivata, ottieni i benefici seguenti: fino all'inizio del tuo turno successivo, ogni tiro per colpire effettuato contro di te ha svantaggio se puoi vedere l'attaccante, ed effettui i tiri salvezza su Destrezza con vantaggio.\n\nPerdi questi benefici se hai la condizione Incapacitato o se la tua velocità è 0."
+ },
+ "emanation": {
+  "name": "Emanazione",
+  "summary": "Area d'effetto",
+  "text": "Un'emanazione è un'area d'effetto che si estende in linee rette da una creatura o da un oggetto in tutte le direzioni. L'effetto che crea un'emanazione ne specifica l'estensione.\n\nUn'emanazione si muove con la creatura o l'oggetto da cui ha origine, a meno che non sia un effetto istantaneo o fisso.\n\nL'origine di un'emanazione (creatura o oggetto) non fa parte dell'area d'effetto, a meno che chi la crea non decida altrimenti."
+ },
+ "encounter": {
+  "name": "Incontro",
+  "summary": "Regola",
+  "text": "Un incontro è una scena di un'avventura che fa parte di almeno uno dei tre pilastri del gioco: interazione sociale, esplorazione o combattimento. *Vedi anche* «Come si gioca» («Interazione sociale», «Esplorazione» e «Combattimento»)."
+ },
+ "enemy": {
+  "name": "Nemico",
+  "summary": "Regola",
+  "text": "Una creatura è tua nemica se combatte contro di te, si adopera attivamente per nuocerti, o se le regole o il GM la designano come tua nemica."
+ },
+ "exhaustion": {
+  "name": "Indebolimento",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Indebolimento, subisci gli effetti seguenti.\n\n**Livelli di Indebolimento.** Questa condizione è cumulativa. Ogni volta che la ricevi, ottieni 1 livello di Indebolimento. Muori se il tuo livello di Indebolimento è 6.\n\n**Prove del d20 influenzate.** Quando effettui una prova del d20, il risultato è ridotto di 2 volte il tuo livello di Indebolimento.\n\n**Velocità ridotta.** La tua velocità è ridotta di 1,5 metri per ogni tuo livello di Indebolimento.\n\n**Rimuovere livelli di Indebolimento.** Completare un riposo lungo rimuove 1 dei tuoi livelli di Indebolimento. Quando il tuo livello di Indebolimento arriva a 0, la condizione termina."
+ },
+ "experience-points": {
+  "name": "Punti esperienza",
+  "summary": "Regola",
+  "text": "Superando sfide e completando avventure, i personaggi guadagnano punti esperienza (PE), assegnati dal Game Master. Quando il totale di PE di un personaggio supera certe soglie, il livello del personaggio aumenta. *Vedi anche* «Avanzamento di livello»."
+ },
+ "expertise": {
+  "name": "Maestria",
+  "summary": "Regola",
+  "text": "La maestria è un privilegio che migliora l'uso di una competenza in un'abilità. Quando effettui una prova di caratteristica con un'abilità in cui hai competenza e maestria, il tuo bonus di competenza è raddoppiato per quella prova, a meno che il bonus non sia già raddoppiato da un altro privilegio.\n\nSe ottieni maestria, la ottieni in un'abilità in cui hai competenza. Non puoi avere maestria nella stessa abilità più di una volta.\n\n*Vedi anche* «Come si gioca» («Competenza»)."
+ },
+ "falling": {
+  "name": "Cadere",
+  "summary": "Pericolo",
+  "text": "Una creatura che cade subisce [[1d6]] danni contundenti alla fine della caduta per ogni 3 metri di caduta, fino a un massimo di [[20d6]]. Quando atterra, la creatura ha la condizione Prono, a meno che non eviti di subire danni dalla caduta.\n\nUna creatura che cade in acqua o in un altro liquido può usare la sua reazione per effettuare una prova di Forza (Atletica) o di Destrezza (Acrobazia) con CD 15 per colpire la superficie di testa o di piedi. Se la prova riesce, i danni della caduta sono dimezzati."
+ },
+ "fly-speed": {
+  "name": "Velocità di volo",
+  "summary": "Regola",
+  "text": "Una velocità di volo si può usare per spostarsi in aria. Finché hai una velocità di volo, puoi restare in aria finché non atterri, cadi o muori. *Vedi anche* «Volare» e «Velocità»."
+ },
+ "flying": {
+  "name": "Volare",
+  "summary": "Regola",
+  "text": "Vari effetti permettono a una creatura di volare. Mentre voli, cadi se hai la condizione Incapacitato o Prono o se la tua velocità di volo è ridotta a 0. Puoi restare in aria in quelle circostanze se sei in grado di fluttuare. *Vedi anche* «Cadere» e «Velocità di volo»."
+ },
+ "friendly": {
+  "name": "Amichevole",
+  "summary": "Atteggiamento",
+  "text": "Una creatura amichevole ti vede con favore. Hai vantaggio alle prove di caratteristica per influenzare una creatura amichevole. *Vedi anche* «Influenzare»."
+ },
+ "frightened": {
+  "name": "Spaventato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Spaventato, subisci gli effetti seguenti.\n\n**Prove di caratteristica e attacchi influenzati.** Hai svantaggio alle prove di caratteristica e ai tiri per colpire finché la fonte della paura è nella tua linea di vista.\n\n**Non puoi avvicinarti.** Non puoi avvicinarti volontariamente alla fonte della paura."
+ },
+ "grappled": {
+  "name": "Afferrato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Afferrato, subisci gli effetti seguenti.\n\n**Velocità 0.** La tua velocità è 0 e non può aumentare.\n\n**Attacchi influenzati.** Hai svantaggio ai tiri per colpire contro qualsiasi bersaglio diverso da chi ti ha afferrato.\n\n**Trasportabile.** Chi ti ha afferrato può trascinarti o trasportarti quando si muove, ma ogni metro di movimento gli costa 1 metro extra, a meno che tu non sia Minuscolo o più piccolo di lui di due o più taglie."
+ },
+ "grappling": {
+  "name": "Lottare",
+  "summary": "Regola",
+  "text": "Una creatura può afferrare un'altra creatura. I personaggi di solito afferrano usando un colpo senz'armi. Molti mostri hanno attacchi speciali che permettono loro di afferrare rapidamente la preda. In qualunque modo inizi una presa, segue queste regole. *Vedi anche* «Colpo senz'armi» e «Afferrato».\n\n**Condizione Afferrato.** Afferrare con successo una creatura le dà la condizione Afferrato.\n\n**Una presa per mano.** Una creatura deve avere una mano libera per afferrare un'altra creatura. Alcuni blocchi di statistiche ed effetti di gioco permettono a una creatura di afferrare usando un tentacolo, le fauci o un'altra parte del corpo. Qualunque parte usi, chi afferra può afferrare con quella parte solo una creatura alla volta, e non può usare quella parte per bersagliare un'altra creatura a meno che non ponga fine alla presa.\n\n**Porre fine a una presa.** Una creatura afferrata può usare la sua azione per effettuare una prova di Forza (Atletica) o di Destrezza (Acrobazia) contro la CD di fuga della presa; se riesce, pone fine alla condizione su di sé. La condizione termina anche se chi afferra ha la condizione Incapacitato o se la distanza tra il bersaglio afferrato e chi lo afferra supera la portata della presa. Inoltre, chi afferra può liberare il bersaglio in qualsiasi momento (non richiede un'azione)."
+ },
+ "hazard": {
+  "name": "Pericolo",
+  "summary": "Regola",
+  "text": "Un pericolo è una minaccia dell'ambiente. *Vedi anche* «In fiamme», «Disidratazione», «Cadere», «Malnutrizione» e «Soffocamento»."
+ },
+ "healing": {
+  "name": "Guarigione",
+  "summary": "Regola",
+  "text": "La guarigione è il modo in cui recuperi punti ferita. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "heavily-obscured": {
+  "name": "Pesantemente oscurato",
+  "summary": "Regola",
+  "text": "Hai la condizione Accecato mentre cerchi di vedere qualcosa in uno spazio pesantemente oscurato. *Vedi anche* «Accecato», «Oscurità» e «Come si gioca» («Esplorazione»)."
+ },
+ "help": {
+  "name": "Aiuto",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Aiuto, fai una delle cose seguenti.\n\n**Aiutare in una prova di caratteristica.** Scegli una delle tue competenze in un'abilità o in uno strumento e un alleato abbastanza vicino da poterlo aiutare a voce o fisicamente quando effettua una prova di caratteristica. Quell'alleato ha vantaggio alla successiva prova di caratteristica che effettua con l'abilità o lo strumento scelto. Questo beneficio svanisce se l'alleato non lo usa prima dell'inizio del tuo turno successivo. Il GM ha l'ultima parola sulla possibilità del tuo aiuto.\n\n**Aiutare in un tiro per colpire.** Distrai per un momento un nemico entro 1,5 metri da te, dando vantaggio al successivo tiro per colpire di uno dei tuoi alleati contro quel nemico. Questo beneficio svanisce all'inizio del tuo turno successivo."
+ },
+ "heroic-inspiration": {
+  "name": "Ispirazione eroica",
+  "summary": "Regola",
+  "text": "Se tu (un personaggio giocante) hai ispirazione eroica, puoi spenderla per ritirare un qualsiasi dado subito dopo averlo tirato, e devi usare il nuovo risultato.\n\nSe ottieni ispirazione eroica ma ce l'hai già, la perdi, a meno che tu non la dia a un personaggio giocante che non ce l'ha."
+ },
+ "hide": {
+  "name": "Nascondersi",
+  "summary": "Azione",
+  "text": "Con l'azione Nascondersi, cerchi di nasconderti. Per farlo, devi superare una prova di Destrezza (Furtività) con CD 15 mentre sei pesantemente oscurato o dietro copertura tre quarti o totale, e devi essere fuori dalla linea di vista di ogni nemico; se puoi vedere una creatura, puoi capire se lei può vedere te.\n\nSe la prova riesce, hai la condizione Invisibile finché resti nascosto. Annota il totale della tua prova: è la CD con cui una creatura può trovarti con una prova di Saggezza (Percezione).\n\nSmetti di essere nascosto subito dopo che accade una di queste cose: emetti un suono più forte di un sussurro, un nemico ti trova, effettui un tiro per colpire o lanci un incantesimo con una componente verbale."
+ },
+ "high-jump": {
+  "name": "Salto in alto",
+  "summary": "Regola",
+  "text": "Quando effettui un salto in alto, balzi in aria per un'altezza pari a 30 centimetri moltiplicati per 3 più il tuo modificatore di Forza (minimo 0 centimetri), se ti muovi di almeno 3 metri a piedi subito prima del salto. Quando effettui un salto in alto da fermo, puoi saltare solo metà di quella distanza. In entrambi i casi, ogni metro del salto costa un metro di movimento.\n\nDurante il salto puoi allungare le braccia sopra di te per metà della tua altezza. Quindi puoi raggiungere una distanza pari all'altezza del salto più una volta e mezza la tua altezza."
+ },
+ "hit-point-dice": {
+  "name": "Dadi vita",
+  "summary": "Regola",
+  "text": "I dadi vita (in inglese Hit Point Dice o Hit Dice) aiutano a determinare il massimo dei punti ferita di un personaggio giocante, come spiegato in «Creazione del personaggio». Anche la maggior parte dei mostri ha dadi vita. Una creatura può spendere dadi vita durante un riposo breve per recuperare punti ferita. *Vedi anche* «Riposo breve»."
+ },
+ "hit-points": {
+  "name": "Punti ferita",
+  "summary": "Regola",
+  "text": "I punti ferita (PF) misurano quanto è difficile uccidere o distruggere una creatura o un oggetto. I danni riducono i punti ferita, la guarigione li ripristina. Non puoi avere più punti ferita del tuo massimo dei punti ferita, e non puoi averne meno di 0. *Vedi anche* «Rompere oggetti» e «Come si gioca» («Danni e guarigione»)."
+ },
+ "hostile": {
+  "name": "Ostile",
+  "summary": "Atteggiamento",
+  "text": "Una creatura ostile ti vede con sfavore. Hai svantaggio alle prove di caratteristica per influenzare una creatura ostile. *Vedi anche* «Influenzare»."
+ },
+ "hover": {
+  "name": "Fluttuare",
+  "summary": "Regola",
+  "text": "Alcune creature possono fluttuare, come indicato nel loro blocco di statistiche, e alcuni incantesimi e altri effetti concedono la capacità di fluttuare. Fluttuare mentre voli ti impedisce di cadere in certe circostanze. *Vedi anche* «Volare»."
+ },
+ "illusions": {
+  "name": "Illusioni",
+  "summary": "Regola",
+  "text": "Incantesimi e altri effetti a volte creano illusioni magiche. Un effetto simile definisce cosa fa l'illusione e quali sensi o facoltà mentali inganna.\n\nSe un'illusione si manifesta nello spazio, è intangibile e priva di peso, eppure sembra influenzata dall'ambiente come se fosse reale, a meno che l'effetto che l'ha creata non specifichi altrimenti. Per esempio, l'illusione visiva di una creatura proietta ombre e riflessi, e il vento sembra agire sulla creatura illusoria. Allo stesso modo, un'illusione sonora fa eco in un luogo che rimbomba."
+ },
+ "immunity": {
+  "name": "Immunità",
+  "summary": "Regola",
+  "text": "Se hai immunità a un tipo di danno o a una condizione, non ne subisci in alcun modo gli effetti."
+ },
+ "improvised-weapons": {
+  "name": "Armi improvvisate",
+  "summary": "Regola",
+  "text": "Un'arma improvvisata è un oggetto impugnato come arma di fortuna, come un vetro rotto, la gamba di un tavolo o una padella. Anche un'arma semplice o da guerra conta come arma improvvisata se è impugnata in modo contrario al suo scopo; se usi un'arma a distanza per effettuare un attacco in mischia, o lanci un'arma da mischia che non ha la proprietà da lancio, l'arma conta come arma improvvisata. Un'arma improvvisata segue le regole seguenti.\n\n**Competenza.** Non aggiungere il tuo bonus di competenza ai tiri per colpire con un'arma improvvisata.\n\n**Danni.** Se colpisce, l'arma infligge [[1d4]] danni di un tipo che il GM ritiene adatto all'oggetto.\n\n**Gittata.** Se lanci l'arma, ha una gittata normale di 6 metri e una gittata lunga di 18 metri.\n\n**Armi equivalenti.** Se un'arma improvvisata somiglia a un'arma semplice o da guerra, il GM può stabilire che funziona come quell'arma e ne usa le regole. Per esempio, il GM potrebbe trattare la gamba di un tavolo come un randello."
+ },
+ "incapacitated": {
+  "name": "Incapacitato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Incapacitato, subisci gli effetti seguenti.\n\n**Inattivo.** Non puoi effettuare azioni, azioni bonus o reazioni.\n\n**Niente concentrazione.** La tua concentrazione si interrompe.\n\n**Senza parola.** Non puoi parlare.\n\n**Sorpreso.** Se sei incapacitato quando tiri l'iniziativa, hai svantaggio al tiro."
+ },
+ "indifferent": {
+  "name": "Indifferente",
+  "summary": "Atteggiamento",
+  "text": "Una creatura indifferente non desidera né aiutarti né ostacolarti. Indifferente è l'atteggiamento predefinito di un mostro. *Vedi anche* «Influenzare»."
+ },
+ "influence": {
+  "name": "Influenzare",
+  "summary": "Azione",
+  "text": "Con l'azione Influenzare, spingi un mostro a fare qualcosa. Descrivi o interpreta come comunichi con il mostro. Stai cercando di ingannarlo, intimidirlo, divertirlo o persuaderlo con garbo? Il GM stabilisce poi se, per via della tua interazione, il mostro è ben disposto, mal disposto o esitante; questa decisione stabilisce se serve una prova di caratteristica, come spiegato sotto.\n\n**Ben disposto.** Se la tua richiesta coincide con i desideri del mostro, non serve una prova di caratteristica: il mostro esaudisce la tua richiesta nel modo che preferisce.\n\n**Mal disposto.** Se la tua richiesta ripugna al mostro o va contro il suo allineamento, non serve una prova di caratteristica: non obbedisce.\n\n**Esitante.** Se spingi il mostro a fare qualcosa che esita a fare, devi effettuare una prova di caratteristica, influenzata dall'atteggiamento del mostro: indifferente, amichevole o ostile, ognuno dei quali è definito in questo glossario. La tabella Prove per influenzare suggerisce quale prova di caratteristica effettuare in base a come interagisci con il mostro. Il GM sceglie la prova, che ha una CD predefinita pari a 15 o al punteggio di Intelligenza del mostro, il valore più alto tra i due. Se la prova riesce, il mostro fa quanto richiesto. Se la prova fallisce, devi aspettare 24 ore (o una durata stabilita dal GM) prima di spingerlo di nuovo nello stesso modo.\n\n#### Prove per influenzare\n\n| Prova di caratteristica | Interazione |\n|---|---|\n| Carisma (Inganno) | Ingannare un mostro che ti capisce |\n| Carisma (Intimidire) | Intimidire un mostro |\n| Carisma (Intrattenere) | Divertire un mostro |\n| Carisma (Persuasione) | Persuadere un mostro che ti capisce |\n| Saggezza (Addestrare animali) | Convincere con dolcezza una bestia o una mostruosità |"
+ },
+ "initiative": {
+  "name": "Iniziativa",
+  "summary": "Regola",
+  "text": "L'iniziativa determina l'ordine dei turni durante il combattimento. Le regole di combattimento in «Come si gioca» spiegano come tirare l'iniziativa.\n\nA volte il GM può far usare ai combattenti il loro punteggio di iniziativa invece di tirare l'iniziativa. Il tuo punteggio di iniziativa è pari a 10 più il tuo modificatore di Destrezza. Se hai vantaggio ai tiri di iniziativa, aumenta il tuo punteggio di iniziativa di 5. Se hai svantaggio a quei tiri, diminuisci quel punteggio di 5. *Vedi anche* «Come si gioca» («Combattimento»)."
+ },
+ "invisible": {
+  "name": "Invisibile",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Invisibile, subisci gli effetti seguenti.\n\n**Sorpresa.** Se sei invisibile quando tiri l'iniziativa, hai vantaggio al tiro.\n\n**Celato.** Non subisci nessun effetto che richiede di vedere il bersaglio, a meno che chi ha creato l'effetto non riesca in qualche modo a vederti. Anche l'equipaggiamento che indossi o trasporti è celato.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno svantaggio, e i tuoi tiri per colpire hanno vantaggio. Se una creatura riesce in qualche modo a vederti, non ottieni questo beneficio contro di lei."
+ },
+ "jumping": {
+  "name": "Saltare",
+  "summary": "Regola",
+  "text": "Quando salti, effettui un salto in lungo (orizzontale) o un salto in alto (verticale). *Vedi anche* «Salto in lungo» e «Salto in alto»."
+ },
+ "knocking-out-a-creature": {
+  "name": "Mettere KO una creatura",
+  "summary": "Regola",
+  "text": "Quando ridurresti una creatura a 0 punti ferita con un attacco in mischia, puoi invece ridurla a 1 punto ferita. La creatura ha allora la condizione Privo di sensi e inizia un riposo breve.\n\nLa creatura resta priva di sensi finché non recupera punti ferita o finché qualcuno non usa un'azione per prestarle il primo soccorso, il che richiede una prova di Saggezza (Medicina) con CD 10 superata."
+ },
+ "lightly-obscured": {
+  "name": "Leggermente oscurato",
+  "summary": "Regola",
+  "text": "Hai svantaggio alle prove di Saggezza (Percezione) per vedere qualcosa in uno spazio leggermente oscurato. *Vedi anche* «Luce fioca» e «Come si gioca» («Esplorazione»)."
+ },
+ "line": {
+  "name": "Linea",
+  "summary": "Area d'effetto",
+  "text": "Una linea è un'area d'effetto che si estende da un punto di origine in un percorso rettilineo per tutta la sua lunghezza e copre un'area definita dalla sua larghezza. L'effetto che crea una linea ne specifica lunghezza e larghezza.\n\nIl punto di origine di una linea non fa parte dell'area d'effetto, a meno che chi la crea non decida altrimenti."
+ },
+ "long-jump": {
+  "name": "Salto in lungo",
+  "summary": "Regola",
+  "text": "Quando effettui un salto in lungo, balzi in orizzontale fino a 30 centimetri per ogni punto del tuo punteggio di Forza, se ti muovi di almeno 3 metri subito prima del salto. Quando effettui un salto in lungo da fermo, puoi saltare solo metà di quella distanza. In entrambi i casi, ogni metro che salti costa un metro di movimento.\n\nSe atterri in terreno difficile, devi superare una prova di Destrezza (Acrobazia) con CD 10, altrimenti hai la condizione Prono.\n\nQuesta regola del salto in lungo presume che l'altezza del salto non conti, come nel salto di un torrente o di un crepaccio. A discrezione del GM, devi superare una prova di Forza (Atletica) con CD 10 per superare un ostacolo basso (non più alto di un quarto della distanza del salto), come una siepe o un muretto. Altrimenti, urti l'ostacolo."
+ },
+ "long-rest": {
+  "name": "Riposo lungo",
+  "summary": "Regola",
+  "text": "Un riposo lungo è un periodo prolungato di inattività, di almeno 8 ore, a disposizione di qualsiasi creatura. Durante un riposo lungo dormi per almeno 6 ore e svolgi non più di 2 ore di attività leggere, come leggere, parlare, mangiare o fare la guardia.\n\nMentre dormi, hai la condizione Privo di sensi. Dopo aver completato un riposo lungo, devi aspettare almeno 16 ore prima di iniziarne un altro.\n\n**Benefici del riposo.** Per iniziare un riposo lungo devi avere almeno 1 punto ferita. Quando completi il riposo, ottieni i benefici seguenti:\n\n**Recuperi tutti i PF.** Recuperi tutti i punti ferita persi e tutti i dadi vita spesi. Se il tuo massimo dei punti ferita era stato ridotto, torna normale.\n\n**Punteggi di caratteristica ripristinati.** Se uno dei tuoi punteggi di caratteristica era stato ridotto, torna normale.\n\n**Indebolimento ridotto.** Se hai la condizione Indebolimento, il suo livello diminuisce di 1.\n\n**Privilegi speciali.** Alcuni privilegi si ricaricano con un riposo lungo. Se hai un privilegio simile, si ricarica nel modo indicato nella sua descrizione.\n\n**Interrompere il riposo.** Un riposo lungo è interrotto da queste cose:\n\n- Tirare l'iniziativa\n\n- Lanciare un incantesimo che non sia un trucchetto\n\n- Subire danni\n\n- 1 ora di cammino o di altro sforzo fisico. Se hai riposato almeno 1 ora prima dell'interruzione, ottieni i benefici di un riposo breve. *Vedi anche* «Riposo breve».\n\nPuoi riprendere un riposo lungo subito dopo un'interruzione. Se lo fai, il riposo richiede 1 ora in più per ogni interruzione per essere completato."
+ },
+ "magic": {
+  "name": "Magia",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Magia, lanci un incantesimo che ha un tempo di lancio di un'azione, oppure usi un privilegio o un oggetto magico che richiede un'azione Magia per essere attivato.\n\nSe lanci un incantesimo che ha un tempo di lancio di 1 minuto o più, devi effettuare l'azione Magia in ogni turno del lancio, e nel frattempo devi mantenere la concentrazione. Se la tua concentrazione si interrompe, l'incantesimo fallisce, ma non spendi lo slot incantesimo. *Vedi anche* «Concentrazione»."
+ },
+ "magical-effect": {
+  "name": "Effetto magico",
+  "summary": "Regola",
+  "text": "Un effetto è magico se è creato da un incantesimo, da un oggetto magico o da un fenomeno che una regola definisce magico."
+ },
+ "malnutrition": {
+  "name": "Malnutrizione",
+  "summary": "Pericolo",
+  "text": "Una creatura ha bisogno ogni giorno di una quantità di cibo che dipende dalla sua taglia, come mostra la tabella Fabbisogno di cibo giornaliero. Una creatura che mangia ma consuma meno della metà del cibo necessario per un giorno deve superare un tiro salvezza su Costituzione con CD 10, altrimenti ottiene 1 livello di Indebolimento alla fine della giornata. Una creatura che non mangia nulla per 5 giorni ottiene automaticamente 1 livello di Indebolimento alla fine del quinto giorno, più un altro livello alla fine di ogni giorno successivo senza cibo.\n\nL'Indebolimento causato dalla malnutrizione non può essere rimosso finché la creatura non mangia tutto il cibo necessario per un giorno. *Vedi anche* «Indebolimento».\n\n#### Fabbisogno di cibo giornaliero\n\n| Taglia | Cibo | Taglia | Cibo |\n|---|---|---|---|\n| Minuscola | 125 grammi | Grande | 2 kg |\n| Piccola | 0,5 kg | Enorme | 8 kg |\n| Media | 0,5 kg | Mastodontica | 32 kg |"
+ },
+ "monster": {
+  "name": "Mostro",
+  "summary": "Regola",
+  "text": "Un mostro è una creatura controllata dal GM, anche se la creatura è benevola. *Vedi anche* «Creatura» e «PNG»."
+ },
+ "nonplayer-character": {
+  "name": "Personaggio non giocante",
+  "summary": "Regola",
+  "text": "Un personaggio non giocante (PNG) è un mostro che ha un nome proprio e una personalità distinta. *Vedi anche* «Mostro»."
+ },
+ "object": {
+  "name": "Oggetto",
+  "summary": "Regola",
+  "text": "Un oggetto è una cosa inanimata e distinta. Le cose composte, come gli edifici, comprendono più di un oggetto. *Vedi anche* «Rompere oggetti»."
+ },
+ "occupied-space": {
+  "name": "Spazio occupato",
+  "summary": "Regola",
+  "text": "Uno spazio è occupato se contiene una creatura o se è completamente riempito di oggetti."
+ },
+ "opportunity-attacks": {
+  "name": "Attacchi di opportunità",
+  "summary": "Regola",
+  "text": "Puoi effettuare un attacco di opportunità quando una creatura che puoi vedere esce dalla tua portata usando la sua azione, la sua azione bonus, la sua reazione o una delle sue velocità. Per effettuare l'attacco di opportunità, usa una reazione per effettuare un attacco in mischia con un'arma o un colpo senz'armi contro la creatura che lo ha provocato. L'attacco avviene subito prima che la creatura esca dalla tua portata. *Vedi anche* «Come si gioca» («Combattimento»)."
+ },
+ "paralyzed": {
+  "name": "Paralizzato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Paralizzato, subisci gli effetti seguenti.\n\n**Incapacitato.** Hai la condizione Incapacitato.\n\n**Velocità 0.** La tua velocità è 0 e non può aumentare.\n\n**Tiri salvezza influenzati.** Fallisci automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio.\n\n**Colpi critici automatici.** Ogni tiro per colpire che ti colpisce è un colpo critico se l'attaccante si trova entro 1,5 metri da te."
+ },
+ "passive-perception": {
+  "name": "Percezione passiva",
+  "summary": "Regola",
+  "text": "La Percezione passiva è un punteggio che riflette quanto una creatura è consapevole, in generale, di ciò che la circonda. Il GM usa questo punteggio per stabilire se una creatura nota qualcosa senza effettuare consapevolmente una prova di Saggezza (Percezione).\n\nLa Percezione passiva di una creatura è pari a 10 più il bonus della creatura alle prove di Saggezza (Percezione). Se la creatura ha vantaggio a queste prove, aumenta il punteggio di 5. Se ha svantaggio, diminuisci il punteggio di 5. Per esempio, un personaggio di livello 1 con Saggezza 15 e competenza in Percezione ha una Percezione passiva di 14 (10 + 2 + 2). Se quel personaggio ha vantaggio alle prove di Saggezza (Percezione), il punteggio diventa 19."
+ },
+ "per-day": {
+  "name": "Al giorno",
+  "summary": "Regola",
+  "text": "Se una regola dice che puoi usare qualcosa un certo numero di volte al giorno, significa che, una volta esauriti gli usi, devi completare un riposo lungo per usarla di nuovo."
+ },
+ "petrified": {
+  "name": "Pietrificato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Pietrificato, subisci gli effetti seguenti.\n\n**Trasformato in materia inanimata.** Vieni trasformato, insieme a ogni oggetto non magico che indossi e trasporti, in una sostanza solida e inanimata (di solito pietra). Il tuo peso aumenta di dieci volte e smetti di invecchiare.\n\n**Incapacitato.** Hai la condizione Incapacitato.\n\n**Velocità 0.** La tua velocità è 0 e non può aumentare.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio.\n\n**Tiri salvezza influenzati.** Fallisci automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Resisti ai danni.** Hai resistenza a tutti i danni.\n\n**Immunità al veleno.** Hai immunità alla condizione Avvelenato."
+ },
+ "player-character": {
+  "name": "Personaggio giocante",
+  "summary": "Regola",
+  "text": "Un personaggio giocante è un personaggio controllato da un giocatore. *Vedi anche* «Creazione del personaggio»."
+ },
+ "poisoned": {
+  "name": "Avvelenato",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Avvelenato, subisci l'effetto seguente.\n\n**Prove di caratteristica e attacchi influenzati.** Hai svantaggio ai tiri per colpire e alle prove di caratteristica."
+ },
+ "possession": {
+  "name": "Possessione",
+  "summary": "Regola",
+  "text": "Alcuni effetti fanno sì che una creatura sia posseduta da un'altra creatura o entità. Un effetto di possessione definisce come funziona la possessione. La possessione può essere impedita dall'incantesimo [[@spells/protection-from-evil-and-good|Protezione dal bene e dal male]] e terminata dall'incantesimo [[@spells/dispel-evil-and-good|Dissolvi il bene e il male]]."
+ },
+ "proficiency": {
+  "name": "Competenza",
+  "summary": "Regola",
+  "text": "Se hai competenza in qualcosa, puoi aggiungere il tuo bonus di competenza a ogni prova del d20 che effettui usando quella cosa. Una creatura può avere competenza in un'abilità o in un tiro salvezza, o in un'arma o uno strumento. *Vedi anche* «Come si gioca» («Competenza»)."
+ },
+ "prone": {
+  "name": "Prono",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Prono, subisci gli effetti seguenti.\n\n**Movimento limitato.** Le tue uniche possibilità di movimento sono strisciare o spendere una quantità di movimento pari a metà della tua velocità (arrotondata per difetto) per rialzarti, ponendo così fine alla condizione. Se la tua velocità è 0, non puoi rialzarti.\n\n**Attacchi influenzati.** Hai svantaggio ai tiri per colpire. Un tiro per colpire contro di te ha vantaggio se l'attaccante si trova entro 1,5 metri da te. Altrimenti, quel tiro per colpire ha svantaggio."
+ },
+ "reach": {
+  "name": "Portata",
+  "summary": "Regola",
+  "text": "Una creatura ha una portata di 1,5 metri, a meno che una regola non dica altrimenti."
+ },
+ "reaction": {
+  "name": "Reazione",
+  "summary": "Regola",
+  "text": "Una reazione è un'azione speciale effettuata in risposta a un innesco definito nella sua descrizione. Puoi effettuare una reazione nel turno di un'altra creatura e, se la effettui nel tuo turno, puoi farlo anche se effettui anche un'azione, un'azione bonus o entrambe. Dopo aver effettuato una reazione, non puoi effettuarne un'altra fino all'inizio del tuo turno successivo. L'attacco di opportunità è una reazione a disposizione di tutte le creature. *Vedi anche* «Attacchi di opportunità» e «Come si gioca» («Azioni»)."
+ },
+ "ready": {
+  "name": "Preparare",
+  "summary": "Azione",
+  "text": "Effettui l'azione Preparare per attendere una certa circostanza prima di agire. Per farlo, effettui questa azione nel tuo turno, e questo ti permette di agire con una reazione prima dell'inizio del tuo turno successivo.\n\nPer prima cosa, decidi quale circostanza percepibile farà scattare la tua reazione. Poi scegli l'azione che effettuerai in risposta a quell'innesco, oppure scegli di muoverti fino alla tua velocità in risposta. Per esempio: «Se il cultista mette piede sulla botola, tiro la leva che la apre» e «Se lo zombi mi si avvicina, mi allontano».\n\nQuando l'innesco avviene, puoi effettuare la tua reazione subito dopo che l'innesco si è concluso, oppure ignorarlo.\n\nQuando prepari un incantesimo, lo lanci normalmente (spendendo le risorse usate per lanciarlo) ma ne trattieni l'energia, che liberi con la tua reazione quando avviene l'innesco. Per essere preparato, un incantesimo deve avere un tempo di lancio di un'azione, e trattenerne la magia richiede concentrazione, che puoi mantenere fino all'inizio del tuo turno successivo. Se la tua concentrazione si interrompe, l'incantesimo si dissolve senza effetto."
+ },
+ "resistance": {
+  "name": "Resistenza",
+  "summary": "Regola",
+  "text": "Se hai resistenza a un tipo di danno, i danni di quel tipo che subisci sono dimezzati (arrotondando per difetto). La resistenza si applica una sola volta a ogni istanza di danno. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "restrained": {
+  "name": "Trattenuto",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Trattenuto, subisci gli effetti seguenti.\n\n**Velocità 0.** La tua velocità è 0 e non può aumentare.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio, e i tuoi tiri per colpire hanno svantaggio.\n\n**Tiri salvezza influenzati.** Hai svantaggio ai tiri salvezza su Destrezza."
+ },
+ "ritual": {
+  "name": "Rituale",
+  "summary": "Regola",
+  "text": "Se hai preparato un incantesimo che ha l'indicazione Rituale, puoi lanciarlo come rituale. La versione rituale di un incantesimo richiede 10 minuti in più del normale per essere lanciata. Inoltre non spende uno slot incantesimo, il che significa che la versione rituale di un incantesimo non può essere lanciata a un livello superiore. *Vedi anche* «Incantesimi»."
+ },
+ "round-down": {
+  "name": "Arrotondare per difetto",
+  "summary": "Regola",
+  "text": "Ogni volta che dividi o moltiplichi un numero nel gioco, arrotonda per difetto se ottieni una frazione, anche se la frazione è pari o superiore a un mezzo. Alcune regole fanno eccezione e ti dicono di arrotondare per eccesso."
+ },
+ "save": {
+  "name": "TS",
+  "summary": "Regola",
+  "text": "TS è un altro nome del tiro salvezza. *Vedi anche* «Tiro salvezza»."
+ },
+ "saving-throw": {
+  "name": "Tiro salvezza",
+  "summary": "Regola",
+  "text": "Un tiro salvezza (detto anche TS) rappresenta il tentativo di evitare o resistere a una minaccia. Di solito effettui un tiro salvezza solo quando una regola lo richiede, ma puoi decidere di fallirlo senza tirare. Il risultato di un tiro salvezza è descritto nell'effetto che lo ha richiesto. Se un bersaglio è costretto a effettuare un tiro salvezza e non ha il punteggio di caratteristica richiesto, lo fallisce automaticamente. *Vedi anche* «Come si gioca» («Prove del d20»)."
+ },
+ "search": {
+  "name": "Cercare",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Cercare, effettui una prova di Saggezza per notare qualcosa che non è evidente. La tabella Cercare suggerisce quali abilità sono adatte quando effettui questa azione, a seconda di cosa cerchi di individuare.\n\n#### Cercare\n\n| Abilità | Cosa individuare |\n|---|---|\n| Intuizione | Lo stato d'animo di una creatura |\n| Medicina | Il malanno di una creatura o la causa della sua morte |\n| Percezione | Una creatura o un oggetto nascosto |\n| Sopravvivenza | Tracce o cibo |"
+ },
+ "shape-shifting": {
+  "name": "Mutare forma",
+  "summary": "Regola",
+  "text": "Se un effetto, come Forma selvatica o l'incantesimo [[@spells/polymorph|Metamorfosi]], ti permette di mutare forma, la sua descrizione specifica cosa ti succede. Salvo indicazione contraria in quella descrizione, gli effetti in corso su di te (condizioni, incantesimi, maledizioni e simili) passano da una forma all'altra. Torni alla tua vera forma se muori."
+ },
+ "short-rest": {
+  "name": "Riposo breve",
+  "summary": "Regola",
+  "text": "Un riposo breve è un periodo di inattività di 1 ora, durante il quale una creatura non fa nulla di più faticoso che leggere, parlare, mangiare o fare la guardia. Per iniziare un riposo breve devi avere almeno 1 punto ferita.\n\n**Benefici del riposo.** Quando completi il riposo, ottieni i benefici seguenti:\n\n**Spendere dadi vita.** Puoi spendere uno o più dei tuoi dadi vita per recuperare punti ferita. Per ogni dado vita speso in questo modo, tira il dado e aggiungi il tuo modificatore di Costituzione. Recuperi punti ferita pari al totale (minimo 1 punto ferita). Dopo ogni tiro puoi decidere di spendere un altro dado vita.\n\n**Privilegi speciali.** Alcuni privilegi si ricaricano con un riposo breve. Se hai un privilegio simile, si ricarica nel modo indicato nella sua descrizione.\n\n**Interrompere il riposo.** Un riposo breve è interrotto da queste cose:\n\n- Tirare l'iniziativa\n\n- Lanciare un incantesimo che non sia un trucchetto\n\n- Subire danni. Un riposo breve interrotto non concede benefici."
+ },
+ "simultaneous-effects": {
+  "name": "Effetti simultanei",
+  "summary": "Regola",
+  "text": "Se due o più cose accadono nello stesso momento durante un turno, la persona al tavolo di gioco (giocatore o GM) a cui appartiene il turno decide in che ordine accadono. Per esempio, se due effetti si verificano all'inizio del turno di un personaggio giocante, il giocatore decide quale effetto avviene per primo."
+ },
+ "size": {
+  "name": "Taglia",
+  "summary": "Regola",
+  "text": "Una creatura o un oggetto appartiene a una categoria di taglia: Minuscola, Piccola, Media, Grande, Enorme o Mastodontica. La taglia di una creatura determina quanto spazio occupa in combattimento. La taglia di un oggetto influisce sui suoi punti ferita. *Vedi anche* «Rompere oggetti» e «Come si gioca» («Combattimento»)."
+ },
+ "skill": {
+  "name": "Abilità",
+  "summary": "Regola",
+  "text": "Un'abilità è un campo di specializzazione associato a una prova di caratteristica. Se hai competenza in un'abilità, puoi aggiungere il tuo bonus di competenza quando effettui una prova di caratteristica associata a quell'abilità. *Vedi anche* «Come si gioca» («Competenza»)."
+ },
+ "speed": {
+  "name": "Velocità",
+  "summary": "Regola",
+  "text": "Una creatura ha una velocità, cioè la distanza in metri che la creatura può percorrere quando si muove nel suo turno. *Vedi anche* «Scalare», «Strisciare», «Volare», «Saltare», «Nuotare» e «Come si gioca» («Combattimento»).\n\n**Velocità speciali.** Alcune creature hanno velocità speciali, come una velocità di scavo, di scalata, di volo o di nuoto, ognuna delle quali è definita in questo glossario. Se hai più di una velocità, scegli quale usare quando ti muovi; puoi passare da una velocità all'altra durante il movimento. Ogni volta che cambi, sottrai dalla nuova velocità la distanza già percorsa. Il risultato determina quanto puoi ancora muoverti. Se il risultato è 0 o meno, non puoi usare la nuova velocità durante il movimento in corso. Per esempio, se hai una velocità di 9 metri e una velocità di volo di 12 metri, puoi volare per 3 metri, camminare per 3 metri e poi balzare in aria per volare per altri 6 metri.\n\n**Modifiche alle tue velocità.** Se un effetto aumenta o diminuisce la tua velocità per un certo tempo, ogni tua velocità speciale aumenta o diminuisce della stessa quantità per la stessa durata. Per esempio, se la tua velocità è ridotta a 0 e hai una velocità di scalata, anche la tua velocità di scalata è ridotta a 0. Allo stesso modo, se la tua velocità è dimezzata e hai una velocità di volo, anche la tua velocità di volo è dimezzata."
+ },
+ "spell": {
+  "name": "Incantesimo",
+  "summary": "Regola",
+  "text": "Un incantesimo è un effetto magico che ha le caratteristiche descritte in «Incantesimi»."
+ },
+ "spell-attack": {
+  "name": "Attacco con incantesimo",
+  "summary": "Regola",
+  "text": "Un attacco con incantesimo è un tiro per colpire effettuato come parte di un incantesimo o di un altro effetto magico. *Vedi anche* «Incantesimi» («Lanciare incantesimi»)."
+ },
+ "spellcasting-focus": {
+  "name": "Focus da incantatore",
+  "summary": "Regola",
+  "text": "Un focus da incantatore è un oggetto che certe creature possono usare al posto delle componenti materiali di un incantesimo, se quei materiali non sono consumati dall'incantesimo e non hanno un costo indicato. Alcune classi permettono ai loro membri di usare certi tipi di focus da incantatore. *Vedi anche* «Incantesimi» («Lanciare incantesimi»)."
+ },
+ "sphere": {
+  "name": "Sfera",
+  "summary": "Area d'effetto",
+  "text": "Una sfera è un'area d'effetto che si estende in linee rette da un punto di origine verso l'esterno, in tutte le direzioni. L'effetto che crea una sfera ne specifica l'estensione come raggio della sfera.\n\nIl punto di origine di una sfera fa parte dell'area d'effetto della sfera."
+ },
+ "stable": {
+  "name": "Stabile",
+  "summary": "Regola",
+  "text": "Una creatura è stabile se ha 0 punti ferita ma non deve effettuare tiri salvezza contro la morte. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "stat-block": {
+  "name": "Blocco di statistiche",
+  "summary": "Regola",
+  "text": "Un blocco di statistiche contiene le statistiche di gioco di un mostro. Ogni blocco di statistiche comprende le informazioni seguenti, presentate dopo il nome del mostro.\n\n**Taglia.** Un mostro è Minuscolo, Piccolo, Medio, Grande, Enorme o Mastodontico. *Vedi anche* «Taglia».\n\n**Tipo di creatura.** Questa voce indica la famiglia di esseri a cui appartiene il mostro, insieme alle eventuali etichette descrittive. *Vedi anche* «Tipo di creatura».\n\n**Allineamento.** Per il mostro è suggerito un allineamento; il suo allineamento effettivo lo stabilisce il GM. *Vedi anche* «Allineamento».\n\n**CA, Iniziativa e PF.** Queste voci indicano Classe Armatura, iniziativa e punti ferita del mostro, descritti in «Come si gioca». Tra parentesi dopo i punti ferita sono indicati i dadi vita del mostro, insieme al contributo della sua Costituzione ai punti ferita, se c'è. Dopo il modificatore di iniziativa c'è un punteggio di iniziativa. Alcune creature create dalla magia non hanno informazioni su dadi vita e iniziativa.\n\n**Velocità.** Qui è indicata la velocità del mostro, insieme alle eventuali velocità speciali. *Vedi anche* «Velocità di scavo», «Velocità di scalata», «Velocità di volo» e «Velocità di nuoto».\n\n**Punteggi di caratteristica.** Una tabella riporta i punteggi di caratteristica del mostro, i modificatori e i modificatori ai tiri salvezza, tutti descritti in «Come si gioca».\n\n**Abilità.** Questa voce elenca le competenze del mostro nelle abilità, se ne ha. *Vedi anche* «Come si gioca» («Competenza»).\n\n**Resistenze e vulnerabilità.** Queste voci elencano le resistenze e le vulnerabilità del mostro, se ne ha. *Vedi anche* «Resistenza» e «Vulnerabilità».\n\n**Immunità.** Questa sezione elenca le immunità del mostro a danni e condizioni, se ne ha. *Vedi anche* «Immunità».\n\n**Equipaggiamento.** Se il mostro ha equipaggiamento che può essere ceduto o recuperato, è elencato in questa voce.\n\n**Sensi.** Questa voce elenca i sensi speciali del mostro, come la scurovisione, e la sua Percezione passiva. *Vedi anche* «Percezione passiva».\n\n**Linguaggi.** Questa voce elenca i linguaggi che il mostro conosce.\n\n**GS.** Il Grado di Sfida riassume la minaccia rappresentata da un mostro ed è descritto in «Mostri». Seguono i punti esperienza che i personaggi ricevono per sconfiggere il mostro e il suo bonus di competenza. Alcune creature create dalla magia non hanno GS. *Vedi anche* «Grado di Sfida» e «Punti esperienza».\n\n**Tratti.** I tratti del mostro, se ne ha, sono privilegi sempre attivi o attivi in certe situazioni.\n\n**Azioni.** Il mostro può effettuare queste azioni in aggiunta a quelle descritte in questo glossario. *Vedi anche* «Come si gioca» («Azioni»).\n\n**Azioni bonus.** Se il mostro ha opzioni di azione bonus, sono elencate in questa sezione.\n\n**Reazioni.** Se il mostro può effettuare reazioni speciali, sono elencate in questa sezione.\n\n**Notazione degli attacchi.** La voce di un attacco del mostro indica per prima cosa se l'attacco è in mischia o a distanza, poi fornisce il bonus del tiro per colpire, la portata o la gittata, e cosa accade se colpisce. Un attacco è contro un solo bersaglio, a meno che la sua voce non dica altrimenti.\n\n**Notazione degli effetti con tiro salvezza.** Se un effetto richiede un tiro salvezza, la voce dell'effetto indica per prima cosa il tipo di tiro salvezza richiesto, poi fornisce la CD, quali creature devono effettuarlo, e cosa accade se il tiro salvezza fallisce o riesce.\n\n**Notazione dei danni.** Un blocco di statistiche di solito fornisce sia un numero fisso sia un'espressione di dadi per ogni istanza di danno. Per esempio, un attacco potrebbe infliggere 4 ([[1d4+2|1d4 + 2]]) danni se colpisce. Il GM stabilisce se usare il numero fisso o l'espressione di dadi tra parentesi; non si usano entrambi."
+ },
+ "study": {
+  "name": "Studiare",
+  "summary": "Azione",
+  "text": "Quando effettui l'azione Studiare, effettui una prova di Intelligenza per esaminare i tuoi ricordi, un libro, un indizio o un'altra fonte di conoscenza e richiamare alla mente un'informazione importante al riguardo.\n\nLa tabella Campi di conoscenza suggerisce quali abilità sono adatte ai vari campi di conoscenza.\n\n#### Campi di conoscenza\n\n| Abilità | Campi |\n|---|---|\n| Arcano | Incantesimi, oggetti magici, simboli occulti, tradizioni magiche, piani di esistenza e certe creature (aberrazioni, costrutti, elementali, folletti e mostruosità) |\n| Storia | Eventi e personaggi storici, civiltà antiche, guerre e certe creature (giganti e umanoidi) |\n| Indagare | Trappole, cifrari, indovinelli e congegni |\n| Natura | Territorio, flora, clima e certe creature (bestie, draghi, melme e vegetali) |\n| Religione | Divinità, gerarchie e riti religiosi, simboli sacri, culti e certe creature (celestiali, immondi e non morti) |"
+ },
+ "stunned": {
+  "name": "Stordito",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Stordito, subisci gli effetti seguenti.\n\n**Incapacitato.** Hai la condizione Incapacitato.\n\n**Tiri salvezza influenzati.** Fallisci automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio."
+ },
+ "suffocation": {
+  "name": "Soffocamento",
+  "summary": "Pericolo",
+  "text": "Una creatura può trattenere il respiro per un numero di minuti pari a 1 più il suo modificatore di Costituzione (minimo 30 secondi) prima di iniziare a soffocare. Quando una creatura resta senza fiato o sta soffocando, ottiene 1 livello di Indebolimento alla fine di ogni suo turno. Quando una creatura può di nuovo respirare, rimuove tutti i livelli di Indebolimento ottenuti per il soffocamento."
+ },
+ "surprise": {
+  "name": "Sorpresa",
+  "summary": "Regola",
+  "text": "Se una creatura è colta alla sprovvista dall'inizio del combattimento, è sorpresa, e questo le dà svantaggio al tiro di iniziativa. *Vedi anche* «Come si gioca» («Combattimento»)."
+ },
+ "swim-speed": {
+  "name": "Velocità di nuoto",
+  "summary": "Regola",
+  "text": "Una velocità di nuoto si può usare per nuotare senza spendere il movimento extra che di solito richiede nuotare. *Vedi anche* «Nuotare» e «Velocità»."
+ },
+ "swimming": {
+  "name": "Nuotare",
+  "summary": "Regola",
+  "text": "Mentre nuoti, ogni metro di movimento costa 1 metro extra (2 metri extra in terreno difficile). Ignori questo costo extra se hai una velocità di nuoto e la usi per nuotare. A discrezione del GM, muoversi per qualsiasi distanza in acque agitate può richiedere una prova di Forza (Atletica) con CD 15 superata."
+ },
+ "target": {
+  "name": "Bersaglio",
+  "summary": "Regola",
+  "text": "Un bersaglio è la creatura o l'oggetto preso di mira da un tiro per colpire, costretto da un effetto a effettuare un tiro salvezza, o scelto per ricevere gli effetti di un incantesimo o di un altro fenomeno."
+ },
+ "telepathy": {
+  "name": "Telepatia",
+  "summary": "Regola",
+  "text": "La telepatia è una capacità magica che permette a una creatura di comunicare mentalmente con un'altra creatura entro un certo raggio. Salvo indicazione contraria di una regola, la creatura contattata non ha bisogno di condividere un linguaggio con il telepate per capire questa comunicazione, ma deve essere in grado di capire almeno un linguaggio o essere a sua volta telepatica.\n\nUn telepate non ha bisogno di vedere la creatura contattata, e può iniziare o terminare il contatto telepatico in qualsiasi momento (non richiede un'azione). Il contatto telepatico non può essere avviato, e si interrompe subito, se il telepate o l'altra creatura ha la condizione Incapacitato. Il contatto telepatico si interrompe anche se la creatura contattata non è più entro il raggio della telepatia o se il telepate contatta un'altra creatura entro il raggio.\n\nUna creatura senza telepatia può ricevere messaggi telepatici ma non può avviare una conversazione telepatica. Una volta iniziata una conversazione telepatica, chi non è telepate può comunicare mentalmente con il telepate finché il collegamento telepatico non termina."
+ },
+ "teleportation": {
+  "name": "Teletrasporto",
+  "summary": "Regola",
+  "text": "Il teletrasporto è un tipo speciale di trasporto magico. Se ti teletrasporti, scompari e ricompari altrove all'istante, senza attraversare lo spazio intermedio. Questo trasporto non spende movimento, a meno che una regola non dica altrimenti, e il teletrasporto non provoca mai attacchi di opportunità.\n\nQuando ti teletrasporti, tutto l'equipaggiamento che indossi e trasporti si teletrasporta con te. Se stai toccando un'altra creatura quando ti teletrasporti, quella creatura non si teletrasporta con te, a meno che l'effetto di teletrasporto non dica altrimenti.\n\nSe lo spazio di destinazione del teletrasporto è occupato da un'altra creatura o bloccato da un ostacolo solido, compari invece nello spazio libero più vicino a tua scelta.\n\nLa descrizione di un effetto di teletrasporto ti dice se devi vedere la destinazione del teletrasporto."
+ },
+ "temporary-hit-points": {
+  "name": "Punti ferita temporanei",
+  "summary": "Regola",
+  "text": "I punti ferita temporanei sono concessi da certi effetti e fanno da cuscinetto contro la perdita dei punti ferita veri e propri. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "tremorsense": {
+  "name": "Percezione tellurica",
+  "summary": "Regola",
+  "text": "Una creatura con percezione tellurica può individuare con precisione la posizione di creature e oggetti in movimento entro un certo raggio, purché la creatura con percezione tellurica e ciò che individua siano entrambi a contatto con la stessa superficie (come il terreno, una parete o un soffitto) o con lo stesso liquido.\n\nLa percezione tellurica non può individuare creature od oggetti in aria, e non conta come una forma di vista."
+ },
+ "truesight": {
+  "name": "Vista pura",
+  "summary": "Regola",
+  "text": "Se hai vista pura, la tua vista è potenziata entro un certo raggio. Entro quel raggio, la tua vista penetra quanto segue:\n\n**Oscurità.** Puoi vedere nell'oscurità normale e magica.\n\n**Invisibilità.** Vedi le creature e gli oggetti che hanno la condizione Invisibile.\n\n**Illusioni visive.** Le illusioni visive ti appaiono trasparenti, e superi automaticamente i tiri salvezza contro di esse.\n\n**Trasformazioni.** Riconosci la vera forma di ogni creatura od oggetto che vedi e che è stato trasformato dalla magia.\n\n**Piano Etereo.** Vedi nel Piano Etereo."
+ },
+ "unarmed-strike": {
+  "name": "Colpo senz'armi",
+  "summary": "Regola",
+  "text": "Invece di usare un'arma per effettuare un attacco in mischia, puoi usare un pugno, un calcio, una testata o un colpo violento simile. In termini di gioco, questo è un colpo senz'armi: un attacco in mischia in cui usi il tuo corpo per danneggiare, afferrare o spingere un bersaglio entro 1,5 metri da te.\n\nOgni volta che usi il tuo colpo senz'armi, scegli una delle opzioni seguenti per il suo effetto.\n\n**Danni.** Effettui un tiro per colpire contro il bersaglio. Il tuo bonus al tiro è pari al tuo modificatore di Forza più il tuo bonus di competenza. Se colpisci, il bersaglio subisce danni contundenti pari a 1 più il tuo modificatore di Forza.\n\n**Afferrare.** Il bersaglio deve superare un tiro salvezza su Forza o Destrezza (sceglie lui quale), altrimenti ha la condizione Afferrato. La CD del tiro salvezza e di ogni tentativo di fuga è pari a 8 più il tuo modificatore di Forza e il tuo bonus di competenza. Questa presa è possibile solo se il bersaglio non è più grande di te di più di una taglia e se hai una mano libera per afferrarlo. *Vedi anche* «Lottare».\n\n**Spingere.** Il bersaglio deve superare un tiro salvezza su Forza o Destrezza (sceglie lui quale), altrimenti lo spingi di 1,5 metri lontano da te oppure gli dai la condizione Prono. La CD del tiro salvezza è pari a 8 più il tuo modificatore di Forza e il tuo bonus di competenza. Questa spinta è possibile solo se il bersaglio non è più grande di te di più di una taglia."
+ },
+ "unconscious": {
+  "name": "Privo di sensi",
+  "summary": "Condizione",
+  "text": "Finché hai la condizione Privo di sensi, subisci gli effetti seguenti.\n\n**Inerte.** Hai le condizioni Incapacitato e Prono, e lasci cadere ciò che tieni in mano. Quando questa condizione termina, resti Prono.\n\n**Velocità 0.** La tua velocità è 0 e non può aumentare.\n\n**Attacchi influenzati.** I tiri per colpire contro di te hanno vantaggio.\n\n**Tiri salvezza influenzati.** Fallisci automaticamente i tiri salvezza su Forza e Destrezza.\n\n**Colpi critici automatici.** Ogni tiro per colpire che ti colpisce è un colpo critico se l'attaccante si trova entro 1,5 metri da te.\n\n**Inconsapevole.** Non sei consapevole di ciò che ti circonda."
+ },
+ "unoccupied-space": {
+  "name": "Spazio libero",
+  "summary": "Regola",
+  "text": "Uno spazio è libero se non contiene creature e non è completamente riempito di oggetti."
+ },
+ "utilize": {
+  "name": "Usare",
+  "summary": "Azione",
+  "text": "Di solito interagisci con un oggetto mentre fai qualcos'altro, per esempio quando estrai una spada come parte dell'azione Attacco. Quando un oggetto richiede un'azione per essere usato, effettui l'azione Usare."
+ },
+ "vulnerability": {
+  "name": "Vulnerabilità",
+  "summary": "Regola",
+  "text": "Se hai vulnerabilità a un tipo di danno, i danni di quel tipo che subisci sono raddoppiati. La vulnerabilità si applica una sola volta a ogni istanza di danno. *Vedi anche* «Come si gioca» («Danni e guarigione»)."
+ },
+ "weapon": {
+  "name": "Arma",
+  "summary": "Regola",
+  "text": "Un'arma è un oggetto che appartiene alla categoria delle armi semplici o da guerra. *Vedi anche* «Equipaggiamento» («Armi»)."
+ },
+ "weapon-attack": {
+  "name": "Attacco con un'arma",
+  "summary": "Regola",
+  "text": "Un attacco con un'arma è un tiro per colpire effettuato con un'arma. *Vedi anche* «Arma»."
+ }
+}

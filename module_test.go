@@ -318,6 +318,11 @@ func TestCompendium(t *testing.T) {
 	if res, _ := m.Search("spells", "palla di fu", "", "it"); len(res) == 0 || res[0].ID != "fireball" {
 		t.Fatalf("ricerca in italiano: %+v", res)
 	}
+	// regole e condizioni sono tradotte
+	var rule struct{ Name, Text map[string]string }
+	if err := json.Unmarshal(m.Entry("rules", "prone"), &rule); err != nil || rule.Name["it"] != "Prono" || !strings.Contains(rule.Text["it"], "1,5 metri") {
+		t.Fatalf("regola tradotta: %v %+v", err, rule)
+	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}
