@@ -487,6 +487,29 @@ def entries(lines, level=12.0):
 SCHOOLS = ['Abjuration', 'Conjuration', 'Divination', 'Enchantment', 'Evocation', 'Illusion', 'Necromancy', 'Transmutation']
 
 
+# tabelle che il PDF impagina in modo che l'estrazione non le ricostruisce
+SPELL_FIXES = {
+    'teleport': [(
+        """| Similar | Off | On |
+|---|---|---|
+| Familiarity Mishap Area Target | Target |  |
+| Permanent circle — — | — | 01–00 |
+| Linked object — — | — | 01–00 |
+| Very familiar 01–05 06–13 | 14–24 25–00 |  |
+| Seen casually 01–33 34–43 | 44–53 54–00 |  |
+| Viewed once or 01–43 44–53 described | 54–73 74–00 |  |
+| False destination 01–50 51–00 | — | — |""",
+        """| Familiarity | Mishap | Similar Area | Off Target | On Target |
+|---|---|---|---|---|
+| Permanent circle | — | — | — | 01–00 |
+| Linked object | — | — | — | 01–00 |
+| Very familiar | 01–05 | 06–13 | 14–24 | 25–00 |
+| Seen casually | 01–33 | 34–43 | 44–53 | 54–00 |
+| Viewed once or described | 01–43 | 44–53 | 54–73 | 74–00 |
+| False destination | 01–50 | 51–00 | — | — |""")],
+}
+
+
 def spell_entry(e):
     lines = e['lines']
     i, head_txt = 0, ''
@@ -495,10 +518,13 @@ def spell_entry(e):
         i += 1
     head_txt = head_txt.strip()
     props, last = {}, None
-    while i < len(lines) and font(lines[i]).startswith('GillSans') and lines[i]['spans'][0]['s'] == 9.5:
+    labels = ('Casting Time', 'Range', 'Components', 'Component', 'Duration')
+    # di solito in GillSans 9,5; qualche voce (Chill Touch) in Cambria, con l'etichetta in grassetto
+    while i < len(lines) and (font(lines[i]).startswith('GillSans') and lines[i]['spans'][0]['s'] == 9.5
+                              or 'Bold' in lines[i]['spans'][0]['f'] and lines[i]['spans'][0]['t'].strip().rstrip(':') in labels):
         l = lines[i]
         lab = l['spans'][0]['t'].strip().rstrip(':')
-        if l['spans'][0]['f'] == 'GillSans-SemiBold' and lab in ('Casting Time', 'Range', 'Components', 'Component', 'Duration'):
+        if 'Bold' in l['spans'][0]['f'] and lab in labels:
             lab = 'Components' if lab == 'Component' else lab
             props[lab] = text(l)[len(l['spans'][0]['t'].strip()):].strip().lstrip(':').strip()
             last = lab
@@ -521,6 +547,10 @@ def spell_entry(e):
     first_dice = DICE.search(body.split('\n\n')[0])
     lvl = 'Cantrip' if level == 0 else f'Level {level}'
     md = f'*{head_txt}*\n\n' + '\n\n'.join(f'**{k}:** {props[k]}' for k in ('Casting Time', 'Range', 'Components', 'Duration') if k in props) + '\n\n' + dice(body)
+    for bad, good in SPELL_FIXES.get(slug(e['name']), []):
+        if bad not in md:
+            raise ValueError(f'{e["name"]}: correzione non applicabile: {bad[:40]!r}')
+        md = md.replace(bad, good)
     return {
         'id': slug(e['name']), 'name': e['name'],
         'summary': f'{lvl} {school} · {classes}',

@@ -36,6 +36,9 @@ compendio: si può tradurre una voce alla volta.
    "L'incantatore sceglie" (lo stile dell'SRD 5.1).
 2. **Metri**: 5 piedi = 1,5 m (30 piedi = 9 m, 60 = 18 m, 120 = 36 m);
    miglia: 1 miglio = 1,5 km; libbre: 1 lb = 0,5 kg. Virgola decimale.
+   Misure piccole (incantesimi): 1 pollice = 2,5 cm, 1 piede = 30 cm,
+   1 gallone = 4 litri, 1 piede quadrato = 0,09 m², 1 piede cubo = un cubo
+   di 30 cm.
 3. **Maiuscole**: i termini di gioco che l'inglese scrive con la maiuscola
    (Advantage, Bonus Action, Prone) in italiano vanno in minuscolo
    (vantaggio, azione bonus, prono), tranne nomi di azioni, condizioni e
@@ -127,6 +130,15 @@ perforanti".
 | Evocation, Illusion, Necromancy, Transmutation | Invocazione, Illusione, Necromanzia, Trasmutazione |
 | Arcane Focus / Druidic Focus / Holy Symbol | focus arcano / focus druidico / simbolo sacro |
 | Attunement | sintonia |
+| spell attack / spell save DC | tiro per colpire con incantesimo / CD del tiro salvezza dei tuoi incantesimi |
+| spellcasting ability modifier | modificatore della caratteristica da incantatore |
+| Magic action | azione Magia |
+| sphere / cube / cone / line / emanation (aree) | sfera di X metri di raggio / cubo di X metri / cono di X metri / linea lunga X e larga Y / emanazione di X metri |
+| half as much damage on a success | se lo supera la metà di questi danni |
+
+Intestazione di un incantesimo: `*Invocazione di 3° livello (Stregone, Mago)*`
+oppure `*Trucchetto di invocazione (Mago)*`, poi **Tempo di lancio:**,
+**Gittata:**, **Componenti:**, **Durata:**.
 
 Attenzione: *Conjuration* è **Evocazione** e *Evocation* è **Invocazione**,
 come nell'SRD 5.1 italiano.
@@ -144,6 +156,11 @@ come nell'SRD 5.1 italiano.
 | Passive Perception | Percezione passiva |
 | Legendary Actions / Resistance | azioni leggendarie / resistenza leggendaria |
 | Multiattack | Multiattacco |
+| AC / HP / Speed / Senses / Languages | CA / PF / Velocità / Sensi / Linguaggi |
+| Traits / Actions / Bonus Actions | Tratti / Azioni / Azioni bonus |
+| Melee Attack Roll: ... Hit: | *Tiro per colpire in mischia:* ... *Colpito:* |
+| Saving Throw / Failure / Success | *Tiro salvezza su X:* / *Fallimento:* / *Successo:* |
+| Str Dex Con Int Wis Cha | For Des Cos Int Sag Car |
 
 ### Classi
 

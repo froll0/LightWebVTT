@@ -326,6 +326,10 @@ func TestCompendium(t *testing.T) {
 	if err := json.Unmarshal(m.Entry("rules", "prone"), &rule); err != nil || rule.Name["it"] != "Prono" || !strings.Contains(rule.Text["it"], "1,5 metri") {
 		t.Fatalf("regola tradotta: %v %+v", err, rule)
 	}
+	// gli incantesimi sono tradotti, con i dadi e i link intatti
+	if err := json.Unmarshal(m.Entry("spells", "fireball"), &rule); err != nil || !strings.Contains(rule.Text["it"], "sfera di 6 metri di raggio") || !strings.Contains(rule.Text["it"], "[[8d6]]") {
+		t.Fatalf("incantesimo tradotto: %v %+v", err, rule)
+	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}
