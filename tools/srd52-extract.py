@@ -716,10 +716,58 @@ def gear_entry(e):
 
 
 def origin_entry(e, kind):
+    md = re.sub(r'(?<=\S)  +(?=\S)', ' ', dice(to_md(e['lines'])).replace('\u200b', ''))
+    # "**Speed:** 30 feet As a Dwarf, ...": la velocità e la frase che segue sono sulla stessa riga
+    md = re.sub(r'(\*\*Speed:\*\* \d+ feet) (As an? )', r'\1\n\n\2', md)
     return {
         'id': slug(e['name']), 'name': e['name'], 'summary': kind, 'tags': [slug(kind)],
-        'text': dice(to_md(e['lines'])),
+        'text': md,
     }
+
+
+def cut(md, pat, id, rep=''):
+    m = re.search(pat, md)
+    if not m:
+        raise ValueError(f'origini: {id}: testo da spostare non trovato')
+    return md[:m.start()] + rep + md[m.end():], m
+
+
+def table_rows(t):
+    return [[c.strip() for c in r.strip().strip('|').split('|')] for r in t.strip().split('\n')[2:]]
+
+
+def fix_origins(origins):
+    """Nel PDF le tabelle delle specie sono ai margini delle pagine e l'estrazione le
+    mette nella voce sbagliata o le spezza in due: le colonne Level 3 e Level 5 dei
+    lignaggi elfici finiscono in mezzo allo Gnomo, la tabella delle eredità immonde
+    sotto l'Umano e le sue colonne Level 3 e Level 5 in fondo al Tiefling."""
+    by = {o['id']: o for o in origins}
+    gnome, elf, human, tief = by['gnome'], by['elf'], by['human'], by['tiefling']
+    lvl = r'\n\n(\| Level 3 \| Level 5 \|\n\|---\|---\|\n(?:\|.*\|\n?)+)'
+    gnome['text'], m = cut(gnome['text'], lvl + r'\n', 'gnome', ' ')  # la tabella spezza una frase
+    elf35 = table_rows(m.group(1))
+    tief['text'], m = cut(tief['text'], lvl + r'$', 'tiefling')
+    tief35 = table_rows(m.group(1))
+    human['text'], m = cut(human['text'], r'\n\n(#### Fiendish Legacies\n\n\| Legacy \| Level 1 \|\n\|---\|---\|\n(?:\|.*\|\n?)+)$', 'human')
+    legacy = m.group(1)
+
+    def widen(table, rows35):
+        head, sep, *rows = table.strip().split('\n')
+        if len(rows) != len(rows35):
+            raise ValueError('origini: righe delle tabelle diverse')
+        out = [head + ' Level 3 | Level 5 |', sep + '---|---|']
+        out += [r + f' {a} | {b} |' for r, (a, b) in zip(rows, rows35)]
+        return '\n'.join(out)
+    t = re.search(r'\| Lineage \| Level 1 \|\n(?:\|.*\|\n?)+', elf['text'])
+    if not t:
+        raise ValueError('origini: tabella dei lignaggi elfici non trovata')
+    elf['text'] = elf['text'].replace(t.group(0).rstrip('\n'), widen(t.group(0), elf35))
+    title, table = legacy.split('\n\n', 1)
+    anchor = 'of the appropriate level.\n\n'
+    if anchor not in tief['text']:
+        raise ValueError('origini: tiefling senza punto di inserimento')
+    tief['text'] = tief['text'].replace(anchor, anchor + title + '\n\n' + widen(table, tief35) + '\n\n', 1)
+    return origins
 
 # ---------------------------------------------------------------- classi
 
@@ -1042,8 +1090,8 @@ def main(pdf, out):
     feats = [feat_entry(e) for e in entries(pages(L, 87, 88))]
     rules = [rule_entry(e) for e in entries(pages(L, 176, 191))]
     clss = classes(pages(L, 28, 82))
-    origins = [origin_entry(e, 'Background' if e['ctx'].get(14.0) == 'Background Descriptions' else 'Species')
-               for e in entries(pages(L, 83, 86)) if e['ctx'].get(14.0) in ('Background Descriptions', 'Species Descriptions')]
+    origins = fix_origins([origin_entry(e, 'Background' if e['ctx'].get(14.0) == 'Background Descriptions' else 'Species')
+               for e in entries(pages(L, 83, 86)) if e['ctx'].get(14.0) in ('Background Descriptions', 'Species Descriptions')])
     colls = {
         'monsters': {'label': 'comp.monsters', 'sheet': 'monster', 'entries': mons},
         'spells': {'label': 'comp.spells', 'sheet': 'character', 'list': 'spells', 'entries': spells},

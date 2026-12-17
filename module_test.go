@@ -330,6 +330,18 @@ func TestCompendium(t *testing.T) {
 	if err := json.Unmarshal(m.Entry("spells", "fireball"), &rule); err != nil || !strings.Contains(rule.Text["it"], "sfera di 6 metri di raggio") || !strings.Contains(rule.Text["it"], "[[8d6]]") {
 		t.Fatalf("incantesimo tradotto: %v %+v", err, rule)
 	}
+	// origini e talenti: le tabelle delle specie sono ricomposte, e tradotte
+	rule = struct{ Name, Text map[string]string }{}
+	if err := json.Unmarshal(m.Entry("origins", "elf"), &rule); err != nil || rule.Name["it"] != "Elfo" ||
+		!strings.Contains(rule.Text["en"], "| Lineage | Level 1 | Level 3 | Level 5 |") || !strings.Contains(rule.Text["it"], "| Elfo dei boschi |") {
+		t.Fatalf("elfo: %v %+v", err, rule)
+	}
+	if err := json.Unmarshal(m.Entry("origins", "human"), &rule); err != nil || strings.Contains(rule.Text["en"], "Fiendish") {
+		t.Fatalf("umano: %v %+v", err, rule)
+	}
+	if err := json.Unmarshal(m.Entry("feats", "alert"), &rule); err != nil || rule.Name["it"] != "Allerta" {
+		t.Fatalf("talento tradotto: %v %+v", err, rule)
+	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}

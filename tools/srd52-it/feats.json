@@ -1,0 +1,87 @@
+{
+ "ability-score-improvement": {
+  "name": "Aumento dei punteggi di caratteristica",
+  "summary": "Talento generale (Prerequisito: livello 4+)",
+  "text": "*Talento generale (Prerequisito: livello 4+)*\n\nAumenta di 2 un punteggio di caratteristica a tua scelta, oppure aumenta di 1 due punteggi di caratteristica a tua scelta. Questo talento non può aumentare un punteggio di caratteristica oltre 20.\n\n**Ripetibile.** Puoi prendere questo talento più di una volta."
+ },
+ "alert": {
+  "name": "Allerta",
+  "summary": "Talento delle origini",
+  "text": "*Talento delle origini*\n\nOttieni i benefici seguenti.\n\n**Competenza nell'iniziativa.** Quando tiri per l'iniziativa, puoi aggiungere il tuo bonus di competenza al tiro.\n\n**Scambio di iniziativa.** Subito dopo aver tirato per l'iniziativa, puoi scambiare la tua iniziativa con quella di un alleato consenziente nello stesso combattimento. Non puoi effettuare questo scambio se tu o l'alleato avete la condizione Incapacitato."
+ },
+ "archery": {
+  "name": "Tiro",
+  "summary": "Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)",
+  "text": "*Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)*\n\nOttieni bonus +2 ai tiri per colpire che effettui con armi a distanza."
+ },
+ "boon-of-combat-prowess": {
+  "name": "Dono della prodezza in combattimento",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 un punteggio di caratteristica a tua scelta, fino a un massimo di 30.\n\n**Mira impareggiabile.** Quando manchi con un tiro per colpire, puoi invece colpire. Una volta usato questo beneficio, non puoi usarlo di nuovo fino all'inizio del tuo turno successivo."
+ },
+ "boon-of-dimensional-travel": {
+  "name": "Dono del viaggio dimensionale",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 un punteggio di caratteristica a tua scelta, fino a un massimo di 30.\n\n**Passi intermittenti.** Subito dopo aver effettuato l'azione Attacco o l'azione Magia, puoi teletrasportarti fino a 9 metri in uno spazio libero che puoi vedere."
+ },
+ "boon-of-fate": {
+  "name": "Dono del fato",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 un punteggio di caratteristica a tua scelta, fino a un massimo di 30.\n\n**Migliorare il fato.** Quando tu o un'altra creatura entro 18 metri da te superate o fallite una prova del d20, puoi tirare [[2d4]] e applicare il totale come bonus o penalità al tiro del d20. Una volta usato questo beneficio, non puoi usarlo di nuovo finché non tiri per l'iniziativa o non termini un riposo breve o lungo."
+ },
+ "boon-of-irresistible-offense": {
+  "name": "Dono dell'offensiva irresistibile",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 il tuo punteggio di Forza o di Destrezza, fino a un massimo di 30.\n\n**Superare le difese.** I danni contundenti, perforanti e taglienti che infliggi ignorano sempre la resistenza.\n\n**Colpo travolgente.** Quando ottieni 20 sul d20 di un tiro per colpire, puoi infliggere al bersaglio danni extra pari al punteggio di caratteristica aumentato da questo talento. I danni extra sono dello stesso tipo dell'attacco."
+ },
+ "boon-of-spell-recall": {
+  "name": "Dono del richiamo degli incantesimi",
+  "summary": "Talento Dono epico (Prerequisiti: livello 19+, privilegio Incantesimi)",
+  "text": "*Talento Dono epico (Prerequisiti: livello 19+, privilegio Incantesimi)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 il tuo punteggio di Intelligenza, Saggezza o Carisma, fino a un massimo di 30.\n\n**Lancio gratuito.** Ogni volta che lanci un incantesimo con uno slot incantesimo di livello 1–4, tira [[1d4]]. Se il risultato è uguale al livello dello slot, lo slot non viene speso."
+ },
+ "boon-of-the-night-spirit": {
+  "name": "Dono dello spirito notturno",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 un punteggio di caratteristica a tua scelta, fino a un massimo di 30.\n\n**Fondersi con le ombre.** Finché ti trovi in luce fioca o nell'oscurità, puoi darti la condizione Invisibile con un'azione bonus. La condizione termina subito dopo che effettui un'azione, un'azione bonus o una reazione.\n\n**Forma d'ombra.** Finché ti trovi in luce fioca o nell'oscurità, hai resistenza a tutti i danni tranne quelli psichici e radiosi."
+ },
+ "boon-of-truesight": {
+  "name": "Dono della vista pura",
+  "summary": "Talento Dono epico (Prerequisito: livello 19+)",
+  "text": "*Talento Dono epico (Prerequisito: livello 19+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 un punteggio di caratteristica a tua scelta, fino a un massimo di 30.\n\n**Vista pura.** Hai vista pura entro 18 metri."
+ },
+ "defense": {
+  "name": "Difesa",
+  "summary": "Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)",
+  "text": "*Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)*\n\nFinché indossi un'armatura leggera, media o pesante, ottieni bonus +1 alla Classe Armatura."
+ },
+ "grappler": {
+  "name": "Lottatore",
+  "summary": "Talento generale (Prerequisiti: livello 4+, Forza o Destrezza 13+)",
+  "text": "*Talento generale (Prerequisiti: livello 4+, Forza o Destrezza 13+)*\n\nOttieni i benefici seguenti.\n\n**Aumento dei punteggi di caratteristica.** Aumenta di 1 il tuo punteggio di Forza o di Destrezza, fino a un massimo di 20.\n\n**Colpisci e afferra.** Quando colpisci una creatura con un colpo senz'armi come parte dell'azione Attacco nel tuo turno, puoi usare sia l'opzione Danni sia l'opzione Afferrare. Puoi usare questo beneficio solo una volta per turno.\n\n**Vantaggio in attacco.** Hai vantaggio ai tiri per colpire contro una creatura che hai afferrato.\n\n**Lottatore rapido.** Non devi spendere movimento extra per spostare una creatura che hai afferrato, se la creatura è della tua taglia o più piccola."
+ },
+ "great-weapon-fighting": {
+  "name": "Combattere con armi possenti",
+  "summary": "Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)",
+  "text": "*Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)*\n\nQuando tiri i danni di un attacco che effettui con un'arma da mischia impugnata a due mani, puoi considerare ogni 1 o 2 su un dado dei danni come un 3. Per ottenere questo beneficio l'arma deve avere la proprietà A due mani o Versatile."
+ },
+ "magic-initiate": {
+  "name": "Iniziato alla magia",
+  "summary": "Talento delle origini",
+  "text": "*Talento delle origini*\n\nOttieni i benefici seguenti.\n\n**Due trucchetti.** Impari due trucchetti a tua scelta dalla lista degli incantesimi del chierico, del druido o del mago. Intelligenza, Saggezza o Carisma è la tua caratteristica da incantatore per gli incantesimi di questo talento (scegli quando selezioni questo talento).\n\n**Incantesimo di 1° livello.** Scegli un incantesimo di 1° livello dalla stessa lista da cui hai preso i trucchetti di questo talento. Hai sempre quell'incantesimo preparato. Puoi lanciarlo una volta senza uno slot incantesimo, e recuperi la capacità di lanciarlo in questo modo quando termini un riposo lungo. Puoi anche lanciare l'incantesimo usando qualsiasi slot incantesimo in tuo possesso.\n\n**Cambio di incantesimo.** Ogni volta che ottieni un nuovo livello, puoi sostituire uno degli incantesimi scelti per questo talento con un altro incantesimo dello stesso livello della lista scelta.\n\n**Ripetibile.** Puoi prendere questo talento più di una volta, ma ogni volta devi scegliere una lista di incantesimi diversa."
+ },
+ "savage-attacker": {
+  "name": "Attaccante selvaggio",
+  "summary": "Talento delle origini",
+  "text": "*Talento delle origini*\n\nTi sei addestrato a sferrare colpi particolarmente dannosi. Una volta per turno, quando colpisci un bersaglio con un'arma, puoi tirare due volte i dadi dei danni dell'arma e usare uno dei due risultati contro il bersaglio."
+ },
+ "skilled": {
+  "name": "Abile",
+  "summary": "Talento delle origini",
+  "text": "*Talento delle origini*\n\nOttieni competenza in una qualsiasi combinazione di tre abilità o strumenti a tua scelta.\n\n**Ripetibile.** Puoi prendere questo talento più di una volta."
+ },
+ "two-weapon-fighting": {
+  "name": "Combattere con due armi",
+  "summary": "Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)",
+  "text": "*Talento Stile di combattimento (Prerequisito: privilegio Stile di combattimento)*\n\nQuando effettui un attacco extra perché usi un'arma con la proprietà Leggera, puoi aggiungere il tuo modificatore di caratteristica ai danni di quell'attacco, se non lo stai già aggiungendo ai danni."
+ }
+}

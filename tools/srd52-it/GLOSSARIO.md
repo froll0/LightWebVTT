@@ -190,6 +190,24 @@ I titoli dei privilegi nel testo sono "#### Livello N: Nome" (classe) e
 tradotti di "Aggiungi alla scheda", che devono coincidere per livello con
 quelli inglesi.
 
+### Origini e talenti
+
+| Inglese | Italiano |
+|---|---|
+| Background / Species / Lineage / Legacy | background / specie / lignaggio / eredità |
+| Acolyte, Criminal, Sage, Soldier | Accolito, Criminale, Sapiente, Soldato |
+| Dragonborn, Dwarf, Elf, Gnome, Goliath | Dragonide, Nano, Elfo, Gnomo, Goliath |
+| Halfling, Human, Orc, Tiefling | Halfling, Umano, Orco, Tiefling |
+| Drow, High Elf, Wood Elf / Forest Gnome, Rock Gnome | Drow, Elfo alto, Elfo dei boschi / Gnomo delle foreste, Gnomo delle rocce |
+| Origin / General / Fighting Style / Epic Boon Feat | Talento delle origini / generale / Stile di combattimento / Dono epico |
+| Prerequisite / Repeatable | Prerequisito / Ripetibile |
+| Alert, Magic Initiate, Savage Attacker, Skilled | Allerta, Iniziato alla magia, Attaccante selvaggio, Abile |
+| Ability Score Improvement, Grappler | Aumento dei punteggi di caratteristica, Lottatore |
+| Archery, Defense, Great Weapon Fighting, Two-Weapon Fighting | Tiro, Difesa, Combattere con armi possenti, Combattere con due armi |
+| Boon of ... | Dono della prodezza in combattimento, del viaggio dimensionale, del fato, dell'offensiva irresistibile, del richiamo degli incantesimi, dello spirito notturno, della vista pura |
+
+Altezze delle specie: un piede = 30 cm (circa 5–7 piedi = circa 1,5–2,1 metri).
+
 ### Equipaggiamento e monete
 
 | Inglese | Italiano |

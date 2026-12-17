@@ -422,8 +422,8 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
     traduzione al testo inglese.
   - *Stato*: regole e condizioni (155 voci) e classi (62 voci: classi,
     sottoclassi, suppliche occulte e opzioni di metamagia, con i privilegi
-    di "Aggiungi alla scheda") e incantesimi (339 voci) tradotti per
-    intero.
+    di "Aggiungi alla scheda"), incantesimi (339 voci), origini (13 voci:
+    background e specie) e talenti (17 voci) tradotti per intero.
 
 ## 8. Documentazione per chi sviluppa moduli
 
