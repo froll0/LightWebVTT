@@ -715,6 +715,49 @@ def gear_entry(e):
     }
 
 
+# refusi del PDF nel testo degli oggetti
+GEAR_TYPOS = [('10-footsquare', '10-foot-square'), ('15- foot', '15-foot'), ('11/2 pints', '1½ pints')]
+
+
+def fix_gear(gear):
+    """La tabella Adventuring Gear (peso e costo di ogni oggetto) è a tutta pagina e
+    l'estrazione la attacca alla voce Ammunition: la tolgo da lì e metto il peso in
+    ogni voce. Negli strumenti, Utilize e Craft (o Variants) finiscono in una sola
+    cella: diventano righe proprie, come Ability e Weight."""
+    by = {g['id']: g for g in gear}
+    am = by['ammunition']
+    m = re.search(r'\n\n#### Adventuring Gear\n\n\| Item \| Weight \| Cost \|\n\|---\|---\|---\|\n((?:\|.*\|\n?)+)', am['text'])
+    if not m:
+        raise ValueError('equipaggiamento: tabella Adventuring Gear non trovata')
+    am['text'] = am['text'][:m.start()] + am['text'][m.end() - (1 if m.group(0).endswith('\n') else 0):]
+    weight = {}
+    for row in m.group(1).strip().split('\n'):
+        cells = [c.strip() for c in row.strip('|').split('|')]
+        mm = re.match(r'(.*?) (1,000 GP)$', cells[1])  # Spyglass: peso e costo nella stessa cella
+        if mm:
+            cells[1:3] = [mm.group(1), mm.group(2)]
+        weight[re.sub(r' \(.*\)$', '', cells[0])] = cells[1]
+    for g in gear:
+        for a, b in GEAR_TYPOS:
+            g['text'] = g['text'].replace(a, b)
+        if 'gear' in g['tags']:
+            w = weight.pop(g['name'], None)
+            if w is None:
+                raise ValueError(f'equipaggiamento: peso di {g["name"]} non trovato')
+            g['text'] = g['text'].replace('\n\n', f'\n\n**Weight:** {w}\n\n', 1)
+        else:
+            t = re.search(r'\| Ability: (.*?) \| Weight: (.*?) \|\n\|---\|---\|\n\| (.*?) \|  \|$', g['text'])
+            if not t:
+                raise ValueError(f'equipaggiamento: tabella dello strumento {g["id"]} non riconosciuta')
+            rest = re.sub(r' (Craft|Variants): ', r'\n\n**\1:** ', t.group(3))
+            rest = re.sub(r'^Utilize: ', '**Utilize:** ', rest)
+            g['text'] = g['text'][:t.start()] + f'**Ability:** {t.group(1)}\n\n**Weight:** {t.group(2)}\n\n{rest}'
+    left = set(weight) - {'Spell Scroll'}
+    if left:
+        raise ValueError(f'equipaggiamento: pesi senza voce: {sorted(left)}')
+    return gear
+
+
 def origin_entry(e, kind):
     md = re.sub(r'(?<=\S)  +(?=\S)', ' ', dice(to_md(e['lines'])).replace('\u200b', ''))
     # "**Speed:** 30 feet As a Dwarf, ...": la velocità e la frase che segue sono sulla stessa riga
@@ -1084,7 +1127,7 @@ def main(pdf, out):
     mons = [monster_entry(m) for m in monsters(pages(L, 258, 364), lambda l: '')]
     spells = [spell_entry(e) for e in entries(pages(L, 107, 175))]
     items = [item_entry(e) for e in entries(pages(L, 209, 253))]
-    equip = weapons(L) + armor(L) + [gear_entry(e) for e in entries(pages(L, 93, 99))]
+    equip = weapons(L) + armor(L) + fix_gear([gear_entry(e) for e in entries(pages(L, 93, 100)) if e['ctx'].get(18.0) in ('Adventuring Gear', 'Tools')])
     for e in weapons_ids(equip):
         e['list'] = 'weapons'
     feats = [feat_entry(e) for e in entries(pages(L, 87, 88))]

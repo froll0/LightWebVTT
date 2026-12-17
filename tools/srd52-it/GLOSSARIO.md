@@ -217,3 +217,15 @@ Altezze delle specie: un piede = 30 cm (circa 5–7 piedi = circa 1,5–2,1 metr
 | Light / Medium / Heavy armor, Shield | armatura leggera / media / pesante, scudo |
 | Finesse, Heavy, Light, Loading, Range, Reach | accurata, pesante, leggera, ricarica, gittata, portata |
 | Thrown, Two-Handed, Versatile, Ammunition | da lancio, a due mani, versatile, munizioni |
+| Mastery: Cleave, Graze, Nick, Push | Maestria: Fendere, Sfiorare, Intaccare, Spingere |
+| Sap, Slow, Topple, Vex | Fiaccare, Rallentare, Rovesciare, Irritare |
+| Bludgeoning, Piercing, Slashing | contundenti, perforanti, taglienti |
+| Arrow, Bolt, Bullet, Needle | freccia, quadrello, proiettile, ago |
+| Adventuring Gear / Artisan's Tools / Other Tools | equipaggiamento da avventura / strumenti da artigiano / altri strumenti |
+| Cost / Weight / Ability / Utilize / Craft / Variants | Costo / Peso / Caratteristica / Usare / Creare / Varianti |
+| Explorer's, Dungeoneer's, Burglar's, Priest's Pack | dotazione da esploratore, da speleologo, da scassinatore, da sacerdote |
+
+Nelle tabelle le proprietà delle armi hanno l'iniziale maiuscola, come nomi:
+«Accurata, Leggera, Lancio (gittata 6/18)». Pesi: 1 lb = 0,5 kg; capacità:
+1 piede cubo = 30 litri, 1 gallone = 4 litri, 1 pinta = 0,5 litri, 1 oncia =
+30 millilitri. Costi: virgola delle migliaia inglese → punto (1.500 MO).

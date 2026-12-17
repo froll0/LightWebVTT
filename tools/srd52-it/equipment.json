@@ -1,0 +1,978 @@
+{
+ "acid": {
+  "name": "Acido",
+  "summary": "Equipaggiamento da avventura · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Peso:** 0,5 kg\n\nQuando effettui l'azione Attacco, puoi sostituire uno dei tuoi attacchi con il lancio di una fiala di acido. Bersaglia una creatura o un oggetto che puoi vedere entro 6 metri da te. Il bersaglio deve superare un tiro salvezza su Destrezza (CD pari a 8 più il tuo modificatore di Destrezza e il tuo bonus di competenza) o subire [[2d6]] danni da acido."
+ },
+ "alchemists-fire": {
+  "name": "Fuoco dell'alchimista",
+  "summary": "Equipaggiamento da avventura · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Peso:** 0,5 kg\n\nQuando effettui l'azione Attacco, puoi sostituire uno dei tuoi attacchi con il lancio di una fiasca di fuoco dell'alchimista. Bersaglia una creatura o un oggetto che puoi vedere entro 6 metri da te. Il bersaglio deve superare un tiro salvezza su Destrezza (CD pari a 8 più il tuo modificatore di Destrezza e il tuo bonus di competenza) o subire [[1d4]] danni da fuoco e iniziare a bruciare (vedi «Glossario delle regole»)."
+ },
+ "alchemists-supplies": {
+  "name": "Strumenti da alchimista",
+  "summary": "Strumenti da artigiano · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 4 kg\n\n**Usare:** Identificare una sostanza (CD 15) o accendere un fuoco (CD 15)\n\n**Creare:** acido, fuoco dell'alchimista, borsa per componenti, olio, carta, profumo"
+ },
+ "ammunition": {
+  "name": "Munizioni",
+  "summary": "Equipaggiamento da avventura · Variabile",
+  "text": "**Costo:** Variabile\n\n**Peso:** Variabile\n\nLe munizioni sono necessarie per un'arma con la proprietà Munizioni. La descrizione di un'arma specifica il tipo di munizioni che usa. La tabella Munizioni elenca i vari tipi e la quantità che si ottiene quando li si compra. La tabella indica anche l'oggetto in cui di solito si ripone ogni tipo; il contenitore va comprato a parte.\n\n#### Munizioni\n\n| Tipo | Quantità | Contenitore | Peso | Costo |\n|---|---|---|---|---|\n| Frecce | 20 | Faretra | 0,5 kg | 1 MO |\n| Quadrelli | 20 | Custodia | 0,75 kg | 1 MO |\n| Proiettili per armi da fuoco | 10 | Borsa | 1 kg | 3 MO |\n| Proiettili per fionda | 20 | Borsa | 0,75 kg | 4 MR |\n| Aghi | 50 | Borsa | 0,5 kg | 1 MO |"
+ },
+ "antitoxin": {
+  "name": "Antitossina",
+  "summary": "Equipaggiamento da avventura · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Peso:** —\n\nCon un'azione bonus, puoi bere una fiala di antitossina per ottenere vantaggio per 1 ora ai tiri salvezza per evitare la condizione Avvelenato o porvi fine."
+ },
+ "arcane-focus": {
+  "name": "Focus arcano",
+  "summary": "Equipaggiamento da avventura · Variabile",
+  "text": "**Costo:** Variabile\n\n**Peso:** Variabile\n\nUn focus arcano ha una delle forme della tabella Focus arcani ed è ingioiellato o intagliato per incanalare la magia arcana. Uno stregone, un warlock o un mago può usare un oggetto simile come focus da incantatore.\n\n#### Focus arcani\n\n| Focus | Peso | Costo |\n|---|---|---|\n| Cristallo | 0,5 kg | 10 MO |\n| Sfera | 1,5 kg | 20 MO |\n| Verga | 1 kg | 10 MO |\n| Bastone (anche un bastone ferrato) | 2 kg | 5 MO |\n| Bacchetta | 0,5 kg | 10 MO |"
+ },
+ "backpack": {
+  "name": "Zaino",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 2,5 kg\n\nUno zaino contiene fino a 15 kg in un volume di 30 litri. Può anche servire da bisaccia da sella."
+ },
+ "ball-bearings": {
+  "name": "Biglie",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 1 kg\n\nCon un'azione Usare, puoi rovesciare le biglie dalla loro borsa. Si spargono fino a coprire un'area piana quadrata di 3 metri di lato entro 3 metri da te. Una creatura che entra in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 10 o avere la condizione Prono. Servono 10 minuti per recuperare le biglie."
+ },
+ "barrel": {
+  "name": "Barile",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 35 kg\n\nUn barile contiene fino a 160 litri di liquido o fino a 120 litri di merci secche."
+ },
+ "basket": {
+  "name": "Cesto",
+  "summary": "Equipaggiamento da avventura · 4 MA",
+  "text": "**Costo:** 4 MA\n\n**Peso:** 1 kg\n\nUn cesto contiene fino a 20 kg in un volume di 60 litri."
+ },
+ "battleaxe": {
+  "name": "Ascia da battaglia",
+  "summary": "Arma da guerra da mischia · 1d8 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] taglienti | Versatile (1d10) | Rovesciare | 2 kg | 10 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Versatile (1d10), Maestria: Rovesciare"
+  }
+ },
+ "bedroll": {
+  "name": "Sacco a pelo",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 3,5 kg\n\nIn un sacco a pelo dorme una creatura Piccola o Media. Finché sei in un sacco a pelo, superi automaticamente i tiri salvezza contro il freddo estremo (vedi «Strumenti di gioco»)."
+ },
+ "bell": {
+  "name": "Campanella",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** —\n\nQuando la suoni con un'azione Usare, una campanella produce un suono udibile fino a 18 metri di distanza."
+ },
+ "blanket": {
+  "name": "Coperta",
+  "summary": "Equipaggiamento da avventura · 5 MA",
+  "text": "**Costo:** 5 MA\n\n**Peso:** 1,5 kg\n\nFinché sei avvolto in una coperta, hai vantaggio ai tiri salvezza contro il freddo estremo (vedi «Strumenti di gioco»)."
+ },
+ "block-and-tackle": {
+  "name": "Carrucola",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 2,5 kg\n\nUna carrucola ti permette di sollevare fino a quattro volte il peso che puoi sollevare normalmente."
+ },
+ "blowgun": {
+  "name": "Cerbottana",
+  "summary": "Arma da guerra a distanza · 1 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| 1 perforanti | Munizioni (gittata 7,5/30; ago), Ricarica | Irritare | 0,5 kg | 10 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 7,5/30; ago), Ricarica, Maestria: Irritare"
+  }
+ },
+ "book": {
+  "name": "Libro",
+  "summary": "Equipaggiamento da avventura · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Peso:** 2,5 kg\n\nUn libro contiene un'opera di narrativa o di saggistica. Se consulti un libro di saggistica accurato sul suo argomento, ottieni bonus +5 alle prove di Intelligenza (Arcano, Storia, Natura o Religione) che effettui su quell'argomento."
+ },
+ "bottle-glass": {
+  "name": "Bottiglia di vetro",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 1 kg\n\nUna bottiglia di vetro contiene fino a 0,75 litri."
+ },
+ "breastplate": {
+  "name": "Corazza di piastre",
+  "summary": "Armatura media · CA 14 + modificatore di Des (max 2)",
+  "text": "*Armatura media (5 minuti per indossarla e 1 minuto per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 14 + modificatore di Des (max 2) | — | — | 10 kg | 400 MO |",
+  "data": {
+   "notes": "CA 14 + modificatore di Des (max 2)"
+  }
+ },
+ "brewers-supplies": {
+  "name": "Strumenti da mescitore",
+  "summary": "Strumenti da artigiano · 20 MO",
+  "text": "**Costo:** 20 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 4,5 kg\n\n**Usare:** Individuare una bevanda avvelenata (CD 15) o identificare un alcolico (CD 10)\n\n**Creare:** antitossina"
+ },
+ "bucket": {
+  "name": "Secchio",
+  "summary": "Equipaggiamento da avventura · 5 MR",
+  "text": "**Costo:** 5 MR\n\n**Peso:** 1 kg\n\nUn secchio contiene fino a 15 litri di contenuto."
+ },
+ "burglars-pack": {
+  "name": "Dotazione da scassinatore",
+  "summary": "Equipaggiamento da avventura · 16 MO",
+  "text": "**Costo:** 16 MO\n\n**Peso:** 21 kg\n\nUna dotazione da scassinatore contiene gli oggetti seguenti: zaino, biglie, campanella, 10 candele, piede di porco, lanterna schermabile, 7 fiasche d'olio, razioni per 5 giorni, corda, acciarino e otre."
+ },
+ "calligraphers-supplies": {
+  "name": "Strumenti da calligrafo",
+  "summary": "Strumenti da artigiano · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Scrivere un testo con svolazzi impressionanti che proteggono dalle falsificazioni (CD 15)\n\n**Creare:** inchiostro, pergamena magica"
+ },
+ "caltrops": {
+  "name": "Triboli",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 1 kg\n\nCon un'azione Usare, puoi spargere i triboli dal loro sacchetto per coprire un'area quadrata di 1,5 metri di lato entro 1,5 metri da te. Una creatura che entra in quest'area per la prima volta in un turno deve superare un tiro salvezza su Destrezza con CD 15 o subire 1 danno perforante e avere la velocità ridotta a 0 fino all'inizio del suo turno successivo. Servono 10 minuti per recuperare i triboli."
+ },
+ "candle": {
+  "name": "Candela",
+  "summary": "Equipaggiamento da avventura · 1 MR",
+  "text": "**Costo:** 1 MR\n\n**Peso:** —\n\nPer 1 ora, una candela accesa proietta luce intensa in un raggio di 1,5 metri e luce fioca per altri 1,5 metri."
+ },
+ "carpenters-tools": {
+  "name": "Strumenti da falegname",
+  "summary": "Strumenti da artigiano · 8 MO",
+  "text": "**Costo:** 8 MO\n\n**Caratteristica:** Forza\n\n**Peso:** 3 kg\n\n**Usare:** Sigillare o forzare una porta o un contenitore (CD 20)\n\n**Creare:** randello, randello pesante, bastone ferrato, barile, forziere, scala, asta, ariete portatile, torcia"
+ },
+ "cartographers-tools": {
+  "name": "Strumenti da cartografo",
+  "summary": "Strumenti da artigiano · 15 MO",
+  "text": "**Costo:** 15 MO\n\n**Caratteristica:** Saggezza\n\n**Peso:** 3 kg\n\n**Usare:** Tracciare la mappa di una piccola area (CD 15)\n\n**Creare:** mappa"
+ },
+ "case-crossbow-bolt": {
+  "name": "Custodia per quadrelli",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 0,5 kg\n\nUna custodia per quadrelli contiene fino a 20 quadrelli."
+ },
+ "case-map-or-scroll": {
+  "name": "Custodia per mappe o pergamene",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 0,5 kg\n\nUna custodia per mappe o pergamene contiene fino a 10 fogli di carta o 5 fogli di pergamena."
+ },
+ "chain": {
+  "name": "Catena",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 5 kg\n\nCon un'azione Usare, puoi avvolgere una catena attorno a una creatura non consenziente entro 1,5 metri da te che ha la condizione Afferrato, Incapacitato o Trattenuto, se superi una prova di Forza (Atletica) con CD 13. Se le gambe della creatura sono legate, la creatura ha la condizione Trattenuto finché non si libera. Per liberarsi dalla catena, la creatura deve superare una prova di Destrezza (Acrobazia) con CD 18 come azione. Per spezzare la catena serve superare una prova di Forza (Atletica) con CD 20 come azione."
+ },
+ "chain-mail": {
+  "name": "Cotta di maglia",
+  "summary": "Armatura pesante · CA 16",
+  "text": "*Armatura pesante (10 minuti per indossarla e 5 minuti per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 16 | For 13 | Svantaggio | 27,5 kg | 75 MO |",
+  "data": {
+   "notes": "CA 16, svantaggio a Furtività"
+  }
+ },
+ "chain-shirt": {
+  "name": "Giaco di maglia",
+  "summary": "Armatura media · CA 13 + modificatore di Des (max 2)",
+  "text": "*Armatura media (5 minuti per indossarla e 1 minuto per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 13 + modificatore di Des (max 2) | — | — | 10 kg | 50 MO |",
+  "data": {
+   "notes": "CA 13 + modificatore di Des (max 2)"
+  }
+ },
+ "chest": {
+  "name": "Forziere",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 12,5 kg\n\nUn forziere contiene fino a 360 litri di contenuto."
+ },
+ "climbers-kit": {
+  "name": "Kit da scalatore",
+  "summary": "Equipaggiamento da avventura · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Peso:** 6 kg\n\nUn kit da scalatore comprende puntali per stivali, guanti, chiodi da roccia e un'imbracatura. Con un'azione Usare, puoi usare il kit da scalatore per ancorarti; quando lo fai, non puoi cadere per più di 7,5 metri dal punto di ancoraggio, e non puoi allontanarti da lì per più di 7,5 metri senza sciogliere l'ancoraggio con un'azione bonus."
+ },
+ "clothes-fine": {
+  "name": "Abiti pregiati",
+  "summary": "Equipaggiamento da avventura · 15 MO",
+  "text": "**Costo:** 15 MO\n\n**Peso:** 3 kg\n\nGli abiti pregiati sono fatti di tessuti costosi e ornati di dettagli realizzati con maestria. Alcuni eventi e luoghi ammettono solo persone che indossano abiti simili."
+ },
+ "clothes-travelers": {
+  "name": "Abiti da viaggiatore",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 2 kg\n\nGli abiti da viaggiatore sono indumenti resistenti, pensati per viaggiare in ambienti diversi."
+ },
+ "club": {
+  "name": "Randello",
+  "summary": "Arma semplice da mischia · 1d4 contundenti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] contundenti | Leggera | Rallentare | 1 kg | 1 MA |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Leggera, Maestria: Rallentare"
+  }
+ },
+ "cobblers-tools": {
+  "name": "Strumenti da calzolaio",
+  "summary": "Strumenti da artigiano · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Modificare una calzatura per dare a chi la indossa vantaggio alla sua prossima prova di Destrezza (Acrobazia) (CD 10)\n\n**Creare:** kit da scalatore"
+ },
+ "component-pouch": {
+  "name": "Borsa per componenti",
+  "summary": "Equipaggiamento da avventura · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Peso:** 1 kg\n\nUna borsa per componenti è impermeabile e piena di scomparti che contengono tutte le componenti materiali gratuite dei tuoi incantesimi."
+ },
+ "cooks-utensils": {
+  "name": "Utensili da cuoco",
+  "summary": "Strumenti da artigiano · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Caratteristica:** Saggezza\n\n**Peso:** 4 kg\n\n**Usare:** Migliorare il sapore del cibo (CD 10) o individuare cibo avariato o avvelenato (CD 15)\n\n**Creare:** razioni"
+ },
+ "costume": {
+  "name": "Costume",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 2 kg\n\nFinché indossi un costume, hai vantaggio a qualsiasi prova di caratteristica che effettui per impersonare la persona o il tipo di persona che rappresenta."
+ },
+ "crowbar": {
+  "name": "Piede di porco",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 2,5 kg\n\nUsare un piede di porco ti dà vantaggio alle prove di Forza in cui si può sfruttare la sua leva."
+ },
+ "dagger": {
+  "name": "Pugnale",
+  "summary": "Arma semplice da mischia · 1d4 perforanti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] perforanti | Accurata, Leggera, Lancio (gittata 6/18) | Intaccare | 0,5 kg | 2 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Accurata, Leggera, Lancio (gittata 6/18), Maestria: Intaccare"
+  }
+ },
+ "dart": {
+  "name": "Dardo",
+  "summary": "Arma semplice a distanza · 1d4 perforanti",
+  "text": "*Armi semplici a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] perforanti | Accurata, Lancio (gittata 6/18) | Irritare | 0,125 kg | 5 MR |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Accurata, Lancio (gittata 6/18), Maestria: Irritare"
+  }
+ },
+ "diplomats-pack": {
+  "name": "Dotazione da diplomatico",
+  "summary": "Equipaggiamento da avventura · 39 MO",
+  "text": "**Costo:** 39 MO\n\n**Peso:** 19,5 kg\n\nUna dotazione da diplomatico contiene gli oggetti seguenti: forziere, abiti pregiati, inchiostro, 5 penne, lampada, 2 custodie per mappe o pergamene, 4 fiasche d'olio, 5 fogli di carta, 5 fogli di pergamena, profumo e acciarino."
+ },
+ "disguise-kit": {
+  "name": "Trucchi per il camuffamento",
+  "summary": "Altri strumenti · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Caratteristica:** Carisma\n\n**Peso:** 1,5 kg\n\n**Usare:** Applicare il trucco (CD 10)\n\n**Creare:** costume"
+ },
+ "druidic-focus": {
+  "name": "Focus druidico",
+  "summary": "Equipaggiamento da avventura · Variabile",
+  "text": "**Costo:** Variabile\n\n**Peso:** Variabile\n\nUn focus druidico ha una delle forme della tabella Focus druidici ed è intagliato, legato con nastri o dipinto per incanalare la magia primordiale. Un druido o un ranger può usare un oggetto simile come focus da incantatore.\n\n#### Focus druidici\n\n| Focus | Peso | Costo |\n|---|---|---|\n| Rametto di vischio | — | 1 MO |\n| Bastone di legno (anche un bastone ferrato) | 2 kg | 5 MO |\n| Bacchetta di tasso | 0,5 kg | 10 MO |"
+ },
+ "dungeoneers-pack": {
+  "name": "Dotazione da speleologo",
+  "summary": "Equipaggiamento da avventura · 12 MO",
+  "text": "**Costo:** 12 MO\n\n**Peso:** 27,5 kg\n\nUna dotazione da speleologo contiene gli oggetti seguenti: zaino, triboli, piede di porco, 2 fiasche d'olio, razioni per 10 giorni, corda, acciarino, 10 torce e otre."
+ },
+ "entertainers-pack": {
+  "name": "Dotazione da intrattenitore",
+  "summary": "Equipaggiamento da avventura · 40 MO",
+  "text": "**Costo:** 40 MO\n\n**Peso:** 29,25 kg\n\nUna dotazione da intrattenitore contiene gli oggetti seguenti: zaino, sacco a pelo, campanella, lanterna a lente sporgente, 3 costumi, specchio, 8 fiasche d'olio, razioni per 9 giorni, acciarino e otre."
+ },
+ "explorers-pack": {
+  "name": "Dotazione da esploratore",
+  "summary": "Equipaggiamento da avventura · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Peso:** 27,5 kg\n\nUna dotazione da esploratore contiene gli oggetti seguenti: zaino, sacco a pelo, 2 fiasche d'olio, razioni per 10 giorni, corda, acciarino, 10 torce e otre."
+ },
+ "flail": {
+  "name": "Mazzafrusto",
+  "summary": "Arma da guerra da mischia · 1d8 contundenti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] contundenti |  | Fiaccare | 1 kg | 10 MO |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Maestria: Fiaccare"
+  }
+ },
+ "flask": {
+  "name": "Fiasca",
+  "summary": "Equipaggiamento da avventura · 2 MR",
+  "text": "**Costo:** 2 MR\n\n**Peso:** 0,5 kg\n\nUna fiasca contiene fino a 0,5 litri."
+ },
+ "forgery-kit": {
+  "name": "Arnesi da falsario",
+  "summary": "Altri strumenti · 15 MO",
+  "text": "**Costo:** 15 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Imitare la calligrafia di qualcun altro per 10 parole o meno (CD 15) o duplicare un sigillo di ceralacca (CD 20)"
+ },
+ "gaming-set": {
+  "name": "Set da gioco",
+  "summary": "Altri strumenti · Variabile",
+  "text": "**Costo:** Variabile\n\n**Caratteristica:** Saggezza\n\n**Peso:** —\n\n**Usare:** Capire se qualcuno sta barando (CD 10) o vincere la partita (CD 20)\n\n**Varianti:** dadi (1 MA), scacchi dei draghi (1 MO), carte da gioco (5 MA), posta dei tre draghi (1 MO)"
+ },
+ "glaive": {
+  "name": "Falcione",
+  "summary": "Arma da guerra da mischia · 1d10 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] taglienti | Pesante, Portata, A due mani | Sfiorare | 3 kg | 20 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Pesante, Portata, A due mani, Maestria: Sfiorare"
+  }
+ },
+ "glassblowers-tools": {
+  "name": "Strumenti da soffiatore di vetro",
+  "summary": "Strumenti da artigiano · 30 MO",
+  "text": "**Costo:** 30 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 2,5 kg\n\n**Usare:** Capire che cosa ha contenuto un oggetto di vetro nelle ultime 24 ore (CD 15)\n\n**Creare:** bottiglia di vetro, lente d'ingrandimento, cannocchiale, fiala"
+ },
+ "grappling-hook": {
+  "name": "Rampino",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 2 kg\n\nCon un'azione Usare, puoi lanciare il rampino verso una ringhiera, una sporgenza o un altro appiglio entro 15 metri da te, e il rampino si aggancia se superi una prova di Destrezza (Acrobazia) con CD 13. Se hai legato una corda al rampino, puoi poi arrampicarti su di essa."
+ },
+ "greataxe": {
+  "name": "Ascia bipenne",
+  "summary": "Arma da guerra da mischia · 1d12 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d12]] taglienti | Pesante, A due mani | Fendere | 3,5 kg | 30 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Pesante, A due mani, Maestria: Fendere"
+  }
+ },
+ "greatclub": {
+  "name": "Randello pesante",
+  "summary": "Arma semplice da mischia · 1d8 contundenti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] contundenti | A due mani | Spingere | 5 kg | 2 MA |",
+  "data": {
+   "type": "contundenti",
+   "notes": "A due mani, Maestria: Spingere"
+  }
+ },
+ "greatsword": {
+  "name": "Spadone",
+  "summary": "Arma da guerra da mischia · 2d6 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[2d6]] taglienti | Pesante, A due mani | Sfiorare | 3 kg | 50 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Pesante, A due mani, Maestria: Sfiorare"
+  }
+ },
+ "halberd": {
+  "name": "Alabarda",
+  "summary": "Arma da guerra da mischia · 1d10 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] taglienti | Pesante, Portata, A due mani | Fendere | 3 kg | 20 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Pesante, Portata, A due mani, Maestria: Fendere"
+  }
+ },
+ "half-plate-armor": {
+  "name": "Mezza armatura",
+  "summary": "Armatura media · CA 15 + modificatore di Des (max 2)",
+  "text": "*Armatura media (5 minuti per indossarla e 1 minuto per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 15 + modificatore di Des (max 2) | — | Svantaggio | 20 kg | 750 MO |",
+  "data": {
+   "notes": "CA 15 + modificatore di Des (max 2), svantaggio a Furtività"
+  }
+ },
+ "hand-crossbow": {
+  "name": "Balestra a mano",
+  "summary": "Arma da guerra a distanza · 1d6 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] perforanti | Munizioni (gittata 9/36; quadrello), Leggera, Ricarica | Irritare | 1,5 kg | 75 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 9/36; quadrello), Leggera, Ricarica, Maestria: Irritare"
+  }
+ },
+ "handaxe": {
+  "name": "Ascia",
+  "summary": "Arma semplice da mischia · 1d6 taglienti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] taglienti | Leggera, Lancio (gittata 6/18) | Irritare | 1 kg | 5 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Leggera, Lancio (gittata 6/18), Maestria: Irritare"
+  }
+ },
+ "healers-kit": {
+  "name": "Kit da guaritore",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 1,5 kg\n\nUn kit da guaritore ha dieci utilizzi. Con un'azione Usare, puoi spendere uno dei suoi utilizzi per stabilizzare una creatura Priva di sensi che ha 0 punti ferita senza dover effettuare una prova di Saggezza (Medicina)."
+ },
+ "heavy-crossbow": {
+  "name": "Balestra pesante",
+  "summary": "Arma da guerra a distanza · 1d10 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] perforanti | Munizioni (gittata 30/120; quadrello), Pesante, Ricarica, A due mani | Spingere | 9 kg | 50 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 30/120; quadrello), Pesante, Ricarica, A due mani, Maestria: Spingere"
+  }
+ },
+ "herbalism-kit": {
+  "name": "Borsa da erborista",
+  "summary": "Altri strumenti · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 1,5 kg\n\n**Usare:** Identificare una pianta (CD 10)\n\n**Creare:** antitossina, candela, kit da guaritore, pozione di guarigione"
+ },
+ "hide-armor": {
+  "name": "Armatura di pelle",
+  "summary": "Armatura media · CA 12 + modificatore di Des (max 2)",
+  "text": "*Armatura media (5 minuti per indossarla e 1 minuto per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 12 + modificatore di Des (max 2) | — | — | 6 kg | 10 MO |",
+  "data": {
+   "notes": "CA 12 + modificatore di Des (max 2)"
+  }
+ },
+ "holy-symbol": {
+  "name": "Simbolo sacro",
+  "summary": "Equipaggiamento da avventura · Variabile",
+  "text": "**Costo:** Variabile\n\n**Peso:** Variabile\n\nUn simbolo sacro ha una delle forme della tabella Simboli sacri ed è ingioiellato o dipinto per incanalare la magia divina. Un chierico o un paladino può usare un simbolo sacro come focus da incantatore.\n\nLa tabella indica se un simbolo sacro deve essere impugnato, indossato o raffigurato su un tessuto (come una tabarda o uno stendardo) o su uno scudo.\n\n#### Simboli sacri\n\n| Simbolo | Peso | Costo |\n|---|---|---|\n| Amuleto (indossato o impugnato) | 0,5 kg | 5 MO |\n| Emblema (raffigurato su un tessuto o su uno scudo) | — | 5 MO |\n| Reliquiario (impugnato) | 1 kg | 5 MO |"
+ },
+ "holy-water": {
+  "name": "Acqua santa",
+  "summary": "Equipaggiamento da avventura · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Peso:** 0,5 kg\n\nQuando effettui l'azione Attacco, puoi sostituire uno dei tuoi attacchi con il lancio di una fiasca di acqua santa. Bersaglia una creatura che puoi vedere entro 6 metri da te. Il bersaglio deve superare un tiro salvezza su Destrezza (CD pari a 8 più il tuo modificatore di Destrezza e il tuo bonus di competenza) o subire [[2d8]] danni radiosi, se è un immondo o un non morto."
+ },
+ "hunting-trap": {
+  "name": "Tagliola",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 12,5 kg\n\nCon un'azione Usare, puoi piazzare una tagliola, un anello d'acciaio dentato che scatta chiudendosi quando una creatura calpesta una piastra a pressione al centro. La tagliola è fissata con una pesante catena a un oggetto inamovibile, come un albero o un picchetto piantato nel terreno. Una creatura che calpesta la piastra deve superare un tiro salvezza su Destrezza con CD 13 o subire [[1d4]] danni perforanti e avere la velocità ridotta a 0 fino all'inizio del suo turno successivo. In seguito, finché la creatura non si libera dalla tagliola, il suo movimento è limitato dalla lunghezza della catena (di solito 90 centimetri). Una creatura può usare la sua azione per effettuare una prova di Forza (Atletica) con CD 13; se la supera, libera sé stessa o un'altra creatura entro la sua portata. Ogni prova fallita infligge 1 danno perforante alla creatura intrappolata."
+ },
+ "ink": {
+  "name": "Inchiostro",
+  "summary": "Equipaggiamento da avventura · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Peso:** —\n\nL'inchiostro è venduto in boccette da 30 millilitri, che contengono abbastanza inchiostro per scrivere circa 500 pagine."
+ },
+ "ink-pen": {
+  "name": "Penna",
+  "summary": "Equipaggiamento da avventura · 2 MR",
+  "text": "**Costo:** 2 MR\n\n**Peso:** —\n\nCon l'inchiostro, una penna serve per scrivere o disegnare."
+ },
+ "javelin": {
+  "name": "Giavellotto",
+  "summary": "Arma semplice da mischia · 1d6 perforanti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] perforanti | Lancio (gittata 9/36) | Rallentare | 1 kg | 5 MA |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Lancio (gittata 9/36), Maestria: Rallentare"
+  }
+ },
+ "jewelers-tools": {
+  "name": "Strumenti da gioielliere",
+  "summary": "Strumenti da artigiano · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 1 kg\n\n**Usare:** Stabilire il valore di una gemma (CD 15)\n\n**Creare:** focus arcano, simbolo sacro"
+ },
+ "jug": {
+  "name": "Brocca",
+  "summary": "Equipaggiamento da avventura · 2 MR",
+  "text": "**Costo:** 2 MR\n\n**Peso:** 2 kg\n\nUna brocca contiene fino a 4 litri."
+ },
+ "ladder": {
+  "name": "Scala",
+  "summary": "Equipaggiamento da avventura · 1 MA",
+  "text": "**Costo:** 1 MA\n\n**Peso:** 12,5 kg\n\nUna scala è alta 3 metri. Per salirla o scenderla devi arrampicarti."
+ },
+ "lamp": {
+  "name": "Lampada",
+  "summary": "Equipaggiamento da avventura · 5 MA",
+  "text": "**Costo:** 5 MA\n\n**Peso:** 0,5 kg\n\nUna lampada brucia olio come combustibile e proietta luce intensa in un raggio di 4,5 metri e luce fioca per altri 9 metri."
+ },
+ "lance": {
+  "name": "Lancia da cavaliere",
+  "summary": "Arma da guerra da mischia · 1d10 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] perforanti | Pesante, Portata, A due mani (se non in sella) | Rovesciare | 3 kg | 10 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Pesante, Portata, A due mani (se non in sella), Maestria: Rovesciare"
+  }
+ },
+ "lantern-bullseye": {
+  "name": "Lanterna a lente sporgente",
+  "summary": "Equipaggiamento da avventura · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Peso:** 1 kg\n\nUna lanterna a lente sporgente brucia olio come combustibile e proietta luce intensa in un cono di 18 metri e luce fioca per altri 18 metri."
+ },
+ "lantern-hooded": {
+  "name": "Lanterna schermabile",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 1 kg\n\nUna lanterna schermabile brucia olio come combustibile e proietta luce intensa in un raggio di 9 metri e luce fioca per altri 9 metri. Con un'azione bonus, puoi abbassare lo schermo, riducendo la luce a luce fioca in un raggio di 1,5 metri, o rialzarlo."
+ },
+ "leather-armor": {
+  "name": "Armatura di cuoio",
+  "summary": "Armatura leggera · CA 11 + modificatore di Des",
+  "text": "*Armatura leggera (1 minuto per indossarla o toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 11 + modificatore di Des | — | — | 5 kg | 10 MO |",
+  "data": {
+   "notes": "CA 11 + modificatore di Des"
+  }
+ },
+ "leatherworkers-tools": {
+  "name": "Strumenti da conciatore",
+  "summary": "Strumenti da artigiano · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Aggiungere un decoro a un oggetto di cuoio (CD 10)\n\n**Creare:** fionda, frusta, armatura di pelle, armatura di cuoio, armatura di cuoio borchiato, zaino, custodia per quadrelli, custodia per mappe o pergamene, pergamena, borsa, faretra, otre"
+ },
+ "light-crossbow": {
+  "name": "Balestra leggera",
+  "summary": "Arma semplice a distanza · 1d8 perforanti",
+  "text": "*Armi semplici a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti | Munizioni (gittata 24/96; quadrello), Ricarica, A due mani | Rallentare | 2,5 kg | 25 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 24/96; quadrello), Ricarica, A due mani, Maestria: Rallentare"
+  }
+ },
+ "light-hammer": {
+  "name": "Martello leggero",
+  "summary": "Arma semplice da mischia · 1d4 contundenti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] contundenti | Leggera, Lancio (gittata 6/18) | Intaccare | 1 kg | 2 MO |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Leggera, Lancio (gittata 6/18), Maestria: Intaccare"
+  }
+ },
+ "lock": {
+  "name": "Serratura",
+  "summary": "Equipaggiamento da avventura · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Peso:** 0,5 kg\n\nUna serratura viene venduta con la sua chiave. Senza la chiave, una creatura può usare gli arnesi da scasso per scassinare questa serratura superando una prova di Destrezza (Rapidità di mano) con CD 15."
+ },
+ "longbow": {
+  "name": "Arco lungo",
+  "summary": "Arma da guerra a distanza · 1d8 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti | Munizioni (gittata 45/180; freccia), Pesante, A due mani | Rallentare | 1 kg | 50 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 45/180; freccia), Pesante, A due mani, Maestria: Rallentare"
+  }
+ },
+ "longsword": {
+  "name": "Spada lunga",
+  "summary": "Arma da guerra da mischia · 1d8 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] taglienti | Versatile (1d10) | Fiaccare | 1,5 kg | 15 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Versatile (1d10), Maestria: Fiaccare"
+  }
+ },
+ "mace": {
+  "name": "Mazza",
+  "summary": "Arma semplice da mischia · 1d6 contundenti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] contundenti |  | Fiaccare | 2 kg | 5 MO |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Maestria: Fiaccare"
+  }
+ },
+ "magnifying-glass": {
+  "name": "Lente d'ingrandimento",
+  "summary": "Equipaggiamento da avventura · 100 MO",
+  "text": "**Costo:** 100 MO\n\n**Peso:** —\n\nUna lente d'ingrandimento concede vantaggio a qualsiasi prova di caratteristica effettuata per valutare o esaminare un oggetto molto dettagliato. Accendere un fuoco con una lente d'ingrandimento richiede una luce intensa come quella del sole da concentrare, esca da incendiare e circa 5 minuti perché il fuoco si accenda."
+ },
+ "manacles": {
+  "name": "Manette",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 3 kg\n\nCon un'azione Usare, puoi usare le manette per legare una creatura Piccola o Media non consenziente entro 1,5 metri da te che ha la condizione Afferrato, Incapacitato o Trattenuto, se superi una prova di Destrezza (Rapidità di mano) con CD 13. Finché è legata, una creatura ha svantaggio ai tiri per colpire, ed è Trattenuta se le manette sono collegate a una catena o a un gancio fissati sul posto. Per liberarsi dalle manette serve superare una prova di Destrezza (Rapidità di mano) con CD 20 come azione. Per spezzarle serve superare una prova di Forza (Atletica) con CD 25 come azione.\n\nOgni paio di manette viene venduto con una chiave. Senza la chiave, una creatura può usare gli arnesi da scasso per scassinare la serratura delle manette superando una prova di Destrezza (Rapidità di mano) con CD 15."
+ },
+ "map": {
+  "name": "Mappa",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** —\n\nSe consulti una mappa accurata, ottieni bonus +5 alle prove di Saggezza (Sopravvivenza) che effettui per orientarti nel luogo che vi è rappresentato."
+ },
+ "masons-tools": {
+  "name": "Strumenti da muratore",
+  "summary": "Strumenti da artigiano · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Caratteristica:** Forza\n\n**Peso:** 4 kg\n\n**Usare:** Scolpire un simbolo o un foro nella pietra (CD 10)\n\n**Creare:** carrucola"
+ },
+ "maul": {
+  "name": "Maglio",
+  "summary": "Arma da guerra da mischia · 2d6 contundenti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[2d6]] contundenti | Pesante, A due mani | Rovesciare | 5 kg | 10 MO |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Pesante, A due mani, Maestria: Rovesciare"
+  }
+ },
+ "mirror": {
+  "name": "Specchio",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** 0,25 kg\n\nUno specchio d'acciaio da tenere in mano è utile per la cura della persona, ma anche per sbirciare dietro gli angoli e per riflettere la luce come segnale."
+ },
+ "morningstar": {
+  "name": "Morning star",
+  "summary": "Arma da guerra da mischia · 1d8 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti |  | Fiaccare | 2 kg | 15 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Maestria: Fiaccare"
+  }
+ },
+ "musical-instrument": {
+  "name": "Strumento musicale",
+  "summary": "Altri strumenti · Variabile",
+  "text": "**Costo:** Variabile\n\n**Caratteristica:** Carisma\n\n**Peso:** Variabile\n\n**Usare:** Suonare una melodia conosciuta (CD 10) o improvvisare una canzone (CD 15)\n\n**Varianti:** cornamusa (30 MO, 3 kg), tamburo (6 MO, 1,5 kg), salterio (25 MO, 5 kg), flauto (2 MO, 0,5 kg), corno (3 MO, 1 kg), liuto (35 MO, 1 kg), lira (30 MO, 1 kg), flauto di Pan (12 MO, 1 kg), ciaramella (2 MO, 0,5 kg), viola (30 MO, 0,5 kg)"
+ },
+ "musket": {
+  "name": "Moschetto",
+  "summary": "Arma da guerra a distanza · 1d12 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d12]] perforanti | Munizioni (gittata 12/36; proiettile), Ricarica, A due mani | Rallentare | 5 kg | 500 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 12/36; proiettile), Ricarica, A due mani, Maestria: Rallentare"
+  }
+ },
+ "navigators-tools": {
+  "name": "Strumenti da navigatore",
+  "summary": "Altri strumenti · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Caratteristica:** Saggezza\n\n**Peso:** 1 kg\n\n**Usare:** Tracciare una rotta (CD 10) o determinare la posizione osservando le stelle (CD 15)"
+ },
+ "net": {
+  "name": "Rete",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 1,5 kg\n\nQuando effettui l'azione Attacco, puoi sostituire uno dei tuoi attacchi con il lancio di una rete. Bersaglia una creatura che puoi vedere entro 4,5 metri da te. Il bersaglio deve superare un tiro salvezza su Destrezza (CD pari a 8 più il tuo modificatore di Destrezza e il tuo bonus di competenza) o avere la condizione Trattenuto finché non si libera. Il bersaglio supera automaticamente il tiro salvezza se è Enorme o più grande.\n\nPer liberarsi, il bersaglio o una creatura entro 1,5 metri da esso deve usare un'azione per effettuare una prova di Forza (Atletica) con CD 10; se la supera, la creatura trattenuta è libera. Anche distruggere la rete (CA 10; 5 PF; immunità ai danni contundenti, psichici e da veleno) libera il bersaglio, ponendo fine all'effetto."
+ },
+ "oil": {
+  "name": "Olio",
+  "summary": "Equipaggiamento da avventura · 1 MA",
+  "text": "**Costo:** 1 MA\n\n**Peso:** 0,5 kg\n\nPuoi cospargere d'olio una creatura, un oggetto o uno spazio, oppure usarlo come combustibile, come descritto di seguito.\n\n**Cospargere una creatura o un oggetto.** Quando effettui l'azione Attacco, puoi sostituire uno dei tuoi attacchi con il lancio di una fiasca d'olio. Bersaglia una creatura o un oggetto entro 6 metri da te. Il bersaglio deve superare un tiro salvezza su Destrezza (CD pari a 8 più il tuo modificatore di Destrezza e il tuo bonus di competenza) o venire ricoperto d'olio. Se il bersaglio subisce danni da fuoco prima che l'olio si asciughi (dopo 1 minuto), subisce altri 5 danni da fuoco dall'olio in fiamme.\n\n**Cospargere uno spazio.** Puoi effettuare l'azione Usare per versare una fiasca d'olio su un terreno piano e coprire un'area quadrata di 1,5 metri di lato entro 1,5 metri da te. Se viene acceso, l'olio brucia fino alla fine del turno 2 round dopo l'accensione (cioè 12 secondi) e infligge 5 danni da fuoco a qualsiasi creatura che entra nell'area o vi termina il suo turno. Una creatura può subire questi danni solo una volta per turno.\n\n**Combustibile.** L'olio serve da combustibile per lampade e lanterne. Una volta accesa, una fiasca d'olio brucia per 6 ore in una lampada o in una lanterna. Non serve che la durata sia continuativa: puoi spegnere l'olio che brucia (con un'azione Usare) e riaccenderlo finché non ha bruciato per un totale di 6 ore."
+ },
+ "padded-armor": {
+  "name": "Armatura imbottita",
+  "summary": "Armatura leggera · CA 11 + modificatore di Des",
+  "text": "*Armatura leggera (1 minuto per indossarla o toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 11 + modificatore di Des | — | Svantaggio | 4 kg | 5 MO |",
+  "data": {
+   "notes": "CA 11 + modificatore di Des, svantaggio a Furtività"
+  }
+ },
+ "painters-supplies": {
+  "name": "Strumenti da pittore",
+  "summary": "Strumenti da artigiano · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Caratteristica:** Saggezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Dipingere un'immagine riconoscibile di qualcosa che hai visto (CD 10)\n\n**Creare:** focus druidico, simbolo sacro"
+ },
+ "paper": {
+  "name": "Carta",
+  "summary": "Equipaggiamento da avventura · 2 MA",
+  "text": "**Costo:** 2 MA\n\n**Peso:** —\n\nUn foglio di carta può contenere circa 250 parole scritte a mano."
+ },
+ "parchment": {
+  "name": "Pergamena",
+  "summary": "Equipaggiamento da avventura · 1 MA",
+  "text": "**Costo:** 1 MA\n\n**Peso:** —\n\nUn foglio di pergamena può contenere circa 250 parole scritte a mano."
+ },
+ "perfume": {
+  "name": "Profumo",
+  "summary": "Equipaggiamento da avventura · 5 MO",
+  "text": "**Costo:** 5 MO\n\n**Peso:** —\n\nIl profumo è venduto in fiale da 120 millilitri. Per 1 ora dopo esserti messo il profumo, hai vantaggio alle prove di Carisma (Persuasione) effettuate per influenzare un umanoide Indifferente entro 1,5 metri da te."
+ },
+ "pike": {
+  "name": "Picca",
+  "summary": "Arma da guerra da mischia · 1d10 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] perforanti | Pesante, Portata, A due mani | Spingere | 9 kg | 5 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Pesante, Portata, A due mani, Maestria: Spingere"
+  }
+ },
+ "pistol": {
+  "name": "Pistola",
+  "summary": "Arma da guerra a distanza · 1d10 perforanti",
+  "text": "*Armi da guerra a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d10]] perforanti | Munizioni (gittata 9/27; proiettile), Ricarica | Irritare | 1,5 kg | 250 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 9/27; proiettile), Ricarica, Maestria: Irritare"
+  }
+ },
+ "plate-armor": {
+  "name": "Armatura completa",
+  "summary": "Armatura pesante · CA 18",
+  "text": "*Armatura pesante (10 minuti per indossarla e 5 minuti per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 18 | For 15 | Svantaggio | 32,5 kg | 1.500 MO |",
+  "data": {
+   "notes": "CA 18, svantaggio a Furtività"
+  }
+ },
+ "poison-basic": {
+  "name": "Veleno base",
+  "summary": "Equipaggiamento da avventura · 100 MO",
+  "text": "**Costo:** 100 MO\n\n**Peso:** —\n\nCon un'azione bonus, puoi usare una fiala di veleno base per ricoprire un'arma o fino a tre munizioni. Una creatura che subisce danni perforanti o taglienti dall'arma o dalle munizioni avvelenate subisce altri [[1d4]] danni da veleno. Una volta applicato, il veleno resta efficace per 1 minuto o finché i suoi danni non vengono inflitti, a seconda di quale evento si verifica per primo."
+ },
+ "poisoners-kit": {
+  "name": "Borsa da avvelenatore",
+  "summary": "Altri strumenti · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 1 kg\n\n**Usare:** Individuare un oggetto avvelenato (CD 10)\n\n**Creare:** veleno base"
+ },
+ "pole": {
+  "name": "Asta",
+  "summary": "Equipaggiamento da avventura · 5 MR",
+  "text": "**Costo:** 5 MR\n\n**Peso:** 3,5 kg\n\nUn'asta è lunga 3 metri. Puoi usarla per toccare qualcosa fino a 3 metri di distanza. Se devi effettuare una prova di Forza (Atletica) come parte di un salto in alto o in lungo, puoi usare l'asta per darti lo slancio, ottenendo vantaggio alla prova."
+ },
+ "pot-iron": {
+  "name": "Pentola di ferro",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 5 kg\n\nUna pentola di ferro contiene fino a 4 litri."
+ },
+ "potion-of-healing": {
+  "name": "Pozione di guarigione",
+  "summary": "Equipaggiamento da avventura · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Peso:** 0,25 kg\n\nQuesta pozione è un oggetto magico. Con un'azione bonus, puoi berla o somministrarla a un'altra creatura entro 1,5 metri da te. La creatura che beve il fluido rosso magico in questa fiala recupera [[2d4+2|2d4 + 2]] punti ferita."
+ },
+ "potters-tools": {
+  "name": "Strumenti da vasaio",
+  "summary": "Strumenti da artigiano · 10 MO",
+  "text": "**Costo:** 10 MO\n\n**Caratteristica:** Intelligenza\n\n**Peso:** 1,5 kg\n\n**Usare:** Capire che cosa ha contenuto un oggetto di ceramica nelle ultime 24 ore (CD 15)\n\n**Creare:** brocca, lampada"
+ },
+ "pouch": {
+  "name": "Borsa",
+  "summary": "Equipaggiamento da avventura · 5 MA",
+  "text": "**Costo:** 5 MA\n\n**Peso:** 0,5 kg\n\nUna borsa contiene fino a 3 kg in un volume di 6 litri."
+ },
+ "priests-pack": {
+  "name": "Dotazione da sacerdote",
+  "summary": "Equipaggiamento da avventura · 33 MO",
+  "text": "**Costo:** 33 MO\n\n**Peso:** 14,5 kg\n\nUna dotazione da sacerdote contiene gli oggetti seguenti: zaino, coperta, acqua santa, lampada, razioni per 7 giorni, veste e acciarino."
+ },
+ "quarterstaff": {
+  "name": "Bastone ferrato",
+  "summary": "Arma semplice da mischia · 1d6 contundenti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] contundenti | Versatile (1d8) | Rovesciare | 2 kg | 2 MA |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Versatile (1d8), Maestria: Rovesciare"
+  }
+ },
+ "quiver": {
+  "name": "Faretra",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 0,5 kg\n\nUna faretra contiene fino a 20 frecce."
+ },
+ "ram-portable": {
+  "name": "Ariete portatile",
+  "summary": "Equipaggiamento da avventura · 4 MO",
+  "text": "**Costo:** 4 MO\n\n**Peso:** 17,5 kg\n\nPuoi usare un ariete portatile per sfondare porte. Quando lo fai, ottieni bonus +4 alla prova di Forza. Un altro personaggio può aiutarti a usare l'ariete, dandoti vantaggio a questa prova."
+ },
+ "rapier": {
+  "name": "Stocco",
+  "summary": "Arma da guerra da mischia · 1d8 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti | Accurata | Irritare | 1 kg | 25 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Accurata, Maestria: Irritare"
+  }
+ },
+ "rations": {
+  "name": "Razioni",
+  "summary": "Equipaggiamento da avventura · 5 MA",
+  "text": "**Costo:** 5 MA\n\n**Peso:** 1 kg\n\nLe razioni sono cibo pronto per il viaggio: carne essiccata, frutta secca, gallette e noci. Vedi «Malnutrizione» nel «Glossario delle regole» per i rischi del non mangiare."
+ },
+ "ring-mail": {
+  "name": "Corazza ad anelli",
+  "summary": "Armatura pesante · CA 14",
+  "text": "*Armatura pesante (10 minuti per indossarla e 5 minuti per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 14 | — | Svantaggio | 20 kg | 30 MO |",
+  "data": {
+   "notes": "CA 14, svantaggio a Furtività"
+  }
+ },
+ "robe": {
+  "name": "Veste",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 2 kg\n\nUna veste ha un significato professionale o cerimoniale. Alcuni eventi e luoghi ammettono solo persone che indossano una veste di certi colori o con certi simboli."
+ },
+ "rope": {
+  "name": "Corda",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 2,5 kg\n\nCon un'azione Usare, puoi fare un nodo con la corda se superi una prova di Destrezza (Rapidità di mano) con CD 10. La corda può essere spezzata superando una prova di Forza (Atletica) con CD 20.\n\nPuoi legare con la corda una creatura non consenziente solo se ha la condizione Afferrato, Incapacitato o Trattenuto. Se le gambe della creatura sono legate, la creatura ha la condizione Trattenuto finché non si libera. Per liberarsi dalla corda, la creatura deve superare una prova di Destrezza (Acrobazia) con CD 15 come azione."
+ },
+ "sack": {
+  "name": "Sacco",
+  "summary": "Equipaggiamento da avventura · 1 MR",
+  "text": "**Costo:** 1 MR\n\n**Peso:** 0,25 kg\n\nUn sacco contiene fino a 15 kg in un volume di 30 litri."
+ },
+ "scale-mail": {
+  "name": "Corazza di scaglie",
+  "summary": "Armatura media · CA 14 + modificatore di Des (max 2)",
+  "text": "*Armatura media (5 minuti per indossarla e 1 minuto per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 14 + modificatore di Des (max 2) | — | Svantaggio | 22,5 kg | 50 MO |",
+  "data": {
+   "notes": "CA 14 + modificatore di Des (max 2), svantaggio a Furtività"
+  }
+ },
+ "scholars-pack": {
+  "name": "Dotazione da studioso",
+  "summary": "Equipaggiamento da avventura · 40 MO",
+  "text": "**Costo:** 40 MO\n\n**Peso:** 11 kg\n\nUna dotazione da studioso contiene gli oggetti seguenti: zaino, libro, inchiostro, penna, lampada, 10 fiasche d'olio, 10 fogli di pergamena e acciarino."
+ },
+ "scimitar": {
+  "name": "Scimitarra",
+  "summary": "Arma da guerra da mischia · 1d6 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] taglienti | Accurata, Leggera | Intaccare | 1,5 kg | 25 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Accurata, Leggera, Maestria: Intaccare"
+  }
+ },
+ "shield": {
+  "name": "Scudo",
+  "summary": "Scudo · CA +2",
+  "text": "*Scudo (azione Usare per imbracciarlo o toglierlo)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| +2 | — | — | 3 kg | 10 MO |",
+  "data": {
+   "notes": "CA +2"
+  }
+ },
+ "shortbow": {
+  "name": "Arco corto",
+  "summary": "Arma semplice a distanza · 1d6 perforanti",
+  "text": "*Armi semplici a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] perforanti | Munizioni (gittata 24/96; freccia), A due mani | Irritare | 1 kg | 25 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Munizioni (gittata 24/96; freccia), A due mani, Maestria: Irritare"
+  }
+ },
+ "shortsword": {
+  "name": "Spada corta",
+  "summary": "Arma da guerra da mischia · 1d6 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] perforanti | Accurata, Leggera | Irritare | 1 kg | 10 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Accurata, Leggera, Maestria: Irritare"
+  }
+ },
+ "shovel": {
+  "name": "Pala",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 2,5 kg\n\nLavorando per 1 ora, puoi usare una pala per scavare una buca di 1,5 metri per lato nel terreno o in un materiale simile."
+ },
+ "sickle": {
+  "name": "Falcetto",
+  "summary": "Arma semplice da mischia · 1d4 taglienti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] taglienti | Leggera | Intaccare | 1 kg | 1 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Leggera, Maestria: Intaccare"
+  }
+ },
+ "signal-whistle": {
+  "name": "Fischietto da segnalazione",
+  "summary": "Equipaggiamento da avventura · 5 MR",
+  "text": "**Costo:** 5 MR\n\n**Peso:** —\n\nQuando lo suoni con un'azione Usare, un fischietto da segnalazione produce un suono udibile fino a 180 metri di distanza."
+ },
+ "sling": {
+  "name": "Fionda",
+  "summary": "Arma semplice a distanza · 1d4 contundenti",
+  "text": "*Armi semplici a distanza*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] contundenti | Munizioni (gittata 9/36; proiettile) | Rallentare | — | 1 MA |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Munizioni (gittata 9/36; proiettile), Maestria: Rallentare"
+  }
+ },
+ "smiths-tools": {
+  "name": "Strumenti da fabbro",
+  "summary": "Strumenti da artigiano · 20 MO",
+  "text": "**Costo:** 20 MO\n\n**Caratteristica:** Forza\n\n**Peso:** 4 kg\n\n**Usare:** Forzare una porta o un contenitore (CD 20)\n\n**Creare:** qualsiasi arma da mischia (tranne randello, randello pesante, bastone ferrato e frusta), armatura media (tranne armatura di pelle), armatura pesante, biglie, secchio, triboli, catena, piede di porco, proiettili per armi da fuoco, rampino, pentola di ferro, chiodi di ferro, proiettili per fionda"
+ },
+ "spear": {
+  "name": "Lancia",
+  "summary": "Arma semplice da mischia · 1d6 perforanti",
+  "text": "*Armi semplici da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d6]] perforanti | Lancio (gittata 6/18), Versatile (1d8) | Fiaccare | 1,5 kg | 1 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Lancio (gittata 6/18), Versatile (1d8), Maestria: Fiaccare"
+  }
+ },
+ "spell-scroll": {
+  "name": "Pergamena magica",
+  "summary": "Equipaggiamento da avventura · Trucchetto, 30 MO; 1° livello, 50 MO",
+  "text": "**Costo:** Trucchetto, 30 MO; 1° livello, 50 MO\n\n**Peso:** —\n\nUna *pergamena magica* (trucchetto) o una *pergamena magica* (1° livello) è un oggetto magico che riporta le parole di un trucchetto o di un incantesimo di 1° livello, rispettivamente, stabilito da chi ha creato la pergamena. Se l'incantesimo è nella lista degli incantesimi della tua classe, puoi leggere la pergamena e lanciare l'incantesimo con il suo normale tempo di lancio e senza fornire alcuna componente materiale.\n\nSe l'incantesimo richiede un tiro salvezza o un tiro per colpire, la CD del tiro salvezza dell'incantesimo è 13 e il bonus di attacco è +5. La pergamena si disintegra quando il lancio è completato."
+ },
+ "spikes-iron": {
+  "name": "Chiodi di ferro",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** 2,5 kg\n\nI chiodi di ferro sono venduti in fasci da dieci. Con un'azione Usare, puoi usare un oggetto contundente, come un martello leggero, per piantare un chiodo nel legno, nella terra o in un materiale simile. Puoi farlo per bloccare una porta o per legare poi al chiodo una corda o una catena."
+ },
+ "splint-armor": {
+  "name": "Corazza a strisce",
+  "summary": "Armatura pesante · CA 17",
+  "text": "*Armatura pesante (10 minuti per indossarla e 5 minuti per toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 17 | For 15 | Svantaggio | 30 kg | 200 MO |",
+  "data": {
+   "notes": "CA 17, svantaggio a Furtività"
+  }
+ },
+ "spyglass": {
+  "name": "Cannocchiale",
+  "summary": "Equipaggiamento da avventura · 1.000 MO",
+  "text": "**Costo:** 1.000 MO\n\n**Peso:** 0,5 kg\n\nGli oggetti osservati attraverso un cannocchiale appaiono ingranditi al doppio delle loro dimensioni."
+ },
+ "string": {
+  "name": "Spago",
+  "summary": "Equipaggiamento da avventura · 1 MA",
+  "text": "**Costo:** 1 MA\n\n**Peso:** —\n\nLo spago è lungo 3 metri. Puoi farci un nodo con un'azione Usare."
+ },
+ "studded-leather-armor": {
+  "name": "Armatura di cuoio borchiato",
+  "summary": "Armatura leggera · CA 12 + modificatore di Des",
+  "text": "*Armatura leggera (1 minuto per indossarla o toglierla)*\n\n| Classe Armatura (CA) | Forza | Furtività | Peso | Costo |\n|---|---|---|---|---|\n| 12 + modificatore di Des | — | — | 6,5 kg | 45 MO |",
+  "data": {
+   "notes": "CA 12 + modificatore di Des"
+  }
+ },
+ "tent": {
+  "name": "Tenda",
+  "summary": "Equipaggiamento da avventura · 2 MO",
+  "text": "**Costo:** 2 MO\n\n**Peso:** 10 kg\n\nIn una tenda dormono fino a due creature Piccole o Medie."
+ },
+ "thieves-tools": {
+  "name": "Arnesi da scasso",
+  "summary": "Altri strumenti · 25 MO",
+  "text": "**Costo:** 25 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 0,5 kg\n\n**Usare:** Scassinare una serratura (CD 15) o disattivare una trappola (CD 15)"
+ },
+ "tinderbox": {
+  "name": "Acciarino",
+  "summary": "Equipaggiamento da avventura · 5 MA",
+  "text": "**Costo:** 5 MA\n\n**Peso:** 0,5 kg\n\nUn acciarino è un piccolo contenitore con pietra focaia, acciaio ed esca (di solito stoffa asciutta imbevuta di olio leggero) usati per accendere un fuoco. Usarlo per accendere una candela, una lampada, una lanterna o una torcia, o qualsiasi altra cosa con combustibile esposto, richiede un'azione bonus. Accendere qualsiasi altro fuoco richiede 1 minuto."
+ },
+ "tinkers-tools": {
+  "name": "Strumenti da inventore",
+  "summary": "Strumenti da artigiano · 50 MO",
+  "text": "**Costo:** 50 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 5 kg\n\n**Usare:** Assemblare un oggetto Minuscolo fatto di rottami, che si smonta in 1 minuto (CD 20)\n\n**Creare:** moschetto, pistola, campanella, lanterna a lente sporgente, fiasca, lanterna schermabile, tagliola, serratura, manette, specchio, pala, fischietto da segnalazione, acciarino"
+ },
+ "torch": {
+  "name": "Torcia",
+  "summary": "Equipaggiamento da avventura · 1 MR",
+  "text": "**Costo:** 1 MR\n\n**Peso:** 0,5 kg\n\nUna torcia brucia per 1 ora, proiettando luce intensa in un raggio di 6 metri e luce fioca per altri 6 metri. Quando effettui l'azione Attacco, puoi attaccare con la torcia, usandola come un'arma semplice da mischia. Se colpisci, il bersaglio subisce 1 danno da fuoco."
+ },
+ "trident": {
+  "name": "Tridente",
+  "summary": "Arma da guerra da mischia · 1d8 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti | Lancio (gittata 6/18), Versatile (1d10) | Rovesciare | 2 kg | 5 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Lancio (gittata 6/18), Versatile (1d10), Maestria: Rovesciare"
+  }
+ },
+ "vial": {
+  "name": "Fiala",
+  "summary": "Equipaggiamento da avventura · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Peso:** —\n\nUna fiala contiene fino a 120 millilitri."
+ },
+ "war-pick": {
+  "name": "Piccone da guerra",
+  "summary": "Arma da guerra da mischia · 1d8 perforanti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] perforanti | Versatile (1d10) | Fiaccare | 1 kg | 5 MO |",
+  "data": {
+   "type": "perforanti",
+   "notes": "Versatile (1d10), Maestria: Fiaccare"
+  }
+ },
+ "warhammer": {
+  "name": "Martello da guerra",
+  "summary": "Arma da guerra da mischia · 1d8 contundenti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d8]] contundenti | Versatile (1d10) | Spingere | 2,5 kg | 15 MO |",
+  "data": {
+   "type": "contundenti",
+   "notes": "Versatile (1d10), Maestria: Spingere"
+  }
+ },
+ "waterskin": {
+  "name": "Otre",
+  "summary": "Equipaggiamento da avventura · 2 MA",
+  "text": "**Costo:** 2 MA\n\n**Peso:** 2,5 kg (piena)\n\nUn otre contiene fino a 2 litri. Se non bevi abbastanza acqua, rischi la disidratazione (vedi «Glossario delle regole»)."
+ },
+ "weavers-tools": {
+  "name": "Strumenti da tessitore",
+  "summary": "Strumenti da artigiano · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Rammendare uno strappo in un abito (CD 10) o cucire un decoro Minuscolo (CD 10)\n\n**Creare:** armatura imbottita, cesto, sacco a pelo, coperta, abiti pregiati, rete, veste, corda, sacco, spago, tenda, abiti da viaggiatore"
+ },
+ "whip": {
+  "name": "Frusta",
+  "summary": "Arma da guerra da mischia · 1d4 taglienti",
+  "text": "*Armi da guerra da mischia*\n\n| Danni | Proprietà | Maestria | Peso | Costo |\n|---|---|---|---|---|\n| [[1d4]] taglienti | Accurata, Portata | Rallentare | 1,5 kg | 2 MO |",
+  "data": {
+   "type": "taglienti",
+   "notes": "Accurata, Portata, Maestria: Rallentare"
+  }
+ },
+ "woodcarvers-tools": {
+  "name": "Strumenti da intagliatore",
+  "summary": "Strumenti da artigiano · 1 MO",
+  "text": "**Costo:** 1 MO\n\n**Caratteristica:** Destrezza\n\n**Peso:** 2,5 kg\n\n**Usare:** Intagliare un motivo nel legno (CD 10)\n\n**Creare:** randello, randello pesante, bastone ferrato, armi a distanza (tranne pistola, moschetto e fionda), focus arcano, frecce, quadrelli, focus druidico, penna, aghi"
+ }
+}

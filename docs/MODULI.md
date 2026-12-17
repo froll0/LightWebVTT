@@ -382,7 +382,7 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   note del master.
 - **Compendio** (dalla 0.3), generato dal PDF ufficiale con
   `tools/srd52-extract.py`: 330 mostri, 339 incantesimi, 258 oggetti
-  magici, 149 voci di equipaggiamento (armi, armature, strumenti, oggetti
+  magici, 157 voci di equipaggiamento (armi, armature, strumenti, oggetti
   d'avventura), 17 talenti, specie e background, 155 voci di regole e
   condizioni (il glossario).
 - **Classi** (0.4, fatto; progetto approvato sul mockup
@@ -423,7 +423,8 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   - *Stato*: regole e condizioni (155 voci) e classi (62 voci: classi,
     sottoclassi, suppliche occulte e opzioni di metamagia, con i privilegi
     di "Aggiungi alla scheda"), incantesimi (339 voci), origini (13 voci:
-    background e specie) e talenti (17 voci) tradotti per intero.
+    background e specie), talenti (17 voci) ed equipaggiamento (157 voci,
+    con pesi in chilogrammi e monete italiane) tradotti per intero.
 
 ## 8. Documentazione per chi sviluppa moduli
 

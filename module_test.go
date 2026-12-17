@@ -274,7 +274,7 @@ func TestCompendium(t *testing.T) {
 	for _, c := range m.comp {
 		counts[c.ID] = c.Count
 	}
-	for id, min := range map[string]int{"monsters": 300, "spells": 330, "items": 250, "equipment": 140, "classes": 60, "feats": 15, "origins": 13, "rules": 150} {
+	for id, min := range map[string]int{"monsters": 300, "spells": 330, "items": 250, "equipment": 155, "classes": 60, "feats": 15, "origins": 13, "rules": 150} {
 		if counts[id] < min {
 			t.Errorf("raccolta %s: %d voci, attese almeno %d", id, counts[id], min)
 		}
@@ -341,6 +341,23 @@ func TestCompendium(t *testing.T) {
 	}
 	if err := json.Unmarshal(m.Entry("feats", "alert"), &rule); err != nil || rule.Name["it"] != "Allerta" {
 		t.Fatalf("talento tradotto: %v %+v", err, rule)
+	}
+	// equipaggiamento: pesi in chilogrammi, monete italiane, dati della scheda tradotti
+	var eq struct {
+		Name, Text map[string]string
+		Data       map[string]json.RawMessage
+	}
+	if err := json.Unmarshal(m.Entry("equipment", "dagger"), &eq); err != nil || eq.Name["it"] != "Pugnale" ||
+		!strings.Contains(eq.Text["it"], "Lancio (gittata 6/18) | Intaccare | 0,5 kg | 2 MO |") ||
+		string(eq.Data["type"]) != `{"en":"Piercing","it":"perforanti"}` || string(eq.Data["dmg"]) != `"1d4"` {
+		t.Fatalf("pugnale: %v %+v", err, eq)
+	}
+	// gli oggetti dell'ultima pagina ci sono, e la tabella dei pesi non è più nelle munizioni
+	if err := json.Unmarshal(m.Entry("equipment", "waterskin"), &eq); err != nil || !strings.Contains(eq.Text["en"], "**Weight:** 5 lb. (full)") {
+		t.Fatalf("otre: %v %+v", err, eq)
+	}
+	if err := json.Unmarshal(m.Entry("equipment", "ammunition"), &eq); err != nil || strings.Contains(eq.Text["en"], "Adventuring Gear") {
+		t.Fatalf("munizioni: %v %+v", err, eq)
 	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
