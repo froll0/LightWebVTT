@@ -424,8 +424,10 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
     sottoclassi, suppliche occulte e opzioni di metamagia, con i privilegi
     di "Aggiungi alla scheda"), incantesimi (339 voci), origini (13 voci:
     background e specie), talenti (17 voci), equipaggiamento (157 voci,
-    con pesi in chilogrammi e monete italiane) e oggetti magici (258 voci)
-    tradotti per intero. Restano da tradurre i mostri.
+    con pesi in chilogrammi e monete italiane), oggetti magici (258 voci)
+    e mostri (330 voci, con il blocco statistiche in italiano e le distanze
+    in metri) tradotti per intero: tutto l'SRD 5.2.1 è disponibile in
+    italiano.
 
 ## 8. Documentazione per chi sviluppa moduli
 

@@ -371,6 +371,11 @@ func TestCompendium(t *testing.T) {
 	if err := json.Unmarshal(m.Entry("items", "staff-of-healing"), &eq); err != nil || !strings.Contains(eq.Text["it"], "| Cura ferite di massa | 5 |") {
 		t.Fatalf("bastone della guarigione: %v %+v", err, eq)
 	}
+	if err := json.Unmarshal(m.Entry("monsters", "goblin-warrior"), &eq); err != nil || eq.Name["it"] != "Guerriero goblin" ||
+		!strings.Contains(eq.Text["it"], "**CA** 15") || !strings.Contains(eq.Text["it"], "#### Azioni") ||
+		!strings.Contains(string(eq.Data["attacks"]), `"name":"Scimitarra"`) {
+		t.Fatalf("guerriero goblin: %v %+v", err, eq)
+	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}

@@ -46,21 +46,23 @@ const SHOTS = process.env.SHOTS;
   await gm.fill('#comp-q', 'goblin');
   await gm.waitForSelector('#comp-res [data-entry="monsters/goblin-boss"]');
   await gm.click('#comp-res [data-entry="monsters/goblin-warrior"]');
-  await gm.waitForSelector('#comp-det h3:has-text("Goblin Warrior")');
-  ok((await gm.textContent('#comp-det h3 .tag')) === 'in inglese', 'una voce non ancora tradotta ha il segno «in inglese»');
+  await gm.waitForSelector('#comp-det h3:has-text("Guerriero goblin")');
+  ok(await gm.$$eval('#comp-det h3 .tag', x => x.length) === 0, 'i mostri sono tradotti: niente segno «in inglese»');
+  await gm.waitForSelector('#comp-det :text-is("Azioni")');
+  ok(true, 'il blocco statistiche è in italiano');
   ok(await gm.$$eval('#comp-det table.ct', x => x.length) === 1, 'le caratteristiche sono una tabella');
 
   // un tiro dal compendio finisce in chat con il nome della voce
   await gm.click('#comp-det [data-roll="1d20+4"]');
-  await gm.waitForSelector('#log .roll .label:has-text("Goblin Warrior · Scimitar")');
+  await gm.waitForSelector('#log .roll .label:has-text("Guerriero goblin · Scimitarra")');
   ok(true, 'i dadi del compendio tirano in chat');
 
   // ---- il master mette il mostro sulla mappa ----
   await gm.click('#comp-det [data-place]');
-  await gm.waitForSelector('.token title:text-is("Goblin Warrior")', { state: 'attached' });
+  await gm.waitForSelector('.token title:text-is("Guerriero goblin")', { state: 'attached' });
   await gm.keyboard.press('k');
-  await gm.click('#menu button:has-text("Goblin Warrior")');
-  await gm.waitForSelector('.sheet-win:not([hidden]) .win-head b:text-is("Scheda · Goblin Warrior")');
+  await gm.click('#menu button:has-text("Guerriero goblin")');
+  await gm.waitForSelector('.sheet-win:not([hidden]) .win-head b:text-is("Scheda · Guerriero goblin")');
   ok(await gm.inputValue('.sheet-win:not([hidden]) input[data-f="ac"]') === '15', 'il mostro ha la sua scheda con CA 15');
   await shot(gm, 'compendio');
 
@@ -70,7 +72,7 @@ const SHOTS = process.env.SHOTS;
   await pl.waitForSelector('#log [data-comp="monsters/goblin-warrior"]');
   ok(!(await pl.$('#btn-comp.on')), 'il giocatore non ha ancora il compendio aperto');
   await pl.click('#log [data-comp="monsters/goblin-warrior"]');
-  await pl.waitForSelector('#win-comp:not([hidden]) #comp-det h3:has-text("Goblin Warrior")');
+  await pl.waitForSelector('#win-comp:not([hidden]) #comp-det h3:has-text("Guerriero goblin")');
   ok(!(await pl.$('#comp-det [data-place]')), 'il giocatore non può mettere mostri sulla mappa');
 
   // ---- il giocatore aggiunge un incantesimo alla propria scheda ----

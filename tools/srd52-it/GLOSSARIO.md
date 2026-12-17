@@ -249,3 +249,24 @@ scheda: «Oggetto meraviglioso, raro (richiede sintonia da parte di un mago)».
 Gli incantesimi citati nelle tabelle hanno il nome italiano dell'incantesimo.
 Le dosi da un'oncia diventano «dosi da 30 grammi» (o 30 millilitri per i
 liquidi); 0 °F = −18 °C.
+
+### Mostri
+
+| Inglese | Italiano |
+|---|---|
+| Size Type (Tag), Alignment | *Tipo Taglia (etichetta), allineamento*: «Folletto Piccolo (goblinoide), caotico neutrale» |
+| Initiative / Skills / Gear | Iniziativa / Abilità / Equipaggiamento |
+| Vulnerabilities / Resistances / Immunities | Vulnerabilità / Resistenze / Immunità |
+| CR 1/4 (XP 50; PB +2) | GS 1/4 (PE 50; BC +2) |
+| Reactions / Legendary Action Uses: 3 (4 in Lair) | Reazioni / Usi delle azioni leggendarie: 3 (4 nella tana) |
+| Trigger / Response | *Innesco:* / *Risposta:* |
+| First Failure / Failure or Success / Hit or Miss | *Primo fallimento:* / *Fallimento o successo:* / *Colpito o mancato:* |
+| Recharge 5–6 / 3/Day / 1/Day Each / At Will | Ricarica 5–6 / 3/giorno / 1/giorno ciascuno / A volontà |
+| Bloodied / Emanation / Swallowed | Sanguinante / emanazione / inghiottito |
+| Multiattack, Bite, Claw, Rend, Pack Tactics | Multiattacco, Morso, Artiglio, Squartare, Tattiche del branco |
+| Telepathy 120 ft. | telepatia 36 m |
+
+Nel testo il mostro si chiama con il suo nome e l'articolo («il drago»,
+«l'orsogufo», «la megera»), e aggettivi e participi concordano con il genere
+del nome («viene colpita», «se stesso»). Le distanze sono in metri (5 piedi =
+1,5 m); «portata 1,5 m» e «gittata 24/96 m» negli attacchi.
