@@ -359,6 +359,18 @@ func TestCompendium(t *testing.T) {
 	if err := json.Unmarshal(m.Entry("equipment", "ammunition"), &eq); err != nil || strings.Contains(eq.Text["en"], "Adventuring Gear") {
 		t.Fatalf("munizioni: %v %+v", err, eq)
 	}
+	// oggetti magici: nome e note tradotti, tabelle ricomposte dall'estrattore
+	if err := json.Unmarshal(m.Entry("items", "bag-of-holding"), &eq); err != nil || eq.Name["it"] != "Borsa conservante" ||
+		!strings.Contains(string(eq.Data["notes"]), `"it":"Oggetto meraviglioso, non comune"`) {
+		t.Fatalf("borsa conservante: %v %+v", err, eq)
+	}
+	if err := json.Unmarshal(m.Entry("items", "apparatus-of-the-crab"), &eq); err != nil ||
+		!strings.Contains(eq.Text["en"], "| Lever | Up | Down |") || !strings.Contains(eq.Text["it"], "| Leva | Su | Giù |") {
+		t.Fatalf("apparato del gambero: %v %+v", err, eq)
+	}
+	if err := json.Unmarshal(m.Entry("items", "staff-of-healing"), &eq); err != nil || !strings.Contains(eq.Text["it"], "| Cura ferite di massa | 5 |") {
+		t.Fatalf("bastone della guarigione: %v %+v", err, eq)
+	}
 	if res, _ := m.Search("classes", "", "subclass", ""); len(res) != 12 {
 		t.Fatalf("sottoclassi: %d", len(res))
 	}

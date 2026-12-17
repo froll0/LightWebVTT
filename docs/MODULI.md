@@ -423,8 +423,9 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   - *Stato*: regole e condizioni (155 voci) e classi (62 voci: classi,
     sottoclassi, suppliche occulte e opzioni di metamagia, con i privilegi
     di "Aggiungi alla scheda"), incantesimi (339 voci), origini (13 voci:
-    background e specie), talenti (17 voci) ed equipaggiamento (157 voci,
-    con pesi in chilogrammi e monete italiane) tradotti per intero.
+    background e specie), talenti (17 voci), equipaggiamento (157 voci,
+    con pesi in chilogrammi e monete italiane) e oggetti magici (258 voci)
+    tradotti per intero. Restano da tradurre i mostri.
 
 ## 8. Documentazione per chi sviluppa moduli
 

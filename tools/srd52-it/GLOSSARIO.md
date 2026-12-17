@@ -229,3 +229,23 @@ Nelle tabelle le proprietà delle armi hanno l'iniziale maiuscola, come nomi:
 «Accurata, Leggera, Lancio (gittata 6/18)». Pesi: 1 lb = 0,5 kg; capacità:
 1 piede cubo = 30 litri, 1 gallone = 4 litri, 1 pinta = 0,5 litri, 1 oncia =
 30 millilitri. Costi: virgola delle migliaia inglese → punto (1.500 MO).
+
+### Oggetti magici
+
+| Inglese | Italiano |
+|---|---|
+| Wondrous Item, Armor, Weapon, Potion, Ring, Rod, Scroll, Staff, Wand | oggetto meraviglioso, armatura, arma, pozione, anello, verga, pergamena, bastone, bacchetta |
+| Common, Uncommon, Rare, Very Rare, Legendary, Artifact | comune, non comune, raro, molto raro, leggendario, artefatto (concordati col genere) |
+| Requires Attunement (by a Wizard) | richiede sintonia (da parte di un mago) |
+| Regaining Charges / Charge Cost | Recuperare le cariche / Costo in cariche |
+| Retributive Strike, Curse | Colpo di ritorsione, Maledizione |
+| Bag of Holding, Handy Haversack, Portable Hole | Borsa conservante, Zaino pratico, Buco portatile |
+| Spell Scroll, Potion of Healing, Sphere of Annihilation | Pergamena magica, Pozione di guarigione, Sfera dell'annientamento |
+| Sending Stones, Sovereign Glue, Universal Solvent | Pietre dei messaggi, Colla suprema, Solvente universale |
+| Mysterious Deck, Vorpal Sword, Staff of the Magi | Mazzo misterioso, Spada vorpal, Bastone dei magi |
+
+La riga di tipo e rarità in corsivo apre ogni voce ed è anche la nota della
+scheda: «Oggetto meraviglioso, raro (richiede sintonia da parte di un mago)».
+Gli incantesimi citati nelle tabelle hanno il nome italiano dell'incantesimo.
+Le dosi da un'oncia diventano «dosi da 30 grammi» (o 30 millilitri per i
+liquidi); 0 °F = −18 °C.

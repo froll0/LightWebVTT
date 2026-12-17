@@ -581,6 +581,13 @@ RARITIES = ['Common', 'Uncommon', 'Rare', 'Very Rare', 'Legendary', 'Artifact', 
 def item_entry(e):
     sub, body = subtitle(e['lines'])
     md = to_md(body)
+    # Sending Stones: nel PDF il sottotitolo continua sulla riga del testo
+    m = re.match(r'(Wondrous Item, Uncommon) (Sending Stones .*)$', sub)
+    if m:
+        sub, md = m.group(1), m.group(2) + ' ' + md
+    m = re.match(r'\*(\(Requires Attunement[^)]*\))\* ', md)  # Wand of the War Mage: sintonia finita nel testo
+    if m:
+        sub, md = sub + ' ' + m.group(1), md[m.end():]
     rar = next((r for r in reversed(RARITIES) if r.lower() in sub.lower()), '')
     kind = sub.split(',')[0].split('(')[0].strip()
     tags = [slug(kind)] + ([slug(rar)] if rar else []) + (['attunement'] if 'Attunement' in sub else [])
@@ -589,6 +596,72 @@ def item_entry(e):
         'tags': tags, 'data': {'name': e['name'], 'qty': 1, 'notes': sub},
         'text': (f'*{sub}*\n\n' if sub else '') + dice(md),
     }
+
+
+def charge_table(t):
+    """Le tabelle delle cariche di bastoni e bacchette escono in molte forme spezzate
+    (intestazione su due righe, due colonne di incantesimi affiancate, una sola
+    colonna "Nome N"): le rifaccio come | Spell | Charge Cost |."""
+    rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in t.strip().split('\n') if not r.startswith('|---')]
+    head = {'Spell', 'Charge', 'Cost', 'Spell Cost', 'Charge Cost', 'Spell Cost Spell', ''}
+    flat = ' '.join(c for r in rows for c in r if c not in head)
+    flat = flat.replace('1 charge per spell level (maximum 4 for a level 4 spell)', '§')
+    pairs = re.findall(r' ?(.+?) (\d+|§)(?= [A-Z“]|$)', flat)
+    if ' '.join(f'{a} {b}' for a, b in pairs) != flat:
+        raise ValueError('tabella delle cariche non riconosciuta: ' + flat)
+    if any(r[0] == 'Spell Cost Spell' for r in rows):  # due colonne affiancate: torna all'ordine alfabetico
+        pairs.sort()
+    body = ''.join(f'| {a} | {b} |\n'.replace('§', '1 charge per spell level (maximum 4 for a level 4 spell)') for a, b in pairs)
+    return '| Spell | Charge Cost |\n|---|---|\n' + body.rstrip('\n')
+
+
+def fix_items(items):
+    by = {i['id']: i for i in items}
+    for i in items:
+        i['text'] = re.sub(r'(?m)^\| (?:Spell \| Charge|Charge \| Charge|Charge|Spell \| Charge Cost) \|\n(?:\|.*\|(?:\n|$))+',
+                           lambda m: charge_table(m.group(0)) + ('\n' if m.group(0).endswith('\n') else ''), i['text'])
+    # Carpet of Flying e Manual of Golems: due celle fuse in una
+    c = by['carpet-of-flying']
+    c['text'], n = re.subn(r'(?m)^\| (\d\d–\d\d) (.+?) \|  \| ', r'| \1 | \2 | ', c['text'])
+    g = by['manual-of-golems']
+    g['text'], n2 = re.subn(r'(?m)\| (\d+ days) ([\d,]+ GP) \|  \|$', r'| \1 | \2 |', g['text'])
+    if n != 4 or n2 != 4:
+        raise ValueError('oggetti: tabelle del tappeto o del manuale non trovate')
+    # Mysterious Deck: intestazione su quattro righe e ultime due colonne fuse
+    md = by['mysterious-deck']
+    t = re.search(r'\| \[\[1d100\]\] \| \[\[1d100\]\] \|\n\|---\|---\|\n((?:\|.*\|\n?)+)', md['text'])
+    rows = re.findall(r'(?m)^\| (—|\d\d–\d\d) \| (\d\d–\d\d) (\w+) \|$', t.group(1)) if t else []
+    if len(rows) != 22:
+        raise ValueError('oggetti: tabella del Mysterious Deck non riconosciuta')
+    md['text'] = md['text'][:t.start()] + '| [[1d100]] (13-Card Deck) | [[1d100]] (22-Card Deck) | Card |\n|---|---|---|\n' + '\n'.join(
+        f'| {a} | {b} | {c} |' for a, b, c in rows) + '\n' + md['text'][t.end():]
+    # Apparatus of the Crab: la colonna Down finisce in fondo ad Armor of Resistance
+    ar, ap = by['armor-of-resistance'], by['apparatus-of-the-crab']
+    m = re.search(r'\n\| Down \|  \|  \|  \|\n((?:\|.*\|  \|  \|  \|\n?)+)$', ar['text'])
+    if not m:
+        raise ValueError('oggetti: colonna Down dell\'Apparatus non trovata')
+    ar['text'] = ar['text'][:m.start()]
+    down = [r.strip('|').split('|')[0].strip() for r in m.group(1).strip().split('\n')]
+    t = re.search(r'\| Lever \| Up \|\n\|---\|---\|\n((?:\|.*\|\n?)+)', ap['text'])
+    ups = t.group(1).strip().split('\n')
+    if len(ups) != len(down):
+        raise ValueError('oggetti: righe dell\'Apparatus diverse')
+    ap['text'] = ap['text'][:t.start()] + '| Lever | Up | Down |\n|---|---|---|\n' + '\n'.join(
+        u + f' {d} |' for u, d in zip(ups, down)) + ap['text'][t.end() - (1 if t.group(0).endswith('\n') else 0):]
+    # Quarterstaff of the Acrobat: titolo di paragrafo spezzato su due righe
+    q = by['quarterstaff-of-the-acrobat']
+    q['text'], n = re.subn(r'\*\*Acrobatic Assist \(Quarterstaff and 10-Foot Pole\*\*\n\n\*\*Forms Only\)\.\*\*',
+                           '**Acrobatic Assist (Quarterstaff and 10-Foot Pole Forms Only).**', q['text'])
+    # Ring of Shooting Stars: intestazione su due righe
+    s = by['ring-of-shooting-stars']
+    s['text'], n2 = re.subn(r'\| Number of \| Lightning \| Number of \| Lightning \|\n\|---\|---\|---\|---\|\n\| Spheres \| Damage \| Spheres \| Damage \|',
+                            '| Number of Spheres | Lightning Damage | Number of Spheres | Lightning Damage |\n|---|---|---|---|', s['text'])
+    # Robe of Useful Items: ultimo punto dell'elenco fuso con il paragrafo seguente
+    r = by['robe-of-useful-items']
+    r['text'], n3 = re.subn(r'\n- Sack In addition,', '\n- Sack\n\nIn addition,', r['text'])
+    if n != 1 or n2 != 1 or n3 != 1:
+        raise ValueError('oggetti: bastone dell\'acrobata, anello delle stelle cadenti o veste degli oggetti utili non riconosciuti')
+    return items
 
 
 def feat_entry(e):
@@ -1126,7 +1199,7 @@ def main(pdf, out):
     L = load_lines(pdf)
     mons = [monster_entry(m) for m in monsters(pages(L, 258, 364), lambda l: '')]
     spells = [spell_entry(e) for e in entries(pages(L, 107, 175))]
-    items = [item_entry(e) for e in entries(pages(L, 209, 253))]
+    items = fix_items([item_entry(e) for e in entries(pages(L, 209, 253))])
     equip = weapons(L) + armor(L) + fix_gear([gear_entry(e) for e in entries(pages(L, 93, 100)) if e['ctx'].get(18.0) in ('Adventuring Gear', 'Tools')])
     for e in weapons_ids(equip):
         e['list'] = 'weapons'
