@@ -56,6 +56,30 @@
     } catch (er) { showErr($('#c-err'), er); }
   };
 
+  // ---- Importa: una partita esportata da un tavolo (.zip) ----
+  // Usa la password del master e quella del server scritte qui sopra; il nome della partita resta quello del file.
+  $('#c-import').onclick = () => {
+    if ($('#c-pw').value.length < 4) { $('#c-err').textContent = t('imp.needPw'); return $('#c-pw').focus(); }
+    $('#c-file').value = '';
+    $('#c-file').click();
+  };
+  $('#c-file').onchange = async () => {
+    const f = $('#c-file').files[0];
+    if (!f) return;
+    $('#c-err').textContent = t('imp.wait');
+    let res, data = {};
+    try {
+      res = await fetch('/api/import', { method: 'POST', body: f, headers: { 'X-Password': $('#c-pw').value, 'X-Create-Password': $('#c-lock').value } });
+      data = await res.json().catch(() => ({}));
+    } catch (er) { return showErr($('#c-err'), new Error('network')); }
+    if (!res.ok) {
+      $('#c-err').textContent = data.error === 'module_missing' ? t('imp.module', { system: data.system }) : data.error === 'bad_input' ? t('imp.bad') : t('err.' + data.error) || t('err.error');
+      return;
+    }
+    LVTT.remember(data);
+    location.href = '/t/' + data.code;
+  };
+
   // sistemi di gioco installati sul server
   LVTT.api('/api/modules').then(list => {
     const name = m => m.name[I18N.lang] || m.name.en || Object.values(m.name)[0] || m.id;

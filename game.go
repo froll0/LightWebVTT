@@ -381,6 +381,7 @@ type Result struct {
 	State     bool       // lo stato è cambiato: rinviarlo a tutti
 	Chat      *Message   // nuovo messaggio in chat
 	More      []*Message // altri messaggi (tiri d'iniziativa, turni, condizioni finite)
+	TokenID   string     // token.add: l'id del token creato (per «Annulla»)
 	Ping      *Ping      // segnale effimero
 	Ruler     *Ruler     // misura in corso, vista da tutti
 	Sheet     *Sheet     // scheda cambiata: va a chi la può vedere
@@ -576,6 +577,7 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 			t.Conds = c
 		}
 		s.Tokens = append(s.Tokens, t)
+		res.TokenID = t.ID
 		if sh := g.FindSheet(t.Sheet); sh != nil {
 			g.syncTokens(sh)
 		}

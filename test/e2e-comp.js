@@ -25,22 +25,22 @@ const SHOTS = process.env.SHOTS;
   await gm.waitForSelector('#c-sys option[value="srd52"]', { state: 'attached' });
   await gm.fill('#c-name', 'Compendio di prova');
   await gm.fill('#c-pw', 'segreta');
-  await gm.click('#create button');
+  await gm.click('#c-go');
   await gm.waitForURL(/\/t\//);
   const code = gm.url().split('/t/')[1];
-  await gm.waitForSelector('#btn-comp:not([hidden])');
-  ok(true, 'il pulsante Compendio compare con il modulo');
+  await gm.waitForSelector('#tabs [data-tab=comp]');
+  ok(true, 'la linguetta Compendio compare con il modulo');
 
   const pl = await mk();
   await pl.goto(B + '/p/' + code);
   await pl.fill('#j-name', 'Arianna');
   await pl.click('#join button');
   await pl.waitForURL(/\/t\//);
-  await pl.waitForSelector('#btn-comp:not([hidden])');
+  await pl.waitForSelector('#tabs [data-tab=comp]');
 
   // ---- ricerca e lettura ----
   await gm.keyboard.press('l');
-  await gm.waitForSelector('#win-comp:not([hidden]) #comp-res [data-entry]');
+  await gm.waitForSelector('#page-comp:not([hidden]) #comp-res [data-entry]');
   ok(await gm.$$eval('#comp-cat button', x => x.length) === 9, 'una categoria per raccolta, più Tutto');
   await gm.click('#comp-cat button:has-text("Mostri")');
   await gm.fill('#comp-q', 'goblin');
@@ -54,33 +54,35 @@ const SHOTS = process.env.SHOTS;
 
   // un tiro dal compendio finisce in chat con il nome della voce
   await gm.click('#comp-det [data-roll="1d20+4"]');
-  await gm.waitForSelector('#log .roll .label:has-text("Guerriero goblin · Scimitarra")');
+  await gm.waitForSelector('#log .roll:has-text("Guerriero goblin · Scimitarra")', { state: 'attached' });
   ok(true, 'i dadi del compendio tirano in chat');
 
   // ---- il master mette il mostro sulla mappa ----
   await gm.click('#comp-det [data-place]');
   await gm.waitForSelector('.token title:text-is("Guerriero goblin")', { state: 'attached' });
   await gm.keyboard.press('k');
-  await gm.click('#menu button:has-text("Guerriero goblin")');
-  await gm.waitForSelector('.sheet-win:not([hidden]) .win-head b:text-is("Scheda · Guerriero goblin")');
-  ok(await gm.inputValue('.sheet-win:not([hidden]) input[data-f="ac"]') === '15', 'il mostro ha la sua scheda con CA 15');
+  await gm.click('#sheets-body [data-sheet]:has-text("Guerriero goblin")');
+  await gm.waitForSelector('#sheets-body .sheet .win-head b:text-is("Guerriero goblin")');
+  ok(await gm.inputValue('.sheet input[data-f="ac"]') === '15', 'il mostro ha la sua scheda con CA 15');
   await shot(gm, 'compendio');
 
   // ---- mostra in chat: il collegamento apre la voce anche al giocatore ----
-  await gm.click('.sheet-win:not([hidden]) [data-close]');
+  await gm.keyboard.press('l');
   await gm.click('#comp-det [data-chat]');
   await pl.waitForSelector('#log [data-comp="monsters/goblin-warrior"]');
-  ok(!(await pl.$('#btn-comp.on')), 'il giocatore non ha ancora il compendio aperto');
+  ok(!(await pl.$('#tabs [data-tab=comp].on')), 'il giocatore non ha ancora il compendio aperto');
   await pl.click('#log [data-comp="monsters/goblin-warrior"]');
-  await pl.waitForSelector('#win-comp:not([hidden]) #comp-det h3:has-text("Guerriero goblin")');
+  await pl.waitForSelector('#page-comp:not([hidden]) #comp-det h3:has-text("Guerriero goblin")');
   ok(!(await pl.$('#comp-det [data-place]')), 'il giocatore non può mettere mostri sulla mappa');
 
   // ---- il giocatore aggiunge un incantesimo alla propria scheda ----
-  await pl.click('#btn-sheets');
-  await pl.click('#menu button:has-text("Nuova scheda: Personaggio")');
+  await pl.click('#tabs [data-tab=sheets]');
+  await pl.click('#sheets-head [data-kind=character]');
   await pl.click('.dialog .primary');
-  await pl.waitForSelector('.sheet-win:not([hidden])');
-  await pl.click('.sheet-win:not([hidden]) [data-close]'); // si aggiunge anche a scheda chiusa
+  await pl.waitForSelector('#sheets-body .sheet');
+  await pl.click('#sheets-body .sheet [data-back]'); // si aggiunge anche a scheda chiusa
+  await pl.keyboard.press('l');
+  await pl.click('#comp-back');
   await pl.fill('#comp-q', 'fireb');
   await pl.click('#comp-cat button:has-text("Tutto")');
   await pl.waitForSelector('#comp-res [data-entry="spells/fireball"]');
@@ -90,20 +92,25 @@ const SHOTS = process.env.SHOTS;
   ok((await pl.textContent('#comp-res [data-entry="spells/fireball"]')).includes('Invocazione di 3° livello'), 'anche il riassunto è in italiano');
   await pl.click('#comp-det [data-add]');
   await pl.waitForSelector('.toast:has-text("Palla di fuoco aggiunto a Arianna")');
-  await pl.click('#btn-sheets');
-  await pl.click('#menu button:has-text("Arianna")');
-  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
+  await pl.keyboard.press('k');
+  await pl.click('#sheets-body [data-sheet]:has-text("Arianna")');
+  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
   ok(true, 'Palla di fuoco è nella lista degli incantesimi, con il nome italiano');
   await pl.waitForTimeout(300);
   await pl.reload();
-  await pl.waitForSelector('.sheet-win:not([hidden]) [data-list="spells"]', { state: 'attached' });
-  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet-win [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
+  await pl.waitForSelector('#tabs [data-tab=sheets]');
+  await pl.keyboard.press('k');
+  await pl.click('#sheets-body [data-sheet]:has-text("Arianna")');
+  await pl.waitForSelector('.sheet [data-list="spells"]', { state: 'attached' });
+  await pl.waitForFunction(() => [...document.querySelectorAll('.sheet [data-list="spells"] input[data-lc="name"]')].some(x => x.value === 'Palla di fuoco'));
   ok(true, 'e ci resta dopo la ricarica');
 
   // ---- una classe: la riga del livello, poi "aggiungi alla scheda" con conferma ----
-  const sw = '.sheet-win:not([hidden])';
+  const sw = '.sheet';
   await pl.fill(`${sw} input[data-f="level"]`, '3');
   await pl.press(`${sw} input[data-f="level"]`, 'Tab');
+  await pl.click('#tabs [data-tab=comp]');
+  if (await pl.isVisible('#comp-back')) await pl.click('#comp-back');
   await pl.click('#comp-cat button:has-text("Classi")');
   await pl.fill('#comp-q', 'ranger');
   await pl.click('#comp-res [data-entry="classes/ranger"]');

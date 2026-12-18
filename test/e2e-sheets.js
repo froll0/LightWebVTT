@@ -26,10 +26,10 @@ const SHOTS = process.env.SHOTS;
   ok(await gm.$eval('#c-sys', s => s.value) === 'srd52', 'SRD 5.2 proposto alla creazione');
   await gm.fill('#c-name', 'Schede di prova');
   await gm.fill('#c-pw', 'segreta');
-  await gm.click('#create button');
+  await gm.click('#c-go');
   await gm.waitForURL(/\/t\//);
   const code = gm.url().split('/t/')[1];
-  await gm.waitForSelector('#btn-sheets:not([hidden])');
+  await gm.waitForSelector('#tabs [data-tab=sheets]');
 
   const join = async name => {
     const p = await mk();
@@ -37,7 +37,7 @@ const SHOTS = process.env.SHOTS;
     await p.fill('#j-name', name);
     await p.click('#join button');
     await p.waitForURL(/\/t\//);
-    await p.waitForSelector('#btn-sheets:not([hidden])');
+    await p.waitForSelector('#tabs [data-tab=sheets]');
     return p;
   };
   const pl = await join('Arianna');
@@ -45,17 +45,17 @@ const SHOTS = process.env.SHOTS;
 
   // ---- il giocatore crea la propria scheda dal pulsante Schede ----
   await pl.keyboard.press('k');
-  await pl.click('#menu button:has-text("Nuova scheda: Personaggio")');
+  await pl.click('#sheets-head [data-kind=character]');
   ok(await pl.inputValue('.dialog input') === 'Arianna', 'il nome proposto è quello del giocatore');
   await pl.click('.dialog .primary');
-  const win = await pl.waitForSelector('.sheet-win:not([hidden])');
-  ok(await win.$eval('.win-head b', e => e.textContent) === 'Scheda · Arianna', 'la scheda si apre');
+  const win = await pl.waitForSelector('#sheets-body .sheet');
+  ok(await win.$eval('.win-head b', e => e.textContent) === 'Arianna', 'la scheda si apre nel pannello');
 
   // caratteristiche: DES 17 → +3; Furtività con maestria → +3 + 2×2 = +7
   const dex = await win.$('.abx:nth-child(2) input[data-f="dex"]');
   await dex.fill('17');
   await dex.press('Enter');
-  await pl.waitForFunction(() => document.querySelector('.sheet-win .abx:nth-child(2) .abn b').textContent === '+3');
+  await pl.waitForFunction(() => document.querySelector('.sheet .abx:nth-child(2) .abn b').textContent === '+3');
   ok(true, 'DES 17 dà modificatore +3');
   const stealth = await win.$('[data-f="stealthProf"]');
   await stealth.click();
@@ -64,9 +64,9 @@ const SHOTS = process.env.SHOTS;
   const stealthVal = await win.$eval('.srw:has([data-f="stealthProf"]) b', e => e.textContent);
   ok(stealthVal === '+7', 'Furtività con maestria: +7 (era ' + stealthVal + ')');
   await win.$eval('.srw:has([data-f="stealthProf"]) .srb', e => e.click());
-  await pl.waitForSelector('#log .roll:has-text("Furtività")');
+  await pl.waitForSelector('#log .roll:has-text("Furtività")', { state: 'attached' });
   ok(/1d20\+7/.test(await pl.textContent('#log .roll:last-child .det')), 'il tiro va in chat con modificatore ed etichetta');
-  await gm.waitForSelector('#log .roll:has-text("Furtività")');
+  await gm.waitForSelector('#log .roll:has-text("Furtività")', { state: 'attached' });
   ok(true, 'il master vede il tiro');
 
   // punti ferita e iniziativa
@@ -79,47 +79,45 @@ const SHOTS = process.env.SHOTS;
   // armi: aggiungi una riga e tira
   await (await win.$('[data-tab="1"]')).click();
   await (await win.$('[data-ladd="weapons"]')).click();
-  await pl.waitForSelector('.sheet-win [data-list="weapons"] tr[data-i="0"]');
+  await pl.waitForSelector('.sheet [data-list="weapons"] tr[data-i="0"]');
   const cells = await win.$$('[data-list="weapons"] tr[data-i="0"] input');
   await cells[0].fill('Arco lungo'); await cells[0].press('Tab');
   await cells[1].fill('@dexMod+@pb'); await cells[1].press('Tab');
   await cells[2].fill('1d8+@dexMod'); await cells[2].press('Tab');
   await pl.waitForTimeout(300);
   await (await win.$('[data-list="weapons"] tr[data-i="0"] [data-lroll="dmg"]')).click();
-  await pl.waitForSelector('#log .roll:has-text("Arco lungo · Danni")');
+  await pl.waitForSelector('#log .roll:has-text("Arco lungo · Danni")', { state: 'attached' });
   ok(/1d8\+3/.test(await pl.textContent('#log .roll:last-child .det')), 'danni dell\'arma con formula: 1d8+3');
   await (await win.$('[data-list="weapons"] tr[data-i="0"] [data-lroll="atk"]')).click();
-  await pl.waitForSelector('#log .roll:has-text("Arco lungo · Attacco")');
+  await pl.waitForSelector('#log .roll:has-text("Arco lungo · Attacco")', { state: 'attached' });
   ok(/1d20\+3\+2/.test(await pl.textContent('#log .roll:last-child .det')), 'attacco: 1d20+3+2');
   await (await win.$('[data-tab="0"]')).click();
   await shot(pl, 'scheda-giocatore');
 
   // ---- visibilità: Bruno non la vede, il master sì ----
-  await other.keyboard.press('k');
-  ok(!(await other.$('#menu button:has-text("Arianna")')), 'Bruno non vede la scheda privata di Arianna');
-  await other.keyboard.press('Escape');
-  await gm.keyboard.press('k');
-  await gm.click('#menu button:has-text("Arianna")');
-  const gwin = await gm.waitForSelector('.sheet-win:not([hidden])');
-  await gm.waitForFunction(() => document.querySelector('.sheet-win input[data-f="dex"]').value === '17');
+  await other.click('#tabs [data-tab=sheets]');
+  await other.waitForSelector('#sheets-head [data-kind]');
+  ok(!(await other.$('#sheets-body [data-sheet]:has-text("Arianna")')), 'Bruno non vede la scheda privata di Arianna');
+  await gm.click('#tabs [data-tab=sheets]');
+  await gm.click('#sheets-body [data-sheet]:has-text("Arianna")');
+  const gwin = await gm.waitForSelector('#sheets-body .sheet');
+  await gm.waitForFunction(() => document.querySelector('.sheet input[data-f="dex"]').value === '17');
   ok(true, 'il master vede la scheda con i valori aggiornati');
   // il master la rende visibile a tutti in sola lettura
   await gwin.$eval('[data-access]', s => { s.value = 'read'; s.dispatchEvent(new Event('change', { bubbles: true })); });
-  await other.waitForTimeout(400);
-  await other.keyboard.press('k');
-  await other.click('#menu button:has-text("Arianna")');
-  const owin = await other.waitForSelector('.sheet-win:not([hidden])');
+  await other.click('#sheets-body [data-sheet]:has-text("Arianna")');
+  const owin = await other.waitForSelector('#sheets-body .sheet');
   ok(await owin.evaluate(e => e.classList.contains('ro')), 'per Bruno è in sola lettura');
   ok(await owin.$eval('input[data-f="dex"]', e => e.disabled), 'i campi non sono modificabili');
   await shot(other, 'scheda-sola-lettura');
   // torna privata: sparisce a Bruno
   await gwin.$eval('[data-access]', s => { s.value = 'private'; s.dispatchEvent(new Event('change', { bubbles: true })); });
-  await other.waitForFunction(() => !document.querySelector('.sheet-win'));
-  ok(true, 'tornata privata, la finestra di Bruno si chiude');
+  await other.waitForFunction(() => !document.querySelector('.sheet'));
+  ok(true, 'tornata privata, la scheda sparisce a Bruno');
 
   // ---- token collegato: PF sincronizzati ----
   // il master crea un token per Arianna e lo collega alla scheda
-  await (await gwin.$('[data-close]')).click();
+  await (await gwin.$('[data-back]')).click();
   await gm.keyboard.press('t');
   await gm.mouse.click(700, 430);
   await gm.fill('.dialog input[name="name"]', 'A');
@@ -134,7 +132,7 @@ const SHOTS = process.env.SHOTS;
   ok(await gm.inputValue('#pop-hp') === '18', 'PF del token dalla scheda');
   await gm.fill('#pop-hp', '-5');
   await gm.press('#pop-hp', 'Enter');
-  await pl.waitForFunction(() => document.querySelector('.sheet-win input[data-f="hp"]').value === '13');
+  await pl.waitForFunction(() => document.querySelector('.sheet input[data-f="hp"]').value === '13');
   ok(true, 'danno sul token → PF nella scheda del giocatore');
 
   // ---- il master crea un mostro dal popup di un token ----
@@ -150,24 +148,34 @@ const SHOTS = process.env.SHOTS;
   await gm.mouse.click(gb.x, gb.y);
   await gm.click('#pop button:has-text("Crea scheda: Mostro")');
   await gm.click('.dialog .primary');
-  await gm.waitForSelector('#win-sheet-c3:not([hidden]), .sheet-win:not([hidden]) .win-head b:text-is("Scheda · Goblin")');
-  ok(await gm.inputValue('.sheet-win:has(.win-head b:text-is("Scheda · Goblin")) input[data-f="hp"]') === '7', 'il mostro prende i PF dal token');
+  await gm.waitForSelector('#sheets-body .sheet .win-head b:text-is("Goblin")');
+  ok(await gm.inputValue('.sheet:has(.win-head b:text-is("Goblin")) input[data-f="hp"]') === '7', 'il mostro prende i PF dal token');
+  // staccata in una finestra e rimessa nel pannello
+  await gm.click('#sheets-body .sheet [data-detach]');
+  await gm.waitForSelector('body > .sheet.win .win-head b:text-is("Goblin")');
+  ok(await gm.isVisible('#sheets-head'), 'staccata la scheda, il pannello torna all\'elenco');
+  await gm.click('body > .sheet.win [data-dock]');
+  await gm.waitForSelector('#sheets-body .sheet.docked .win-head b:text-is("Goblin")');
+  ok(true, 'la scheda torna nel pannello');
   await shot(gm, 'scheda-mostro');
 
   // ---- lingua e ricarica ----
   await pl.click('#btn-menu');
   await pl.click('#menu button:has-text("English")');
-  await pl.waitForSelector('.sheet-win:not([hidden]) .abn span:text-is("Dexterity")');
+  await pl.waitForSelector('.sheet .abn span:text-is("Dexterity")');
   ok(true, 'la scheda cambia lingua');
   await pl.click('#btn-menu');
   await pl.click('#menu button:has-text("Italiano")');
   await pl.reload();
-  await pl.waitForSelector('.sheet-win:not([hidden]) input[data-f="dex"]');
-  ok(await pl.inputValue('.sheet-win input[data-f="dex"]') === '17', 'dopo la ricarica la scheda si riapre con i valori');
+  await pl.waitForSelector('#tabs [data-tab=sheets]');
+  await pl.keyboard.press('k');
+  await pl.click('#sheets-body [data-sheet]:has-text("Arianna")');
+  await pl.waitForSelector('.sheet input[data-f="dex"]');
+  ok(await pl.inputValue('.sheet input[data-f="dex"]') === '17', 'dopo la ricarica la scheda ha i valori');
 
   // ---- eliminazione ----
-  await pl.click('.sheet-win [data-delsheet]');
-  await gm.waitForFunction(() => ![...document.querySelectorAll('.sheet-win .win-head b')].some(b => b.textContent === 'Scheda · Arianna'));
+  await pl.click('.sheet [data-delsheet]');
+  await gm.waitForFunction(() => ![...document.querySelectorAll('#sheets-body [data-sheet]')].some(b => b.textContent.includes('Arianna')));
   ok(true, 'scheda eliminata anche per il master');
 
   if (errs.length) { console.log(errs.join('\n')); process.exit(1); }

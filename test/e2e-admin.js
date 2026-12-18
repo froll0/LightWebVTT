@@ -88,9 +88,9 @@ function dirFiles(dir, prefix = '') {
   await gm.selectOption('#c-sys', 'esempio');
   await gm.fill('#c-name', 'Prova moduli');
   await gm.fill('#c-pw', 'segreta');
-  await gm.click('#create button');
+  await gm.click('#c-go');
   await gm.waitForURL(/\/t\//);
-  await gm.waitForSelector('#btn-comp:not([hidden])');
+  await gm.waitForSelector('#tabs [data-tab=comp]');
   await gm.keyboard.press('l');
   await gm.waitForSelector('#comp-cat button:text-is("Armi")');
   ok(true, 'partita con il modulo appena installato, compendio compreso');
@@ -101,16 +101,16 @@ function dirFiles(dir, prefix = '') {
   await adm.waitForSelector('.toast:has-text("1.0.0 → 1.1.0")');
   await gm.waitForSelector('.toast:has-text("Il sistema di gioco è stato aggiornato")');
   await gm.waitForEvent('load');
-  await gm.waitForSelector('#btn-comp:not([hidden])');
+  await gm.waitForSelector('#tabs [data-tab=comp]');
   ok(true, 'aggiornato: la partita aperta si ricarica con la nuova versione');
 
   // ---- rimozione: la partita resta, senza schede ----
   await adm.click('.mod[data-id="esempio"] [data-remove]');
   await adm.waitForSelector('.mod[data-id="esempio"]', { state: 'detached' });
   await gm.waitForEvent('load');
-  await gm.waitForSelector('#bar-tools');
+  await gm.waitForSelector('#tabs [data-tab=chat]');
   await gm.waitForTimeout(500);
-  ok(await gm.isHidden('#btn-sheets') && await gm.isHidden('#btn-comp'), 'rimosso: la partita si apre senza schede né compendio');
+  ok(!(await gm.$('#tabs [data-tab=sheets]')) && !(await gm.$('#tabs [data-tab=comp]')), 'rimosso: la partita si apre senza schede né compendio');
 
   // ---- store: un indice finto, servito da questo test ----
   const z = zip(example), sha = crypto.createHash('sha256').update(z).digest('hex');

@@ -49,14 +49,14 @@ function testMap() {
   await gm.goto(B);
     await gm.fill('#c-name', 'La Cripta di Ossidiana');
   await gm.fill('#c-pw', 'segreta');
-  await gm.click('#create button');
+  await gm.click('#c-go');
   await gm.waitForURL(/\/t\//);
   await gm.waitForSelector('#game-name:has-text("Cripta")');
   const code = gm.url().split('/t/')[1];
   console.log('code', code);
 
   // master: carica mappa
-  await gm.click('[data-win="win-scene"]');
+  await gm.click('#tabs [data-tab=scene]');
   const [fc] = await Promise.all([gm.waitForEvent('filechooser'), gm.click('[data-a="upload"]')]);
   await fc.setFiles(testMap());
   await gm.waitForSelector('.dialog input[name=cell]');
@@ -90,6 +90,7 @@ function testMap() {
   // il master assegna un token ad Arianna
   await gm.waitForSelector('.people i[title^="Arianna"]:not(.off)');
   await addToken(2, 2, 'Arianna');
+  await gm.click('#tabs [data-tab=scene]');
   await gm.click('[data-a="edittok"] >> nth=2');
   await gm.selectOption('.dialog select[name=owner]', { label: 'Arianna' });
   await gm.fill('.dialog input[name=hp]', '18');
@@ -121,13 +122,16 @@ function testMap() {
   await pl.press('#say-in', 'Enter');
   await pl.fill('#say-in', '/r 1d20+4 # Perception');
   await pl.press('#say-in', 'Enter');
-  await gm.click('#dice button:text("d20")', { modifiers: ['Shift'] });
+  await gm.click('#tabs [data-tab=chat]');
+  await gm.click('#dice [data-d="20"]');
+  await gm.click('#throw', { modifiers: ['Shift'] });
   await gm.waitForSelector('.roll.secret');
   await gm.waitForSelector('.roll:has-text("Perception")');
   await pl.waitForTimeout(400);
   console.log('player secret rolls visible:', await pl.locator('.roll.secret').count());
 
   // nebbia: attiva (tutta coperta) e scopri la prima stanza
+  await gm.click('#tabs [data-tab=scene]');
   await gm.click('[data-a="fogtoggle"]');
   await gm.keyboard.press('f');
   const gb = await gm.locator('#l-grid').boundingBox();
@@ -178,7 +182,7 @@ function testMap() {
   };
   const gmB = await mk2();
   await gmB.goto(B);
-  await gmB.fill('#c-name', 'Test'); await gmB.fill('#c-pw', 'segreta'); await gmB.click('#create button');
+  await gmB.fill('#c-name', 'Test'); await gmB.fill('#c-pw', 'segreta'); await gmB.click('#c-go');
   await gmB.waitForSelector('#game-name:has-text("Test")');
   const codeB = gmB.url().split('/t/')[1];
   const plB = await mk2();
@@ -193,7 +197,7 @@ function testMap() {
   await plB.waitForSelector('#scene-name:has-text("Villaggio")');
   console.log('player followed scene switch');
   // griglia senza immagine: 12x8
-  await gmB.click('[data-win="win-scene"]');
+  await gmB.click('#tabs [data-tab=scene]');
   await gmB.click('[data-a="grid"]');
   await gmB.fill('.dialog input[name=cols]', '12'); await gmB.fill('.dialog input[name=rows]', '8');
   await gmB.click('.dialog button.primary');
@@ -201,7 +205,7 @@ function testMap() {
   console.log('grid resized for player');
   // il giocatore cambia lingua e nome
   await plB.click('#btn-menu'); await plB.click('#menu button:has-text("English")');
-  console.log('player tool title:', await plB.getAttribute('[data-tool=ruler]', 'title'));
+  console.log('player tool name:', await plB.textContent('[data-tool=ruler] .tip'));
   await plB.click('#btn-menu'); await plB.click('#menu button:has-text("Change name")');
   await plB.fill('.dialog input[name=name]', 'Bruno il Saggio'); await plB.click('.dialog button.primary');
   await gmB.waitForSelector('#people i[title^="Bruno il Saggio"]');

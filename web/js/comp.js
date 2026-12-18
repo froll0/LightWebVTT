@@ -16,7 +16,13 @@ const COMP = (() => {
   let asking = null;     // "aggiungi alla scheda" di una voce con apply: id della scheda che chiede conferma
   let seq = 0, timer = null, searched = false;
   const cache = new Map();
-  const win = $('#win-comp');
+  // elenco o voce aperta: nel pannello stretto si vede una cosa alla volta
+  function showDet(on) {
+    $('#comp').classList.toggle('show', on);
+    $('#comp-back').hidden = !on;
+    $('#comp-head').nextElementSibling.hidden = on;
+    $('#comp-cat').hidden = on;
+  }
 
   // testo localizzato di una voce (stringa o {lingua: testo})
   const loc = v => v == null ? '' : typeof v === 'string' ? v
@@ -134,7 +140,8 @@ const COMP = (() => {
     }
     cur = { c, id, e };
     asking = null;
-    if (win.hidden) UI.showWin(win, true);
+    ctx.show();
+    showDet(true);
     document.querySelectorAll('#comp-res [data-entry]').forEach(b => b.classList.toggle('on', b.dataset.entry === key));
     renderDetail();
   }
@@ -148,11 +155,11 @@ const COMP = (() => {
     const name0 = mod.name?.[I18N.lang] || mod.name?.en || mod.id;
     // il nome originale accanto a quello tradotto: aiuta chi ha i manuali in un'altra lingua
     const en = e.name && typeof e.name === 'object' && e.name.en && I18N.lang !== 'en' && e.name.en !== name ? `<span class="orig">· ${esc(e.name.en)}</span>` : '';
-    det.innerHTML = `<h3>${esc(name)} ${en}${untr(e.text)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
+    det.innerHTML = `<div><h3>${esc(name)} ${en}${untr(e.text)}</h3>${e.summary ? `<div class="sub">${esc(loc(e.summary))}</div>` : ''}
       <div class="acts">${place ? `<button type="button" class="primary" data-place>${t('comp.place')}</button>` : ''}${add ? `<button type="button" data-add>${t('comp.add')}</button>` : ''}<button type="button" data-chat>${t('comp.chat')}</button></div>
       ${asking ? askHTML() : ''}
       <div class="ctext">${render(loc(e.text), esc(name))}</div>
-      <div class="src" title="${esc(mod.attribution || '')}">${t('comp.source', { name: esc(name0), license: esc(mod.license || '') })}</div>`;
+      <div class="src" title="${esc(mod.attribution || '')}">${t('comp.source', { name: esc(name0), license: esc(mod.license || '') })}</div></div>`;
     if (e.apply?.items?.length) markLevel(det);
     if (!asking) det.scrollTop = 0;
   }
@@ -261,7 +268,8 @@ const COMP = (() => {
         if (!coll(c)) return;
         cat = c; tag = { id, label: f.textContent };
         $('#comp-q').value = '';
-        if (win.hidden) UI.showWin(win, true);
+        ctx.show();
+        showDet(false);
         renderChips();
         return search();
       }
@@ -270,7 +278,8 @@ const COMP = (() => {
       const [c, id] = l.dataset.comp.split('/');
       openEntry(c, id);
     });
-    UI.onWin((w, show) => { if (w === win && show && !searched) { search(); $('#comp-q').focus(); } });
+    $('#comp-head').insertAdjacentHTML('afterbegin', `<button type="button" class="back" id="comp-back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>${t('comp.back')}</span></button>`);
+    $('#comp-back').onclick = () => showDet(false);
   }
 
   // ---------------- Interfaccia pubblica ----------------
@@ -279,19 +288,21 @@ const COMP = (() => {
   function setModule(m) {
     mod = m;
     colls = m.compendium || [];
-    $('#btn-comp').hidden = !colls.length;
-    if (!colls.length) { if (!win.hidden) UI.showWin(win, false); return; }
-    win.querySelector('.win-head b').textContent = t('comp.title', { name: m.name?.[I18N.lang] || m.name?.en || m.id });
+    ctx.available(colls.length > 0);
+    if (!colls.length) return;
+    $('#comp-title').textContent = t('comp.title', { name: m.name?.[I18N.lang] || m.name?.en || m.id });
+    $('#comp-back span').textContent = t('comp.back');
     renderChips();
     renderDetail();
-    if (!win.hidden) search();
+    if (searched) search();
   }
   const available = () => colls.length > 0;
-  function toggle() { if (available()) UI.showWin(win, win.hidden); }
+  // la pagina del compendio è stata aperta: la prima volta si cerca (tutto)
+  function shown() { if (!searched) search(); if (!$('#comp').classList.contains('show') && !UI.phone()) $('#comp-q').focus(); }
   function relabel() { if (mod) { setModule(mod); if (searched) search(); } }
   // in chat i collegamenti [[@raccolta/voce|Nome]] diventano pulsanti (il testo è già sicuro)
   const links = html => html.replace(/\[\[@([a-z0-9-]+)\/([a-z0-9-]+)\|([^\]]+)\]\]/g,
     (_, c, id, n) => `<button type="button" class="roll-link" data-comp="${c}/${id}">${n}</button>`);
 
-  return { init, setModule, available, toggle, relabel, links, render };
+  return { init, setModule, available, shown, relabel, links, render };
 })();

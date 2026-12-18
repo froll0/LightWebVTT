@@ -6,8 +6,9 @@
 <title>LightWebVTT</title>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/table.css">
 </head>
-<body>
+<body class="table">
 
 <!-- MAPPA A TUTTO SCHERMO -->
 <main class="stage tool-move" id="stage">
@@ -15,106 +16,94 @@
     <defs>
       <pattern id="grid" patternUnits="userSpaceOnUse"><path id="grid-path" fill="none" stroke="#0005" stroke-width="1"/></pattern>
       <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="12" height="12" fill="#0007"/><path d="M0 0V12" stroke="#fff1" stroke-width="2"/>
+        <rect width="12" height="12" fill="#000a"/><path d="M0 0V12" stroke="#fff1" stroke-width="3"/>
       </pattern>
-      <clipPath id="clip-token" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".44"/></clipPath>
+      <clipPath id="clip-token" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
     </defs>
     <g id="l-map"></g>
     <rect id="l-grid" fill="url(#grid)"/>
     <g id="l-draw"></g>
     <g id="l-tokens"></g>
     <g id="l-fog"></g>
+    <g id="l-rulers"></g>
     <g id="l-fx"></g>
   </svg>
-  <div class="token-pop" id="pop" hidden></div>
 </main>
 <div class="empty-map" id="loading" data-i18n="table.loading">Connessione al tavolo…</div>
+<div class="empty" id="empty" hidden></div>
 <div class="hint" id="hint" style="opacity:0"></div>
 <div class="offline" id="offline" hidden data-i18n="table.offline">Connessione persa, riprovo…</div>
 
-<!-- BARRA PARTITA -->
-<div class="float bar" id="bar-info" style="left:12px;top:12px">
-  <span class="grip" data-i18n-title="ui.grip"></span>
-  <button id="btn-menu" data-i18n-title="menu.title">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="txt label" id="btn-scene"><span id="game-name"></span> <small>· <span id="scene-name"></span><span class="gm-only"> ▾</span></small></button>
-  <span class="sep"></span>
-  <span class="people" id="people"></span>
+<!-- PARTITA, in alto a sinistra -->
+<div class="chip" id="game">
+  <button class="ibtn" id="btn-menu" data-i18n-title="menu.title"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="name" id="btn-scene"><b id="game-name"></b><span><span id="scene-name"></span><span class="gm-only"> ▾</span></span></button>
 </div>
 
-<!-- BARRA STRUMENTI -->
-<div class="float bar vertical" id="bar-tools" style="left:12px;top:72px">
-  <span class="grip" data-i18n-title="ui.grip"></span>
-  <button class="on" data-tool="move" data-i18n-title="tool.move">
-    <svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg></button>
-  <button data-tool="ruler" data-i18n-title="tool.ruler">
-    <svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
-  <button data-tool="draw" data-i18n-title="tool.draw">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
-  <button data-tool="ping" data-i18n-title="tool.ping">
-    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
-  <button data-tool="erase" data-i18n-title="tool.erase">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
-  <span class="sep gm-only"></span>
-  <button class="gm-only" data-tool="fog" data-i18n-title="tool.fog">
-    <svg class="i" viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12M7 5h9"/></svg></button>
-  <button class="gm-only" data-tool="token" data-i18n-title="tool.token">
-    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
-  <span class="sep"></span>
-  <button data-win="win-chat" data-i18n-title="tool.chat">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="count" id="unread" hidden>0</span></button>
-  <button id="btn-sheets" data-i18n-title="tool.sheets" hidden>
-    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
-  <button id="btn-comp" data-win="win-comp" data-i18n-title="tool.comp" hidden>
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/></svg></button>
-  <button class="gm-only" data-win="win-scene" data-i18n-title="tool.scene">
-    <svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+<!-- STRUMENTI -->
+<nav class="chip" id="rail">
+  <button class="ibtn on" data-tool="move"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg><span class="tip"><span data-i18n="tool.move"></span><kbd>V</kbd></span></button>
+  <button class="ibtn" data-tool="ruler"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tip"><span data-i18n="tool.ruler"></span><kbd>M</kbd></span></button>
+  <button class="ibtn" data-tool="draw"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="tip"><span data-i18n="tool.draw"></span><kbd>D</kbd></span></button>
+  <button class="ibtn" data-tool="ping"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg><span class="tip"><span data-i18n="tool.ping"></span><kbd>P</kbd></span></button>
+  <button class="ibtn" data-tool="erase"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="tip"><span data-i18n="tool.erase"></span><kbd>E</kbd></span></button>
+  <hr class="gm-only">
+  <button class="ibtn gm-only" data-tool="fog"><svg class="i" viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12M7 5h9"/></svg><span class="tip"><span data-i18n="tool.fog"></span><kbd>F</kbd></span></button>
+  <button class="ibtn gm-only" data-tool="token"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span class="tip"><span data-i18n="tool.token"></span><kbd>T</kbd></span></button>
+</nav>
+
+<!-- OPZIONI DELLO STRUMENTO / SELEZIONE, in basso al centro -->
+<div class="chip" id="ctx"></div>
+<!-- AZIONI DEL PERSONAGGIO, dalla scheda -->
+<div class="chip" id="actbar" hidden></div>
+
+<!-- ZOOM -->
+<div class="chip" id="zoom">
+  <button class="ibtn" id="zout" data-i18n-title="zoom.out">−</button><span id="zval">100%</span><button class="ibtn" id="zin" data-i18n-title="zoom.in">+</button>
+  <button class="ibtn" id="zfit" data-i18n-title="zoom.fit"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 
-<!-- BARRA ZOOM -->
-<div class="float bar" id="bar-zoom" style="left:12px;bottom:12px">
-  <span class="grip" data-i18n-title="ui.grip"></span>
-  <button id="zout" data-i18n-title="zoom.out">−</button>
-  <span class="label" id="zval" style="min-width:48px;text-align:center">100%</span>
-  <button id="zin" data-i18n-title="zoom.in">+</button>
-  <button id="zfit" data-i18n-title="zoom.fit">⤢</button>
+<!-- NASTRO DEI TURNI -->
+<div class="chip" id="ribbon" hidden></div>
+
+<!-- ANNULLA, RIPETI, PERSONE -->
+<div class="chip" id="people">
+  <button class="ibtn" id="undo" disabled data-i18n-title="undo.undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+  <button class="ibtn" id="redo" disabled data-i18n-title="undo.redo"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
+  <span class="vsep"></span><span class="people" id="people-list"></span>
 </div>
 
-<!-- FINESTRA CHAT -->
-<section class="float win" id="win-chat" style="right:12px;bottom:12px">
-  <header class="win-head">
-    <span class="grip"></span><b data-i18n="chat.title">Chat e dadi</b>
-    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
-  </header>
-  <div class="log" id="log"></div>
-  <div class="dice" id="dice">
-    <button>d4</button><button>d6</button><button>d8</button><button>d10</button><button>d12</button><button>d20</button><button>d100</button>
-  </div>
-  <form class="say" id="say">
-    <input id="say-in" maxlength="1000" autocomplete="off" data-i18n-ph="chat.ph" data-i18n-title="chat.help">
-  </form>
-</section>
+<!-- PANNELLO: chat, combattimento, schede, compendio, scena -->
+<aside id="panel">
+  <button id="close-panel" data-i18n-title="panel.close"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div id="tabs" role="tablist"></div>
+  <section class="page" id="page-chat">
+    <div class="scroll" id="logbox"><div class="log" id="log"></div></div>
+    <div class="tray">
+      <div class="dice" id="dice"></div>
+      <div class="tray-row">
+        <div class="seg" id="adv"><button data-a="dis" data-i18n="dice.dis"></button><button data-a="" class="on" data-i18n="dice.normal"></button><button data-a="adv" data-i18n="dice.adv"></button></div>
+        <button class="tbtn primary" id="throw" hidden data-i18n="dice.throw"></button>
+      </div>
+      <form class="say" id="say"><input id="say-in" maxlength="1000" autocomplete="off" data-i18n-ph="chat.ph" data-i18n-title="chat.help"></form>
+    </div>
+  </section>
+  <section class="page" id="page-fight" hidden></section>
+  <section class="page" id="page-sheets" hidden>
+    <div class="page-head" id="sheets-head"></div>
+    <div class="scroll" id="sheets-body"></div>
+  </section>
+  <section class="page" id="page-comp" hidden>
+    <div class="page-head" id="comp-head"><h2 id="comp-title" data-i18n="comp.title0">Compendio</h2></div>
+    <div class="search"><input id="comp-q" type="search" maxlength="100" autocomplete="off" data-i18n-ph="comp.search"></div>
+    <div class="filters" id="comp-cat"></div>
+    <div class="comp" id="comp"><div class="scroll res" id="comp-res"></div><div class="scroll det" id="comp-det"></div></div>
+  </section>
+  <section class="page gm-only" id="page-scene" hidden><div class="scroll" id="scene-panel"></div></section>
+</aside>
+<button id="reopen" data-i18n-title="panel.open"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 
-<!-- FINESTRA SCENA (master) -->
-<section class="float win gm-only" id="win-scene" style="right:324px;bottom:12px;height:420px" hidden>
-  <header class="win-head">
-    <span class="grip"></span><b data-i18n="scene.title">Scena</b>
-    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
-  </header>
-  <div class="list" id="scene-panel"></div>
-</section>
-
-<!-- FINESTRA COMPENDIO (dal modulo) -->
-<section class="float win" id="win-comp" style="right:324px;top:72px;width:600px;height:500px" hidden>
-  <header class="win-head">
-    <span class="grip"></span><b data-i18n="comp.title0">Compendio</b>
-    <button data-min data-i18n-title="win.min">—</button><button data-close data-i18n-title="win.close">×</button>
-  </header>
-  <div class="search"><input id="comp-q" type="search" maxlength="100" autocomplete="off" data-i18n-ph="comp.search"></div>
-  <div class="chips" id="comp-cat"></div>
-  <div class="comp"><div class="res" id="comp-res"></div><div class="det" id="comp-det"></div></div>
-</section>
-
+<div class="pop" id="pop" hidden></div>
 <div class="menu" id="menu" hidden></div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 

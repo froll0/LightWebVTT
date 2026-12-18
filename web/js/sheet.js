@@ -211,32 +211,49 @@ const SHEETS = (() => {
     table.dataset.n = rows.length;
   }
 
+  // La scheda sta nel pannello (docked) oppure in una finestra staccata (float win).
   function create(sh) {
     const def = defOf(sh);
     const el = document.createElement('section');
-    el.className = 'float win sheet-win';
-    el.id = 'win-sheet-' + sh.id;
-    el.hidden = true;
-    const n = wins.size % 6;
-    Object.assign(el.style, { left: 64 + n * 28 + 'px', top: 60 + n * 24 + 'px', width: Math.min(740, innerWidth - 80) + 'px', height: Math.min(680, innerHeight - 80) + 'px' });
+    el.className = 'sheet docked';
+    el.id = 'sheet-' + sh.id;
     el.innerHTML = `
-      <header class="win-head"><span class="grip"></span><b></b><span class="badge" data-ro hidden>${t('sheet.readonly')}</span>
-        <button data-max title="${t('sheet.max')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-        <button data-min title="${t('win.min')}">—</button><button data-close title="${t('win.close')}">×</button></header>
-      <div class="sheet-bar"></div>
+      <header class="win-head sheet-head">
+        <button type="button" class="back" data-back title="${t('sheet.back')}"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>${t('sheet.list')}</span></button>
+        <b></b><span class="badge" data-ro hidden>${t('sheet.readonly')}</span>
+        <button type="button" class="hb" data-detach title="${t('sheet.detach')}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M9 3h12v12"/></svg></button>
+        <button type="button" class="hb" data-dock title="${t('sheet.dock')}"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+        <button type="button" class="hb" data-close title="${t('win.close')}">×</button></header>
       <div class="sheet-scroll">
+        <div class="paper">
         ${(def.header || []).map(b => block(def, b)).join('')}
         <div class="subtabs">${(def.tabs || []).map((tb, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${i}">${esc(ml(tb.label))}</button>`).join('')}</div>
         ${(def.tabs || []).map((tb, i) => `<div class="pane" data-pane="${i}" ${i ? 'hidden' : ''}>${tb.blocks.map(b => block(def, b)).join('')}</div>`).join('')}
+        <div class="sheet-bar"></div>
         ${mod.attribution ? `<p class="snote src" title="${esc(mod.attribution)}">${esc(ml(mod.name?.[I18N.lang] || mod.name?.en || mod.id))} · ${esc(mod.license)}</p>` : ''}
+        </div>
       </div>`;
-    document.body.appendChild(el);
     const w = { el, sh };
     wins.set(sh.id, w);
     bind(w);
     UI.addFloat(el);
-    el.querySelector('[data-max]').onclick = () => { el.classList.toggle('max'); UI.raise(el); };
     return w;
+  }
+  // stacca la scheda in una finestra, o la rimette nel pannello
+  function detach(w, on) {
+    const { el } = w;
+    if (on) {
+      el.className = 'sheet float win';
+      const n = [...wins.values()].filter(x => x.el.classList.contains('win')).length % 6;
+      Object.assign(el.style, { left: 70 + n * 28 + 'px', top: 70 + n * 24 + 'px', width: Math.min(560, innerWidth - 90) + 'px', height: Math.min(720, innerHeight - 90) + 'px' });
+      document.body.appendChild(el);
+      UI.raise(el);
+      ctx.onDock?.(w.sh.id, false);
+    } else {
+      el.className = 'sheet docked';
+      el.removeAttribute('style');
+      ctx.onDock?.(w.sh.id, true);
+    }
   }
 
   // Aggiorna i valori mostrati senza ridisegnare (chi sta scrivendo in un campo non viene disturbato).
@@ -244,7 +261,7 @@ const SHEETS = (() => {
     const { el, sh } = w, def = defOf(sh);
     const get = env(sh, def), ro = !canEdit(sh), active = document.activeElement;
     el.classList.toggle('ro', ro);
-    el.querySelector('.win-head b').textContent = t('sheet.title', { name: sh.name });
+    el.querySelector('.win-head b').textContent = sh.name;
     el.querySelector('[data-ro]').hidden = !ro;
     el.querySelectorAll('[data-f]').forEach(x => {
       const id = x.dataset.f, f = def.fields[id], v = raw(sh, def, id);
@@ -340,6 +357,10 @@ const SHEETS = (() => {
     });
     el.addEventListener('click', e => {
       const sh = w.sh, d = def(), ro = !canEdit(sh);
+      if (e.target.closest('[data-back]')) return ctx.onBack?.();
+      if (e.target.closest('[data-detach]')) return detach(w, true);
+      if (e.target.closest('[data-dock]')) { detach(w, false); return ctx.onOpen?.(sh.id); }
+      if (e.target.closest('[data-close]')) { el.remove(); wins.delete(sh.id); return; }
       const tab = e.target.closest('[data-tab]');
       if (tab) {
         el.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b === tab));
@@ -411,7 +432,6 @@ const SHEETS = (() => {
       loading = LVTT.api('/api/modules/' + encodeURIComponent(v.system)).then(m => {
         mod = m;
         ctx.onModule?.(m);
-        sheets.forEach(sh => { if (UI.wasOpen('win-sheet-' + sh.id)) open(sh.id); });
       }, () => { loading = null; });
     }
     // nome, proprietario e permessi arrivano anche con lo stato
@@ -428,34 +448,41 @@ const SHEETS = (() => {
     list.forEach(sh => sheets.set(sh.id, sh));
     [...wins.keys()].forEach(id => { if (!sheets.has(id)) remove(id); });
     wins.forEach(w => { w.sh = sheets.get(w.sh.id); update(w); });
-    if (mod) list.forEach(sh => { if (!wins.has(sh.id) && UI.wasOpen('win-sheet-' + sh.id)) open(sh.id); });
+    ctx.onChange?.();
   }
   function set(sh) {
     sheets.set(sh.id, sh);
     const w = wins.get(sh.id);
     if (w) { w.sh = sh; update(w); }
+    ctx.onChange?.();
   }
   function remove(id) {
     sheets.delete(id);
     const w = wins.get(id);
-    if (w) { w.el.remove(); wins.delete(id); }
+    if (w) { w.el.remove(); wins.delete(id); ctx.onGone?.(id); }
   }
-  function open(id) {
+  // apre la scheda: se è staccata la porta in primo piano, altrimenti la mette nel pannello (host)
+  function open(id, host) {
     const sh = sheets.get(id);
     if (!sh || !mod || !defOf(sh)) return false;
     const w = wins.get(id) || create(sh);
     update(w);
-    UI.showWin(w.el, true);
+    if (w.el.classList.contains('win')) { UI.raise(w.el); return 'float'; }
+    if (host && w.el.parentNode !== host) { host.replaceChildren(w.el); }
     return true;
   }
+  const isFloating = id => !!wins.get(id)?.el.classList.contains('win');
   // dopo un cambio di lingua le finestre si ridisegnano
   function relabel() {
     // copia: open() rimette le finestre nella mappa mentre la si scorre
     [...wins].forEach(([id, w]) => {
-      const was = !w.el.hidden;
+      const host = w.el.parentNode, float = w.el.classList.contains('win'), style = w.el.getAttribute('style');
       w.el.remove();
       wins.delete(id);
-      if (was) open(id);
+      if (!host) return;
+      const nw = create(sheets.get(id));
+      update(nw);
+      if (float) { detach(nw, true); nw.el.setAttribute('style', style || ''); } else host.appendChild(nw.el);
     });
   }
 
@@ -492,9 +519,43 @@ const SHEETS = (() => {
   const editable = kind => [...sheets.values()].filter(sh => sh.kind === kind && canEdit(sh))
     .sort((a, b) => isMine(b) - isMine(a) || a.name.localeCompare(b.name));
 
+  // ---------------- Barra delle azioni e iniziativa ----------------
+  // Le azioni dichiarate dal modulo per la scheda: righe di una lista (attacchi) o tiri fissi.
+  function actions(id) {
+    const sh = sheets.get(id), def = sh && defOf(sh);
+    if (!def || !def.actions) return [];
+    const get = env(sh, def);
+    return def.actions.map(g => {
+      let items = [];
+      if (g.list) {
+        const f = def.fields[g.list], col = k => f.columns.find(c => c.key === k);
+        items = (raw(sh, def, g.list) || []).map(r => {
+          const cell = k => String(r[k] ?? '').trim();
+          const atk = g.atk && cell(g.atk) ? rollExpr(col(g.atk).roll || '{}', sh, def, get, cell(g.atk)) : '';
+          const dmg = g.dmg && cell(g.dmg) ? rollExpr(col(g.dmg).roll || '{}', sh, def, get, cell(g.dmg)) : '';
+          return { name: cell(g.name) || '?', atk, dmg, atkShow: g.atk ? cell(g.atk) : '', dmgShow: dmg, type: g.type ? cell(g.type) : '', note: g.note ? cell(g.note) : '' };
+        }).filter(it => it.atk || it.dmg);
+      } else {
+        items = g.rolls.map(r => {
+          const expr = rollExpr(r.roll, sh, def, get);
+          const m = expr.match(/^1d20([+-]\d+)?$/);
+          return { name: ml(r.label), roll: expr, show: m ? (m[1] || '+0').replace('-', '−') : expr };
+        });
+      }
+      return { label: ml(g.label), items };
+    }).filter(g => g.items.length);
+  }
+  // bonus d'iniziativa della scheda (0 se il modulo non lo dice)
+  function initBonus(id) {
+    const sh = sheets.get(id), def = sh && defOf(sh);
+    if (!def || !def.token?.init) return 0;
+    return Math.trunc(env(sh, def)(def.token.init));
+  }
+
   const kinds = () => mod ? Object.entries(mod.sheets).map(([k, d]) => ({ kind: k, label: ml(d.label), players: !!d.players })) : [];
   const has = id => sheets.has(id);
   const name = id => sheets.get(id)?.name;
 
-  return { init, state, ready, setAll, set, remove, open, relabel, kinds, has, name, compile, rollExpr, addRow, setValues, value, editable, ml, module: () => mod };
+  const list = () => [...sheets.values()];
+  return { init, state, ready, setAll, set, remove, open, isFloating, relabel, kinds, has, name, list, compile, rollExpr, addRow, setValues, value, editable, ml, actions, initBonus, module: () => mod };
 })();

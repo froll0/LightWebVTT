@@ -1,117 +1,143 @@
-// LightWebVTT — interfaccia flottante: barre, finestre, menu, dialoghi, avvisi.
+// LightWebVTT — interfaccia: barre spostabili, pannello, finestre staccate, menu, dialoghi, avvisi.
 'use strict';
 
 const UI = (() => {
   const $ = s => document.querySelector(s);
-  let z = 10;
-  let layoutKey = 'lvtt:layout';
-  let layout = {};
-  const save = () => { try { localStorage.setItem(layoutKey, JSON.stringify(layout)); } catch (e) { /* niente storage */ } };
+  let z = 20;
+  let key = 'lvtt:layout2';
+  let saved = {};   // id → [x, y] delle barre spostate; panel: {float, closed, x, y, w, h}
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) { /* niente storage */ } };
+  const phone = () => matchMedia('(max-width: 700px)').matches;
 
-  // Tiene un elemento flottante dentro lo schermo.
-  function place(el, x, y) {
-    x = Math.max(0, Math.min(innerWidth - el.offsetWidth, x));
-    y = Math.max(0, Math.min(innerHeight - el.offsetHeight, y));
-    Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+  // ---- Barre spostabili ----
+  // Ogni barra ha un posto predefinito (nel CSS) e una maniglia che compare al passaggio del mouse.
+  // Trascinata, la barra resta dove la si lascia; doppio click sulla maniglia la rimette al suo posto.
+  let movable = [];
+  function place(el) {
+    const p = saved[el.id];
+    ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { el.style[k] = ''; });
+    if (!p || phone()) return;
+    if (el.id === 'panel' && !document.body.classList.contains('floating')) return;
+    const x = Math.max(0, Math.min(innerWidth - 60, p[0])), y = Math.max(0, Math.min(innerHeight - 40, p[1]));
+    Object.assign(el.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto', transform: 'none' });
   }
-  function remember(el) {
-    const r = el.getBoundingClientRect();
-    const win = el.classList.contains('win') && !el.classList.contains('min');
-    layout[el.id] = { x: r.left, y: r.top, v: el.classList.contains('vertical'), hidden: el.hidden,
-      w: win && r.width ? r.width : layout[el.id]?.w, h: win && r.height ? r.height : layout[el.id]?.h };
+  // aggiunge la maniglia se manca (le barre che si ridisegnano la perdono) e rimette la barra al suo posto
+  function grips() {
+    movable.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (![...el.children].some(c => c.classList.contains('grip'))) {
+        const g = document.createElement('span');
+        g.className = 'grip';
+        g.title = I18N.t('ui.grip');
+        el.prepend(g);
+      }
+      place(el);
+    });
+  }
+  addEventListener('pointerdown', e => {
+    const g = e.target.closest?.('.grip');
+    if (!g || e.button !== 0) return;
+    const el = g.parentNode;
+    if (!movable.includes(el.id)) return;
+    e.preventDefault();
+    const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    el.classList.add('moving');
+    const mv = ev => { saved[el.id] = [Math.round(ev.clientX - dx), Math.round(ev.clientY - dy)]; place(el); };
+    const up = () => { el.classList.remove('moving'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); save(); };
+    addEventListener('pointermove', mv);
+    addEventListener('pointerup', up);
+  });
+  addEventListener('dblclick', e => {
+    const g = e.target.closest?.('.grip');
+    if (!g || !movable.includes(g.parentNode.id)) return;
+    delete saved[g.parentNode.id];
     save();
-  }
+    place(g.parentNode);
+  });
+  addEventListener('resize', () => movable.forEach(id => { const el = document.getElementById(id); if (el) place(el); }));
 
-  // Prepara un elemento flottante: posizione salvata, trascinamento, pulsanti della finestra.
-  function setupFloat(el) {
-    const s = layout[el.id];
-    if (s) {
-      if (el.classList.contains('bar')) el.classList.toggle('vertical', !!s.v);
-      if (el.classList.contains('win') && s.hidden != null) el.hidden = s.hidden;
-      if (s.w) { el.style.width = s.w + 'px'; el.style.height = s.h + 'px'; }
-      requestAnimationFrame(() => place(el, s.x, s.y));
+  // ---- Pannello: attaccato a destra, chiuso, o staccato come finestra ----
+  const panelListeners = [];
+  function panelState() {
+    const b = document.body.classList;
+    return { closed: b.contains('closed'), floating: b.contains('floating') };
+  }
+  function setPanel(st) {
+    const b = document.body.classList;
+    if ('closed' in st) b.toggle('closed', st.closed);
+    if ('floating' in st) b.toggle('floating', st.floating);
+    saved.panelState = panelState();
+    const p = $('#panel');
+    if (p) {
+      if (b.contains('floating') && !phone() && saved.panelSize) { p.style.width = saved.panelSize[0] + 'px'; p.style.height = saved.panelSize[1] + 'px'; }
+      else { p.style.width = ''; p.style.height = ''; }
+      place(p);
     }
-    el.addEventListener('pointerdown', () => { el.style.zIndex = ++z; });
-    el.querySelectorAll('.grip, .win-head b').forEach(h => h.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-      el.classList.add('dragging');
-      const move = ev => place(el, ev.clientX - dx, ev.clientY - dy);
-      const up = () => {
-        el.classList.remove('dragging');
-        removeEventListener('pointermove', move);
-        removeEventListener('pointerup', up);
-        remember(el);
-      };
-      addEventListener('pointermove', move);
-      addEventListener('pointerup', up);
-    }));
-    if (el.classList.contains('bar')) {
-      el.querySelector('.grip').addEventListener('dblclick', () => {
-        el.classList.toggle('vertical');
-        requestAnimationFrame(() => { const r = el.getBoundingClientRect(); place(el, r.left, r.top); remember(el); });
-      });
-    }
-    if (el.classList.contains('win')) {
-      el.querySelector('[data-close]').onclick = () => showWin(el, false);
-      el.querySelector('[data-min]').onclick = () => el.classList.toggle('min');
-      el.querySelector('.win-head b').ondblclick = () => el.classList.toggle('min');
+    save();
+    panelListeners.forEach(f => f(panelState()));
+  }
+  const onPanel = f => panelListeners.push(f);
+
+  function initLayout(k, ids) {
+    key = k;
+    try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { saved = {}; }
+    movable = ids;
+    const st = saved.panelState || {};
+    // sul telefono il pannello parte chiuso: la mappa prima di tutto
+    setPanel({ closed: phone() ? true : !!st.closed, floating: !!st.floating });
+    grips();
+    // la grandezza del pannello staccato si ricorda
+    const p = $('#panel');
+    if (p && window.ResizeObserver) {
       let t;
       new ResizeObserver(() => {
         clearTimeout(t);
-        t = setTimeout(() => { if (!el.hidden && !el.classList.contains('min')) remember(el); }, 300);
-      }).observe(el);
+        t = setTimeout(() => {
+          if (!document.body.classList.contains('floating') || phone() || !p.offsetWidth) return;
+          saved.panelSize = [p.offsetWidth, p.offsetHeight];
+          save();
+        }, 300);
+      }).observe(p);
     }
   }
+  function resetLayout() {
+    saved = {};
+    save();
+    document.querySelectorAll('.float.win').forEach(w => { w.style.left = ''; w.style.top = ''; });
+    setPanel({ closed: false, floating: false });
+    grips();
+  }
 
-  // Rende trascinabili barre e finestre e ripristina la disposizione salvata.
-  function initFloats(key) {
-    layoutKey = key;
-    try { layout = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { layout = {}; }
-    document.querySelectorAll('.float').forEach(setupFloat);
-    document.querySelectorAll('[data-win]').forEach(b => {
-      const win = document.getElementById(b.dataset.win);
-      b.classList.toggle('on', !win.hidden);
-      b.addEventListener('click', () => showWin(win, win.hidden));
-    });
-    // dopo un ridimensionamento della finestra del browser, nulla resta fuori schermo
-    addEventListener('resize', () => document.querySelectorAll('.float').forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (!el.hidden) place(el, r.left, r.top);
+  // ---- Finestre staccate (schede): trascinabili dalla testata ----
+  function addFloat(el) {
+    el.addEventListener('pointerdown', () => { el.style.zIndex = ++z; });
+    el.querySelectorAll('.win-head').forEach(h => h.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('button, select, input')) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const move = ev => {
+        const x = Math.max(0, Math.min(innerWidth - 80, ev.clientX - dx)), y = Math.max(0, Math.min(innerHeight - 40, ev.clientY - dy));
+        Object.assign(el.style, { left: x + 'px', top: y + 'px' });
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+      addEventListener('pointermove', move);
+      addEventListener('pointerup', up);
     }));
   }
-
-  const winListeners = [];
-  function showWin(win, show) {
-    win.hidden = !show;
-    if (show) {
-      win.classList.remove('min');
-      win.style.zIndex = ++z;
-      const r = win.getBoundingClientRect();
-      place(win, r.left, r.top);
-    }
-    document.querySelectorAll(`[data-win="${win.id}"]`).forEach(b => b.classList.toggle('on', show));
-    remember(win);
-    winListeners.forEach(f => f(win, show));
-  }
-  const onWin = f => winListeners.push(f);
-
-  function resetLayout() {
-    try { localStorage.removeItem(layoutKey); } catch (e) { /* niente storage */ }
-    location.reload();
-  }
+  const raise = el => { el.style.zIndex = ++z; };
 
   // ---- Menu a tendina: items = [{label, act, on, sep, danger}] ----
   const menu = $('#menu');
   let menuOwner = null;
   function openMenu(anchor, items) {
+    if (!menu) return;
     if (!menu.hidden && menuOwner === anchor) return closeMenu();
     menuOwner = anchor;
     menu.innerHTML = items.map((it, i) => it.sep ? '<hr>'
-      : `<button data-i="${i}" class="${it.on ? 'on' : ''} ${it.danger ? 'danger' : ''}">${LVTT.esc(it.label)}</button>`).join('');
+      : `<button type="button" data-i="${i}" class="${it.on ? 'on' : ''} ${it.danger ? 'danger' : ''}">${LVTT.esc(it.label)}</button>`).join('');
     menu.hidden = false;
-    menu.style.zIndex = ++z;
+    menu.style.zIndex = ++z + 30;
     const r = anchor.getBoundingClientRect();
     menu.style.left = Math.max(4, Math.min(r.left, innerWidth - menu.offsetWidth - 4)) + 'px';
     const below = r.bottom + 4 + menu.offsetHeight < innerHeight;
@@ -123,8 +149,8 @@ const UI = (() => {
       items[b.dataset.i].act?.();
     };
   }
-  function closeMenu() { menu.hidden = true; menuOwner = null; }
-  addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !menuOwner?.contains(e.target)) closeMenu(); });
+  function closeMenu() { if (menu) menu.hidden = true; menuOwner = null; }
+  addEventListener('pointerdown', e => { if (menu && !menu.hidden && !menu.contains(e.target) && !menuOwner?.contains(e.target)) closeMenu(); });
 
   // ---- Dialogo modale: html del contenuto, onSubmit(form) → false per non chiudere ----
   // side: il dialogo sta di lato e non oscura la mappa (per vedere un'anteprima dal vivo)
@@ -147,30 +173,35 @@ const UI = (() => {
     return { form, close };
   }
 
-  // ---- Avvisi ----
+  // ---- Avvisi: un testo, oppure {html, undo, cls, ms} ----
   let toastEl;
-  function toast(msg, bad) {
+  function toast(msg, bad, o = {}) {
     toastEl?.remove();
-    toastEl = document.createElement('div');
-    toastEl.className = 'toast' + (bad ? ' bad' : '');
-    toastEl.textContent = msg;
-    document.body.appendChild(toastEl);
-    const el = toastEl;
-    setTimeout(() => el.remove(), bad ? 4000 : 2500);
+    const el = toastEl = document.createElement('div');
+    el.className = 'toast' + (bad ? ' bad' : '') + (o.cls ? ' ' + o.cls : '');
+    const span = document.createElement('span');
+    if (o.html) span.innerHTML = msg; else span.textContent = msg;
+    el.appendChild(span);
+    if (o.undo) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tbtn';
+      b.textContent = I18N.t('undo.undo');
+      b.onclick = () => { el.remove(); o.undo(); };
+      el.appendChild(b);
+    }
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), o.ms || (bad ? 4000 : o.undo ? 6000 : 2600));
   }
   const hint = $('#hint');
   let hintT;
   function showHint(msg) {
+    if (!hint) return;
     hint.textContent = msg;
     hint.style.opacity = 1;
     clearTimeout(hintT);
     hintT = setTimeout(() => { hint.style.opacity = 0; }, 4000);
   }
 
-  // finestre create dopo l'avvio (es. le schede)
-  const addFloat = setupFloat;
-  const raise = el => { el.style.zIndex = ++z; };
-  const wasOpen = id => layout[id] ? layout[id].hidden === false : false;
-
-  return { initFloats, addFloat, raise, wasOpen, showWin, onWin, resetLayout, openMenu, closeMenu, dialog, toast, showHint, place };
+  return { initLayout, grips, place, setPanel, panelState, onPanel, resetLayout, addFloat, raise, openMenu, closeMenu, dialog, toast, showHint, phone };
 })();

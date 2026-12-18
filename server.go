@@ -400,6 +400,9 @@ func (s *Server) act(w http.ResponseWriter, r *http.Request) {
 	if (a.Type == "sheet.add" || a.Type == "comp.place") && res.Sheet != nil {
 		out["id"] = res.Sheet.ID
 	}
+	if a.Type == "token.add" {
+		out["id"] = res.TokenID
+	}
 	writeJSON(w, out)
 }
 

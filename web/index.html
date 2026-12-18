@@ -49,7 +49,9 @@
           <label for="c-sys" data-i18n="create.system">Sistema di gioco</label>
           <select id="c-sys"></select>
         </div>
-        <button data-i18n="create.btn">Crea partita</button>
+        <button id="c-go" data-i18n="create.btn">Crea partita</button>
+        <button type="button" class="ghost linkish" id="c-import" data-i18n="home.import">oppure importa una partita da un file .zip</button>
+        <input type="file" id="c-file" accept=".zip,application/zip" hidden>
         <p class="err" id="c-err"></p>
       </form>
     </div>
