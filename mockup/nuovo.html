@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT — Nuovo aspetto (mockup)</title>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="nuovo.css">
+<style>
+/* note del mockup (non fanno parte dell'app) */
+.mock-bar { position: fixed; z-index: 100; bottom: 64px; left: 12px; display: flex; gap: 4px; flex-wrap: wrap; background: #000; border-radius: 18px; padding: 4px; font-size: 12px; max-width: 420px; }
+.mock-bar a, .mock-bar button { color: #ccc; background: #222; border-radius: 14px; padding: 3px 10px; text-decoration: none; font-size: 12px; }
+.mock-bar a.on, .mock-bar button.on { background: #e0457b; color: #fff; }
+.note-badge { display: none; position: absolute; z-index: 99; top: -6px; left: -6px; width: 20px; height: 20px; border-radius: 50%; background: #e0457b; color: #fff; font: 700 11px/20px var(--font); text-align: center; pointer-events: none; }
+body.notes .note-badge { display: block; }
+.notes-list { display: none; position: fixed; z-index: 98; left: 70px; top: 64px; bottom: 110px; width: 380px; overflow: auto; background: #000e; color: #ddd; padding: 12px 16px; border-radius: 8px; font-size: 13px; }
+body.notes .notes-list { display: block; }
+.notes-list li { margin-bottom: 8px; }
+.paper, .tray, .conds, .scroll { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- MAPPA -->
+<main class="stage" id="stage" aria-label="Mappa">
+  <svg class="map" id="map" width="1500" height="1000" viewBox="0 0 1500 1000">
+    <defs>
+      <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#0002" stroke-width="1"/></pattern>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#000a"/><path d="M0 0V10" stroke="#fff1" stroke-width="3"/></pattern>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".5"/></filter>
+    </defs>
+    <rect width="1500" height="1000" fill="#262a31"/>
+    <g fill="#b0a68f">
+      <rect x="100" y="150" width="300" height="300"/><rect x="400" y="280" width="200" height="50"/>
+      <rect x="600" y="100" width="500" height="500"/><rect x="850" y="600" width="50" height="150"/>
+      <rect x="650" y="750" width="400" height="200"/><rect x="1100" y="330" width="50" height="50"/>
+      <rect x="1150" y="250" width="300" height="250"/>
+    </g>
+    <g fill="#8a775a"><rect x="700" y="150" width="50" height="50"/><rect x="950" y="500" width="100" height="50"/></g>
+    <circle cx="850" cy="350" r="30" fill="#4f86a8"/>
+    <rect width="1500" height="1000" fill="url(#grid)"/>
+    <g id="ruler-other">
+      <line x1="325" y1="275" x2="475" y2="275" stroke="#5b9bd5" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="475" cy="275" r="5" fill="#5b9bd5"/>
+      <rect x="410" y="236" width="98" height="26" rx="5" fill="#20242c"/>
+      <text x="459" y="254" fill="#cfe2f5" font-size="14" text-anchor="middle" font-family="Atkinson, sans-serif">Bruno · 4,5 m</text>
+    </g>
+    <g id="tokens"></g>
+    <rect id="selrect" fill="#dda94722" stroke="#dda947" stroke-dasharray="6 4" visibility="hidden"/>
+    <g id="fog"><rect x="1100" y="200" width="400" height="350"/><rect x="600" y="600" width="500" height="400"/></g>
+  </svg>
+</main>
+
+<!-- PARTITA -->
+<div class="chip" id="game" data-note="La partita in alto a sinistra: un click sul nome apre il menu (invito, esporta, nebbia, nome e colore, esci); la scena attiva è scritta sotto. Le barre non si spostano più: sono sempre negli stessi punti, così non si perdono e non coprono la mappa.">
+  <button class="name" id="btn-menu"><b>La Cripta di Ossidiana</b><span>Ingresso della cripta</span></button>
+</div>
+
+<!-- STRUMENTI -->
+<nav class="chip" id="rail" aria-label="Strumenti" data-note="Strumenti: icone più grandi (40 px, comode anche su tablet). Il nome e il tasto compaiono al passaggio del mouse; lo strumento attivo è bianco. Le opzioni dello strumento compaiono in basso al centro.">
+  <button class="ibtn on" data-tool="move"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg><span class="tip">Seleziona e muovi<kbd>V</kbd></span></button>
+  <button class="ibtn" data-tool="ruler"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tip">Misura<kbd>M</kbd></span></button>
+  <button class="ibtn" data-tool="draw"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="tip">Disegna<kbd>D</kbd></span></button>
+  <button class="ibtn" data-tool="ping"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg><span class="tip">Segnala un punto<kbd>P</kbd></span></button>
+  <hr class="gm-only">
+  <button class="ibtn gm-only" data-tool="fog"><svg class="i" viewBox="0 0 24 24"><path d="M4 15a4 4 0 01.5-8 5 5 0 019.6-1.3A4.5 4.5 0 0119.5 15z"/><path d="M6 19h12"/></svg><span class="tip">Nebbia<kbd>F</kbd></span></button>
+  <button class="ibtn gm-only" data-tool="token"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span class="tip">Aggiungi token<kbd>T</kbd></span></button>
+</nav>
+
+<!-- OPZIONI DELLO STRUMENTO -->
+<div class="chip" id="ctx"></div>
+
+<!-- ZOOM -->
+<div class="chip" id="zoom">
+  <button class="ibtn" id="zout" aria-label="Riduci">−</button><span id="zval">80%</span><button class="ibtn" id="zin" aria-label="Ingrandisci">+</button>
+  <button class="ibtn" id="zfit" aria-label="Adatta allo schermo"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<!-- NASTRO DEI TURNI -->
+<div class="chip" id="ribbon" data-note="Nastro dei turni: durante un combattimento l'ordine di iniziativa sta in alto sopra la mappa, sempre visibile. Chi è di turno è più grande e cerchiato. Il master ha «Avanti» (tasto N); il giocatore di turno ha «Fine turno». Click su un ritratto: la mappa si sposta sul suo token."></div>
+
+<!-- PERSONE, ANNULLA -->
+<div class="chip" id="people" data-note="In alto a destra: annulla e ripeti (Ctrl+Z, Ctrl+Shift+Z) e chi è al tavolo. Un cerchio sbiadito è un giocatore non connesso.">
+  <button class="ibtn" id="btn-undo" aria-label="Annulla"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button class="ibtn" id="btn-redo" aria-label="Ripeti" disabled><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+  <span class="vsep"></span>
+  <span class="avatar" style="background:#dda947" title="Master">M</span><span class="avatar" style="background:#7cc47f" title="Arianna">A</span>
+  <span class="avatar" style="background:#7fb2e0" title="Bruno">B</span><span class="avatar off" style="background:#e8857a" title="Ciro, non connesso">C</span>
+</div>
+
+<!-- PANNELLO -->
+<aside id="panel" data-note="Un solo pannello a destra al posto delle finestre che si sovrapponevano: Chat, Combattimento, Schede, Compendio e, per il master, Scena. Uno alla volta, sempre nello stesso posto; la linguetta sul bordo lo chiude e la mappa si allarga. Un pallino o un numero sulle linguette avvisano di novità.">
+  <button id="close-panel" aria-label="Chiudi il pannello"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div id="tabs" role="tablist"></div>
+  <section class="page" id="page"></section>
+</aside>
+
+<div class="pop" id="pop" hidden></div>
+<div id="toasts"></div>
+
+<script>
+{
+const P = new URLSearchParams(location.search);
+const isGM = (P.get('ruolo') || 'master') === 'master';
+const me = isGM ? 'Master' : 'Arianna';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+if (!isGM) document.querySelectorAll('.gm-only').forEach(e => e.remove());
+
+const CONDS = ['Accecato', 'Affascinato', 'Afferrato', 'Assordato', 'Avvelenato', 'Incapacitato', 'Indebolimento', 'Invisibile', 'Paralizzato', 'Pietrificato', 'Privo di sensi', 'Prono', 'Spaventato', 'Stordito', 'Trattenuto', 'Concentrazione'];
+const C = 50;
+let tokens = [
+  { id: 'c', n: 'Ciro', l: 'C', c: '#e8857a', x: 9, y: 8, hp: [9, 16], owner: 'Ciro', ini: 19, pc: 1, conds: ['Avvelenato'] },
+  { id: 'g1', n: 'Goblin 1', l: 'G1', c: '#cbbf9f', x: 13, y: 7, hp: [7, 7], ini: 17, conds: [] },
+  { id: 'a', n: 'Arianna', l: 'A', c: '#7cc47f', x: 5, y: 4, hp: [18, 22], owner: 'Arianna', ini: 15, pc: 1, conds: ['Concentrazione'] },
+  { id: 'o', n: 'Ogre', l: 'O', c: '#a88fcf', x: 18, y: 14, hp: [59, 59], hidden: true, big: 2, ini: 12, conds: [] },
+  { id: 'b', n: 'Bruno', l: 'B', c: '#7fb2e0', x: 6, y: 5, hp: [30, 30], owner: 'Bruno', ini: 9, pc: 1, conds: [] },
+  { id: 'g2', n: 'Goblin 2', l: 'G2', c: '#cbbf9f', x: 14, y: 9, hp: [3, 7], ini: 6, conds: ['Prono', 'Spaventato'] },
+];
+let fight = { on: true, round: 2, cur: 'g1' };
+let sel = new Set();
+const T = id => tokens.find(t => t.id === id);
+const vis = t => isGM || !t.hidden;
+const mine = t => isGM || t.owner === me;
+const hpCol = t => { const f = t.hp[0] / t.hp[1]; return f > .5 ? '#5fa463' : f > .25 ? '#dda947' : '#d0594b'; };
+
+// ===== Mappa e token =====
+const map = $('#map'), stage = $('#stage'), tg = $('#tokens');
+const view = { x: 30, y: 60, z: .8 };
+const applyView = () => { map.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; $('#zval').textContent = Math.round(view.z * 100) + '%'; };
+const zoom = d => { view.z = Math.min(2, Math.max(.3, +(view.z + d).toFixed(1))); applyView(); };
+$('#zin').onclick = () => zoom(.1); $('#zout').onclick = () => zoom(-.1);
+$('#zfit').onclick = () => { const w = stage.clientWidth, h = stage.clientHeight; view.z = Math.min(w / 1500, h / 1000); view.x = (w - 1500 * view.z) / 2; view.y = (h - 1000 * view.z) / 2; applyView(); };
+stage.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? -.1 : .1); }, { passive: false });
+$('#fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#1c2029');
+
+function drawTokens() {
+  tg.innerHTML = tokens.filter(vis).map(t => {
+    const s = (t.big || 1) * C, r = s / 2 - 3, len = 2 * Math.PI * r, f = t.hp[0] / t.hp[1];
+    const now = fight.on && fight.cur === t.id, on = sel.has(t.id), showHp = isGM || t.pc;
+    const badges = t.conds.slice(0, 3).map((c, i) => `<g transform="translate(${s - 4 - i * 19},2)"><circle r="9.5" fill="#20242c" stroke="#ece8df" stroke-width="1.2"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ece8df" font-family="Atkinson,sans-serif">${c[0]}${c[1]}</text><title>${c}</title></g>`).join('');
+    return `<g data-id="${t.id}" transform="translate(${t.x * C},${t.y * C})" style="cursor:${mine(t) ? 'grab' : 'pointer'}" ${t.hidden ? 'opacity=".5"' : ''}>
+      ${now ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 4}" fill="none" stroke="#dda947" stroke-width="3.5"/>` : ''}
+      ${on ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 8}" fill="none" stroke="#ece8df" stroke-width="1.6" stroke-dasharray="4 4"/>` : ''}
+      <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="${t.c}" filter="url(#sh)"/>
+      ${showHp ? `<circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#0007" stroke-width="4"/>
+      <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${hpCol(t)}" stroke-width="4" stroke-dasharray="${len * f} ${len}" transform="rotate(-90 ${s/2} ${s/2})"/>` : ''}
+      <text x="${s/2}" y="${s/2 + 5}" text-anchor="middle" font-family="Atkinson,sans-serif" font-weight="700" font-size="${t.l.length > 1 ? 13 : 16}" fill="#15171c">${t.l}</text>
+      ${now || on ? `<text class="tok-name" x="${s/2}" y="${s + 16}" text-anchor="middle">${t.n}</text>` : ''}
+      ${badges}<title>${t.n}</title></g>`;
+  }).join('');
+}
+
+// ===== Pannello =====
+const TABS = [
+  ['chat', 'Chat', '<path d="M4 5h16v11H9l-5 4z"/>'],
+  ['fight', 'Combattimento', '<path d="M4 4l10 10M14 14l-2 3 5 5 2-2-5-5 3-2M20 4L10 14M10 14l2 3-5 5-2-2 5-5-3-2"/>'],
+  ['sheets', 'Schede', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
+  ['comp', 'Compendio', '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/>'],
+  ...(isGM ? [['scene', 'Scena', '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>']] : []),
+];
+let tab = P.get('pannello') || 'chat', sheetOpen = P.get('scheda') || null, entryOpen = P.get('voce') || null, unread = 2;
+function drawTabs() {
+  $('#tabs').innerHTML = TABS.map(([k, l, d]) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-tab="${k}"><svg class="i" viewBox="0 0 24 24">${d}</svg>${l}${k === 'chat' && unread && tab !== 'chat' ? `<span class="num">${unread}</span>` : ''}${k === 'fight' && fight.on ? '<span class="dot"></span>' : ''}</button>`).join('');
+}
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (b.dataset.tab === tab && !document.body.classList.contains('closed')) return; tab = b.dataset.tab; if (tab === 'chat') unread = 0; document.body.classList.remove('closed'); render(); };
+$('#close-panel').onclick = () => { document.body.classList.toggle('closed'); $('#close-panel svg').style.transform = document.body.classList.contains('closed') ? 'scaleX(-1)' : ''; };
+
+const DICE = [
+  ['d4', '<path d="M14 3L26 24H2z"/><path d="M14 3v21"/>'],
+  ['d6', '<rect x="4" y="4" width="20" height="20" rx="2"/>'],
+  ['d8', '<path d="M14 2l11 12-11 12L3 14z"/><path d="M3 14h22"/>'],
+  ['d10', '<path d="M14 2l11 10-11 14L3 12z"/><path d="M3 12l11 4 11-4M14 16v10"/>'],
+  ['d12', '<path d="M14 2l12 9-4.5 14h-15L2 11z"/><path d="M14 7l6 4-2 7h-8l-2-7z"/>'],
+  ['d20', '<path d="M14 2l11 6v12l-11 6-11-6V8z"/><path d="M14 6l7 11H7z"/>'],
+  ['d100', '<circle cx="10" cy="14" r="8"/><circle cx="19" cy="14" r="7"/>'],
+];
+let log = [
+  { m: 'Master', t: 'Davanti a voi la porta della cripta è socchiusa. Dall\'interno arriva un odore di cera e di muffa.' },
+  { r: 1, who: 'Arianna', what: 'Percezione', how: '1d20 + 4', d: '13 + 4', tot: 17 },
+  { m: 'Bruno', t: 'Entro per primo, scudo alzato.' },
+  { r: 1, who: 'Master', what: 'Iniziativa dei goblin', how: '1d20 + 2', d: '15 + 2', tot: 17, secret: 1 },
+  { sys: 1, t: 'Round 2. Turno di <b>Goblin 1</b>.' },
+  { r: 1, who: 'Ciro', what: 'Dardo di fuoco, danni', how: '2d10', d: '7 + 9', tot: 16 },
+];
+let adv = 'norm';
+function chatPage() {
+  return `<div class="scroll" id="logbox"><div class="log">${log.filter(x => isGM || !x.secret || x.who === me).map(x =>
+    x.sys ? `<div class="m sys">${x.t}</div>` :
+    x.r ? `<div class="roll ${x.tot >= 20 ? 'crit' : ''} ${x.secret ? 'secret' : ''}"><div class="what"><b>${esc(x.who)}</b>${esc(x.what)}${x.secret ? ', segreto' : ''}</div><div class="how">${esc(x.how)}: ${x.d}</div><div class="tot">${x.tot}</div></div>` :
+    `<div class="m"><span class="who">${esc(x.m)}</span>${esc(x.t)}</div>`).join('')}</div></div>
+    <div class="tray" data-note="Il vassoio dei dadi: le icone hanno la forma del dado. Click aggiunge un dado al tiro (il numerino giallo dice quanti), Invio o un secondo click su «Tira» lancia. Vantaggio e svantaggio valgono per il d20. Si può sempre scrivere /r 2d6+3 nella chat.">
+      <div class="dice">${DICE.map(([n, d]) => `<button class="die" data-die="${n}" title="Aggiungi un ${n}"><svg viewBox="0 0 28 28">${d}</svg>${n}<span class="n" hidden></span></button>`).join('')}</div>
+      <div class="tray-row"><div class="seg" id="adv"><button data-a="dis" class="${adv === 'dis' ? 'on' : ''}">Svantaggio</button><button data-a="norm" class="${adv === 'norm' ? 'on' : ''}">Normale</button><button data-a="adv" class="${adv === 'adv' ? 'on' : ''}">Vantaggio</button></div><button class="tbtn primary" id="throw" hidden>Tira</button></div>
+      <form class="tray-row say" id="say"><input placeholder="Scrivi un messaggio, oppure /r 1d20+3" aria-label="Messaggio"></form>
+    </div>`;
+}
+function fightPage() {
+  if (!fight.on) return `<div class="page-head"><h2>Combattimento</h2></div><p style="padding:0 16px;color:var(--cenere)">${isGM ? 'Seleziona i token con Shift+trascina e scegli «Inizia combattimento».' : 'Quando il master inizia un combattimento, qui trovi l\'ordine dei turni.'}</p>`;
+  const cur = T(fight.cur);
+  return `<div class="page-head"><h2>Round ${fight.round}</h2>${isGM ? '<button class="tbtn ghost" id="f-end">Fine combattimento</button>' : ''}</div>
+    <div class="scroll" data-note="Combattimento nel pannello: lo stesso ordine del nastro, con più dettagli. Il valore di iniziativa si corregge con un click (il master su tutti, il giocatore sui propri). Le condizioni sono scritte per intero sotto il nome. I giocatori vedono i PF dei soli personaggi.">${tokens.filter(vis).sort((a, b) => b.ini - a.ini).map(t => `<div class="frow ${t.id === fight.cur ? 'now' : ''} ${t.hidden ? 'hid' : ''}" data-go="${t.id}">
+      <span class="ini">${t.ini}</span><span class="avatar" style="background:${t.c}">${t.l}</span>
+      <span class="t"><b>${t.n}${t.hidden ? ' <small>(nascosto)</small>' : ''}</b>${t.conds.length ? `<small>${t.conds.join(', ')}</small>` : ''}</span>
+      ${isGM || t.pc ? `<span class="hpbar" title="${t.hp[0]} su ${t.hp[1]}"><b style="width:${100 * t.hp[0] / t.hp[1]}%;background:${hpCol(t)}"></b></span>` : '<span></span>'}</div>`).join('')}</div>
+    <div class="fight-foot">${isGM ? '<button class="tbtn" id="f-prev">Indietro</button><button class="tbtn primary" id="f-next">Avanti</button>' : cur.owner === me ? '<button class="tbtn primary" id="f-next">Fine turno</button>' : `<span style="color:var(--cenere);padding:8px 4px">Turno di ${vis(cur) ? cur.n : 'un avversario'}</span>`}</div>`;
+}
+const SHEETS = [{ id: 'a', n: 'Arianna', sub: 'Ranger 3, Elfa dei boschi', owner: 'Arianna' }, { id: 'b', n: 'Bruno', sub: 'Guerriero 3, Nano', owner: 'Bruno' }, { id: 'c', n: 'Ciro', sub: 'Mago 3, Umano', owner: 'Ciro' }, { id: 'g1', n: 'Goblin 1', sub: 'Guerriero goblin', gm: 1 }];
+function sheetsPage() {
+  if (sheetOpen) return sheetPaper(sheetOpen);
+  const list = SHEETS.filter(s => isGM || s.owner === me || s.id === 'b');
+  return `<div class="page-head"><h2>Schede</h2><button class="tbtn">Nuova scheda</button></div><div class="scroll">
+    ${list.map(s => `<button class="row" data-sheet="${s.id}"><span class="avatar" style="background:${T(s.id).c}">${T(s.id).l}</span><span class="t"><b>${s.n}</b><small>${s.sub}${s.owner && s.owner !== me ? ', di ' + s.owner : ''}</small></span></button>`).join('')}
+    ${isGM ? '' : '<p class="group">Vedi la tua scheda e quelle che il master ha reso visibili.</p>'}</div>`;
+}
+function sheetPaper(id) {
+  const t = T(id), ab = [['For', 10], ['Des', 17], ['Cos', 14], ['Int', 12], ['Sag', 15], ['Car', 8]], m = v => Math.floor((v - 10) / 2), sg = v => (v < 0 ? '−' : '+') + Math.abs(v);
+  const sk = [['Acrobazia', 'Des', 0], ['Atletica', 'For', 0], ['Furtività', 'Des', 1], ['Intuizione', 'Sag', 0], ['Natura', 'Int', 1], ['Percezione', 'Sag', 2], ['Sopravvivenza', 'Sag', 1], ['Indagare', 'Int', 0]];
+  return `<div class="page-head"><button class="back" id="sheet-back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Schede</button><span style="flex:1"></span>
+      <button class="tbtn ghost" title="Apri in una finestra separata, accanto alla mappa">Stacca</button></div>
+    <div class="scroll"><article class="paper" data-note="La scheda è un foglio di carta: si legge come una scheda stampata. Niente riquadri grigi: i campi sembrano testo e si modificano con un click (si sottolineano al passaggio del mouse). Tutto ciò che si tira è blu e sottolineato a puntini, sempre allo stesso modo. «Stacca» la apre in una finestra a parte, per chi vuole tenerla accanto alla chat.">
+      <div class="sheet-top"><span class="avatar" style="background:${t.c}">${t.l}</span><div><h3>${t.n}</h3><p>Ranger 3 (Cacciatore), elfa dei boschi, guida</p></div></div>
+      <div class="vitals">
+        <div class="vital"><div class="hp"><button aria-label="Togli PF">−</button><span class="v">${t.hp[0]}<small> / ${t.hp[1]}</small></span><button aria-label="Aggiungi PF">+</button></div><div class="hp-line"><b style="width:${100 * t.hp[0] / t.hp[1]}%"></b></div><div class="l">Punti ferita</div></div>
+        <div class="vital"><div class="v">15</div><div class="l">Classe armatura</div></div>
+        <div class="vital"><div class="v"><span class="rollv">+3</span></div><div class="l">Iniziativa</div></div>
+        <div class="vital"><div class="v">10,5<small> m</small></div><div class="l">Velocità</div></div>
+      </div>
+      <nav class="stabs"><button class="on">Caratteristiche</button><button>Azioni</button><button>Incantesimi</button><button>Inventario</button><button>Note</button></nav>
+      <div class="abil">${ab.map(([k, v]) => `<div class="ab"><div class="l">${k}</div><span class="rollv" data-r="1d20${sg(m(v)).replace('−', '-')}" data-w="Prova di ${k}">${sg(m(v))}</span><br><input value="${v}" aria-label="Punteggio di ${k}"></div>`).join('')}</div>
+      <div class="skills">${sk.map(([n, a, p]) => { const v = m(ab.find(x => x[0] === a)[1]) + 2 * p; return `<div class="sk"><span class="pip ${p === 2 ? 'x2' : p ? 'on' : ''}"></span><span class="t">${n} <small>${a}</small></span><span class="rollv" data-r="1d20${sg(v).replace('−', '-')}" data-w="${n}">${sg(v)}</span></div>`; }).join('')}</div>
+      <div class="sec"><h4>Attacchi</h4>
+        <div class="attack"><span>Arco lungo <small>gittata 45/180 m</small></span><span class="rollv" data-r="1d20+5" data-w="Arco lungo, attacco">+5</span><span class="rollv" data-r="1d8+3" data-w="Arco lungo, danni">1d8+3</span></div>
+        <div class="attack"><span>Spada corta <small>accurata, leggera</small></span><span class="rollv" data-r="1d20+5" data-w="Spada corta, attacco">+5</span><span class="rollv" data-r="1d6+3" data-w="Spada corta, danni">1d6+3</span></div>
+      </div>
+      <p class="note">Un pallino pieno: competenza. Pallino cerchiato: maestria.</p>
+    </article></div>`;
+}
+const ENTRIES = [['monsters/goblin-warrior', 'Guerriero goblin', 'Mostro, GS 1/4'], ['monsters/goblin-boss', 'Capo goblin', 'Mostro, GS 1'], ['spells/fireball', 'Palla di fuoco', 'Incantesimo di 3° livello'], ['rules/prone', 'Prono', 'Condizione']];
+function compPage() {
+  if (entryOpen) return `<div class="page-head"><button class="back" id="entry-back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Risultati</button></div>
+    <div class="scroll"><article class="paper entry" data-note="Le voci del compendio sono carta anch'esse, con il blocco statistiche in chiaro e i dadi in blu. Il master mette il mostro sulla mappa con un click (o trascinandolo); «Mostra in chat» lo fa leggere a tutti.">
+      <h3>Guerriero goblin</h3><div class="orig">Goblin Warrior</div>
+      <div class="kind">Folletto Piccolo (goblinoide), caotico neutrale</div>
+      <div class="acts">${isGM ? '<button class="pbtn">Metti sulla mappa</button>' : ''}<button class="pbtn ghost">Mostra in chat</button></div>
+      <p><b>CA</b> 15 &nbsp; <b>PF</b> 10 (<span class="rollv">3d6</span>) &nbsp; <b>Velocità</b> 9 m &nbsp; <b>Iniziativa</b> <span class="rollv">+2</span></p>
+      <table><tr><th></th><th>For</th><th>Des</th><th>Cos</th><th>Int</th><th>Sag</th><th>Car</th></tr>
+      <tr><th>Punteggio</th><td>8</td><td>15</td><td>10</td><td>10</td><td>8</td><td>8</td></tr>
+      <tr><th>Mod</th>${['−1', '+2', '+0', '+0', '−1', '−1'].map(v => `<td><span class="rollv">${v}</span></td>`).join('')}</tr></table>
+      <p><b>Abilità</b> Furtività <span class="rollv">+6</span> &nbsp; <b>Sensi</b> scurovisione 18 m, Percezione passiva 9 &nbsp; <b>Linguaggi</b> comune, goblin &nbsp; <b>GS</b> 1/4 (PE 50)</p>
+      <h4>Azioni</h4>
+      <p><b><i>Scimitarra.</i></b> <i>Tiro per colpire in mischia:</i> <span class="rollv">+4</span>, portata 1,5 m. <i>Colpito:</i> 5 (<span class="rollv">1d6+2</span>) danni taglienti, più 2 (<span class="rollv">1d4</span>) se il tiro aveva vantaggio.</p>
+      <p><b><i>Arco corto.</i></b> <i>Tiro per colpire a distanza:</i> <span class="rollv">+4</span>, gittata 24/96 m. <i>Colpito:</i> 5 (<span class="rollv">1d6+2</span>) danni perforanti.</p>
+      <h4>Azioni bonus</h4><p><b><i>Fuga agile.</i></b> Il goblin effettua l'azione Disimpegno o Nascondersi.</p>
+    </article></div>`;
+  return `<div class="page-head"><h2>Compendio</h2><small style="color:var(--cenere)">SRD 5.2</small></div>
+    <div class="search"><input value="goblin" placeholder="Cerca mostri, incantesimi, oggetti, regole" aria-label="Cerca nel compendio"></div>
+    <div class="filters"><button class="on">Tutto</button><button>Mostri</button><button>Incantesimi</button><button>Oggetti</button><button>Regole</button><button>Classi</button></div>
+    <div class="scroll">${ENTRIES.map(([k, n, s]) => `<button class="row" data-entry="${k}"><span class="t"><b>${n}</b><small>${s}</small></span></button>`).join('')}</div>`;
+}
+function scenePage() {
+  return `<div class="page-head"><h2>Scena</h2><button class="tbtn">Cambia mappa</button></div><div class="scroll">
+    <p class="group">Scene</p>
+    <button class="row"><span class="t"><b>Ingresso della cripta</b><small>Visibile ai giocatori</small></span></button>
+    <button class="row"><span class="t"><b>Villaggio di Brunfosso</b><small>Nascosta, solo per te</small></span></button>
+    <p class="group">Token in questa scena</p>
+    ${tokens.map(t => `<button class="row" data-go="${t.id}"><span class="avatar" style="background:${t.c}">${t.l}</span><span class="t"><b>${t.n}</b><small>${t.hidden ? 'Nascosto' : t.owner ? 'Di ' + t.owner : 'Del master'}</small></span></button>`).join('')}</div>`;
+}
+function drawPage() {
+  document.documentElement.style.setProperty('--panel', (tab === 'sheets' && sheetOpen) || (tab === 'comp' && entryOpen) ? '440px' : '372px');
+  $('#page').innerHTML = { chat: chatPage, fight: fightPage, sheets: sheetsPage, comp: compPage, scene: scenePage }[tab]();
+  const lb = $('#logbox'); if (lb) lb.scrollTop = 1e6;
+}
+$('#page').addEventListener('click', e => {
+  const q = s => e.target.closest(s);
+  if (q('[data-sheet]')) { sheetOpen = q('[data-sheet]').dataset.sheet; return drawPage(); }
+  if (q('#sheet-back')) { sheetOpen = null; return drawPage(); }
+  if (q('[data-entry]')) { entryOpen = q('[data-entry]').dataset.entry; return drawPage(); }
+  if (q('#entry-back')) { entryOpen = null; return drawPage(); }
+  if (q('#f-next')) return step();
+  if (q('#f-prev')) { const o = order(); fight.cur = o[(o.indexOf(fight.cur) + o.length - 1) % o.length]; return render(); }
+  if (q('#f-end')) { fight.on = false; render(); return toast('Combattimento finito', true); }
+  if (q('[data-go]')) return center(T(q('[data-go]').dataset.go));
+  if (q('#adv [data-a]')) { adv = q('[data-a]').dataset.a; return drawPage(); }
+  if (q('.rollv')) { const r = q('.rollv'); return roll(r.dataset.r || r.textContent.replace('−', '-'), r.dataset.w || 'Tiro'); }
+  const die = q('[data-die]');
+  if (die) { const n = die.querySelector('.n'); n.hidden = false; n.textContent = (+n.textContent || 0) + 1; $('#throw').hidden = false; }
+  if (q('#throw')) {
+    const parts = [...document.querySelectorAll('.die .n:not([hidden])')].map(n => n.textContent + n.parentNode.dataset.die);
+    roll(parts.join(' + '), adv === 'adv' ? 'Con vantaggio' : adv === 'dis' ? 'Con svantaggio' : 'Tiro libero');
+  }
+});
+$('#page').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'); if (i.value) { log.push({ m: me, t: i.value }); drawPage(); } });
+function roll(expr, what) {
+  let tot = 0; const ds = [];
+  expr.replace(/\s/g, '').split('+').forEach(p => { const m = p.match(/^(\d*)d(\d+)$/); if (m) for (let i = 0; i < (+m[1] || 1); i++) { const v = 1 + Math.floor(Math.random() * +m[2]); ds.push(v); tot += v; } else if (p.match(/^-?\d+$/)) { tot += +p; ds.push(p); } else if (p.match(/^\d+d\d+-\d+$/)) { } });
+  const neg = expr.match(/^(\d*)d(\d+)-(\d+)$/); if (neg) { tot = 1 + Math.floor(Math.random() * +neg[2]) - +neg[3]; }
+  log.push({ r: 1, who: me, what, how: expr.replace(/\+/g, ' + '), d: ds.join(' + ') || '', tot });
+  if (tab !== 'chat') { unread++; drawTabs(); toast(`${what}: <b style="font-size:18px">${tot}</b>`); } else drawPage();
+}
+
+// ===== Nastro dei turni =====
+const order = () => tokens.filter(t => t.ini != null).sort((a, b) => b.ini - a.ini).map(t => t.id);
+function drawRibbon() {
+  const r = $('#ribbon'); r.hidden = !fight.on; if (!fight.on) return;
+  const ids = order().filter(id => vis(T(id))), cur = T(fight.cur), ci = ids.indexOf(fight.cur);
+  r.innerHTML = `<div class="round">Round<b>${fight.round}</b></div><ol>${ids.map((id, i) => { const t = T(id), h = false;
+    return `<li class="${id === fight.cur ? 'now' : ''} ${i < ci ? 'past' : ''} ${h ? 'hid' : ''}" data-go="${id}" title="${h ? 'Avversario nascosto' : t.n}"><span class="avatar" style="background:${t.c}">${h ? '?' : t.l}</span>${h ? '&nbsp;' : t.ini}</li>`; }).join('')}</ol>` +
+    (isGM ? '<button class="go" id="r-next">Avanti</button>' : cur.owner === me ? '<button class="go" id="r-next">Fine turno</button>' : '');
+  const pw = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel'));
+  r.style.left = document.body.classList.contains('closed') ? '50%' : `calc((100% - ${pw}px) / 2)`;
+}
+$('#ribbon').onclick = e => { if (e.target.closest('#r-next')) return step(); const g = e.target.closest('[data-go]'); if (g && vis(T(g.dataset.go))) center(T(g.dataset.go)); };
+function step() {
+  const ids = order(); let i = ids.indexOf(fight.cur) + 1;
+  if (i >= ids.length) { i = 0; fight.round++; }
+  fight.cur = ids[i]; const t = T(fight.cur);
+  log.push({ sys: 1, t: `Round ${fight.round}. Turno di <b>${vis(t) ? t.n : 'un avversario'}</b>.` });
+  render();
+  if (t.owner === me) toast('Tocca a te, Arianna', false, 'turn');
+}
+function center(t) { const s = (t.big || 1) * C; view.x = stage.clientWidth / 2 - (t.x * C + s / 2) * view.z; view.y = stage.clientHeight / 2 - (t.y * C + s / 2) * view.z; applyView(); }
+
+// ===== Riquadro del token =====
+const pop = $('#pop');
+function showPop(t) {
+  const r = map.getBoundingClientRect(), s = (t.big || 1) * C, ed = mine(t), showHp = isGM || t.pc;
+  pop.innerHTML = `<div class="head"><span class="avatar" style="background:${t.c}">${t.l}</span><b>${t.n}</b><small>${t.owner ? 'di ' + t.owner : 'del master'}</small></div>
+    ${showHp ? `<div class="hprow">${ed ? `<input value="${t.hp[0]}" aria-label="Punti ferita">` : `<b>${t.hp[0]}</b>`}<span class="of">su ${t.hp[1]}</span><span class="hpbar"><b style="width:${100 * t.hp[0] / t.hp[1]}%;background:${hpCol(t)}"></b></span></div>${ed ? '<div class="hint">Scrivi −5 per togliere 5, +3 per aggiungerne 3</div>' : ''}` : ''}
+    <div class="conds" data-note="Condizioni nel riquadro del token, scritte per intero; sul token restano due lettere. Le propone il sistema di gioco; click sul nome apre la regola nel compendio.">${t.conds.map(c => `<span class="cond">${c}${ed ? `<button aria-label="Togli ${c}" data-rm="${c}">×</button>` : ''}</span>`).join('')}${ed ? '<button class="cond add" id="c-add">+ Condizione</button>' : ''}</div>
+    <div class="acts">${t.pc || isGM ? '<button class="tbtn" id="p-sheet">Scheda</button>' : ''}${isGM ? `<button class="tbtn" id="p-hide">${t.hidden ? 'Mostra' : 'Nascondi'}</button><button class="tbtn danger" id="p-del">Elimina</button>` : ''}</div>`;
+  pop.style.left = Math.min(r.left + (t.x * C + s) * view.z + 14, innerWidth - 280) + 'px';
+  pop.style.top = Math.max(60, Math.min(r.top + t.y * C * view.z - 10, innerHeight - 260)) + 'px';
+  pop.hidden = false; pop.dataset.id = t.id;
+}
+pop.addEventListener('click', e => {
+  const t = T(pop.dataset.id), q = s => e.target.closest(s);
+  if (q('[data-rm]')) { t.conds = t.conds.filter(c => c !== q('[data-rm]').dataset.rm); render(); return showPop(t); }
+  if (q('#c-add')) { const c = CONDS.find(c => !t.conds.includes(c)); t.conds.push(c); render(); return showPop(t); }
+  if (q('#p-sheet')) { pop.hidden = true; tab = 'sheets'; sheetOpen = SHEETS.some(s => s.id === t.id) ? t.id : null; document.body.classList.remove('closed'); return render(); }
+  if (q('#p-hide')) { t.hidden = !t.hidden; render(); return showPop(t); }
+  if (q('#p-del')) { pop.hidden = true; const i = tokens.indexOf(t); tokens.splice(i, 1); render(); toast(`${t.n} eliminato`, true, '', () => { tokens.splice(i, 0, t); render(); }); }
+});
+
+// ===== Selezione e movimento =====
+let drag = null;
+const toMap = e => { const r = map.getBoundingClientRect(); return { x: (e.clientX - r.left) / view.z, y: (e.clientY - r.top) / view.z }; };
+stage.addEventListener('pointerdown', e => {
+  pop.hidden = true;
+  const g = e.target.closest('#tokens > g'), t = g && T(g.dataset.id);
+  if (t && e.shiftKey) { if (mine(t)) { sel.has(t.id) ? sel.delete(t.id) : sel.add(t.id); render(); } return; }
+  if (t) drag = { t, sx: e.clientX, sy: e.clientY };
+  else if (e.shiftKey) drag = { box: toMap(e) };
+  else { if (sel.size) { sel.clear(); render(); } drag = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; }
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (drag.box) { const p = toMap(e), r = $('#selrect'); r.setAttribute('x', Math.min(p.x, drag.box.x)); r.setAttribute('y', Math.min(p.y, drag.box.y)); r.setAttribute('width', Math.abs(p.x - drag.box.x)); r.setAttribute('height', Math.abs(p.y - drag.box.y)); r.setAttribute('visibility', 'visible'); return; }
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (drag.t) { if (!mine(drag.t)) return; drag.moved = Math.abs(dx) + Math.abs(dy) > 4; (sel.has(drag.t.id) ? [...sel] : [drag.t.id]).forEach(id => { const t = T(id); tg.querySelector(`[data-id="${id}"]`).setAttribute('transform', `translate(${t.x * C + dx / view.z},${t.y * C + dy / view.z})`); }); }
+  else { view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
+});
+stage.addEventListener('pointerup', e => {
+  if (drag && drag.box) {
+    const p = toMap(e), [x0, x1] = [p.x, drag.box.x].sort((a, b) => a - b), [y0, y1] = [p.y, drag.box.y].sort((a, b) => a - b);
+    tokens.filter(t => vis(t) && mine(t)).forEach(t => { const cx = (t.x + .5) * C, cy = (t.y + .5) * C; if (cx > x0 && cx < x1 && cy > y0 && cy < y1) sel.add(t.id); });
+    $('#selrect').setAttribute('visibility', 'hidden'); render();
+  } else if (drag && drag.t) {
+    if (drag.moved) { const ddx = Math.round((e.clientX - drag.sx) / view.z / C), ddy = Math.round((e.clientY - drag.sy) / view.z / C); (sel.has(drag.t.id) ? [...sel] : [drag.t.id]).forEach(id => { T(id).x += ddx; T(id).y += ddy; }); render(); }
+    else showPop(drag.t);
+  }
+  drag = null;
+});
+
+// ===== Strumenti e opzioni =====
+const TOOLS = {
+  move: () => sel.size ? `<b>${sel.size} selezionati</b><div class="opt">${isGM ? '<button>Inizia combattimento</button>' : ''}<button>Condizione</button>${isGM ? '<button>Nascondi</button><button>Elimina</button>' : ''}</div><button class="ibtn" id="sel-x" aria-label="Annulla la selezione">×</button>`
+    : `<b>Seleziona e muovi</b><small>Shift+trascina per selezionarne più di uno</small>`,
+  ruler: () => `<b>Misura</b><div class="opt"><button class="on">Linea</button><button>Cerchio</button><button>Cono</button></div><small>Gli altri vedono la misura</small>`,
+  draw: () => `<b>Disegna</b><div class="opt">${['#ece8df', '#d0594b', '#dda947', '#5fa463', '#7fb2e0'].map((c, i) => `<button class="sw ${i ? '' : 'on'}" style="background:${c}" aria-label="Colore"></button>`).join('')}</div><div class="opt"><button class="on">Sottile</button><button>Spesso</button></div><div class="opt"><button>Cancella i miei</button></div>`,
+  ping: () => `<b>Segnala un punto</b><small>Click sulla mappa: tutti lo vedono</small>`,
+  fog: () => `<b>Nebbia</b><div class="opt"><button class="on">Scopri</button><button>Copri</button></div><div class="opt"><button class="on">Rettangolo</button><button>Pennello</button></div><div class="opt"><button>Scopri tutto</button><button>Copri tutto</button></div>`,
+  token: () => `<b>Aggiungi token</b><small>Click sulla mappa, oppure trascina un mostro dal compendio</small>`,
+};
+let tool = 'move';
+function drawCtx() { $('#ctx').innerHTML = TOOLS[tool](); $('#ctx').dataset.note = 'Opzioni dello strumento attivo, in basso al centro: il nome dello strumento e le sue scelte (colore e spessore del disegno, nebbia a rettangolo o a pennello, scopri o copri tutto, forme del righello). Con più token selezionati diventa la barra della selezione.'; }
+$('#ctx').onclick = e => { if (e.target.closest('#sel-x')) { sel.clear(); render(); } const b = e.target.closest('.opt button'); if (b) { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); } };
+$('#rail').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b)); drawCtx(); };
+
+// ===== Menu, annulla, avvisi =====
+function toast(html, withUndo, cls, undo) {
+  const d = document.createElement('div'); d.className = 'toast ' + (cls || '');
+  d.innerHTML = `<span>${html}</span>` + (withUndo ? '<button class="tbtn">Annulla</button>' : '');
+  if (withUndo) d.querySelector('button').onclick = () => { undo && undo(); d.remove(); };
+  $('#toasts').replaceChildren(d); setTimeout(() => d.remove(), 5000);
+}
+$('#btn-menu').onclick = () => toast(isGM ? 'Menu: copia invito, esporta partita, nome e colore, esci' : 'Menu: nome e colore, esci');
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase(), t = { v: 'move', m: 'ruler', d: 'draw', p: 'ping', f: 'fog', t: 'token' }[k];
+  if (t) document.querySelector(`[data-tool="${t}"]`)?.click();
+  if (k === 'n' && isGM && fight.on) step();
+  if (k === 'escape') { sel.clear(); pop.hidden = true; render(); }
+});
+
+function render() { drawTokens(); drawTabs(); drawPage(); drawRibbon(); drawCtx(); }
+applyView(); render();
+if (P.get('token')) showPop(T(P.get('token')));
+if (!isGM && !P.has('fermo')) setTimeout(() => { fight.cur = 'a'; log.push({ sys: 1, t: 'Round 2. Turno di <b>Arianna</b>.' }); render(); toast('Tocca a te, Arianna', false, 'turn'); }, 2500);
+
+// ===== Barra e note del mockup =====
+const ruolo = isGM ? 'master' : 'giocatore', bar = document.createElement('div');
+bar.className = 'mock-bar';
+bar.innerHTML = `<a href="?ruolo=master" class="${isGM ? 'on' : ''}">Master</a><a href="?ruolo=giocatore" class="${isGM ? '' : 'on'}">Giocatore</a>
+  <a href="?ruolo=${ruolo}&pannello=sheets&scheda=a">Scheda</a><a href="?ruolo=${ruolo}&pannello=comp&voce=goblin">Compendio</a><a href="?ruolo=${ruolo}&token=${isGM ? 'g2' : 'a'}">Token</a>
+  <a href="combattimento.html">Mockup precedente</a><button id="tn">Note</button>`;
+document.body.append(bar);
+const notes = [...document.querySelectorAll('[data-note]')].filter(el => el.getClientRects().length);
+notes.forEach((el, i) => { const b = document.createElement('span'); b.className = 'note-badge'; b.textContent = i + 1; (el.tagName === 'ASIDE' || el.classList.contains('chip') ? el : el).style.position ||= ''; el.appendChild(b); });
+const nl = document.createElement('div'); nl.className = 'notes-list'; nl.innerHTML = '<b>Note di progettazione</b><ol>' + notes.map(el => `<li>${el.dataset.note}</li>`).join('') + '</ol>'; document.body.append(nl);
+$('#tn').onclick = () => document.body.classList.toggle('notes');
+if (P.has('note')) document.body.classList.add('notes');
+}
+</script>
+</body>
+</html>

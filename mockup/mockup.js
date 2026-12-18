@@ -11,6 +11,7 @@
     ['tavolo.html?ruolo=giocatore', 'Tavolo · Giocatore', page === 'tavolo' && ruolo === 'giocatore'],
     ['combattimento.html?ruolo=master', 'v0.5 · Master', page === 'v05' && ruolo === 'master'],
     ['combattimento.html?ruolo=giocatore', 'v0.5 · Giocatore', page === 'v05' && ruolo === 'giocatore'],
+    ['nuovo.html?ruolo=master', 'Nuovo aspetto', false],
     ['compendio.html', 'Compendio', page === 'compendio'], ['admin.html', 'Moduli del server', page === 'admin'], ['store.html', 'Sito dello store', page === 'store'],
   ];
   const bar = document.createElement('div');

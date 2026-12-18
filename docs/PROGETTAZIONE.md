@@ -226,3 +226,35 @@ Mockup: `mockup/combattimento.html?ruolo=master` e `?ruolo=giocatore`; l'importa
 6. **Piccole aggiunte.** Il righello si vede da tutti mentre qualcuno misura, nel suo colore e con il suo nome; nel menu del master «Nebbia: copri tutto» e «scopri tutto».
 
 Restano escluse, come deciso all'inizio: linea di vista, audio e video, account.
+
+## 10. v0.5 · Nuovo aspetto e usabilità (proposta, da confermare sul mockup)
+
+Mockup: `mockup/nuovo.html?ruolo=master` e `?ruolo=giocatore` (contiene anche le funzioni della sezione 9). La barra del mockup apre direttamente scheda, compendio e riquadro del token; **Note** mostra le note numerate.
+
+**Problemi dell'interfaccia di oggi** (dalle schermate dell'app): le finestre si sovrappongono e si coprono a vicenda; le schede sembrano moduli, con ogni valore in un riquadro grigio e la stessa importanza per tutto; alcuni campi si troncano; le icone degli strumenti non hanno nome; barre spostabili con le maniglie dappertutto.
+
+**Idea**: due materiali. Gli strumenti sono *ardesia* scura, che non disturba la mappa; i documenti (schede e voci del compendio) sono *carta* chiara, da leggere come una scheda stampata. Tutto ciò che si tira ha lo stesso aspetto: blu, sottolineato a puntini.
+
+**Colori**: notte `#1c2029` (fuori dalla mappa), ardesia `#282d38` (strumenti e pannello), gesso `#ece8df` (testo), ottone `#dda947` (solo per «adesso»: turno, selezione, azione principale), brace `#d0594b` (danni ed eliminare), muschio `#5fa463` (punti ferita), carta `#eeede8` con inchiostro `#20242c` e blu `#2e5c8f` per i valori da tirare.
+
+**Carattere**: Atkinson Hyperlegible (Braille Institute, licenza OFL), progettato per distinguere bene lettere e cifre anche piccole; 52 kB in tutto (normale, grassetto, corsivo), incluso nell'app, nessun servizio esterno. Testi in minuscolo, niente maiuscoletto.
+
+**Disposizione**:
+
+```
++-[Partita / scena]---[ Round 2 (C)(G1)(A)(B)(G2) Avanti ]---[annulla ripeti | persone]-+-[Chat|Combatt.|Schede|Compendio|Scena]-+
+|[strumenti]                                                                             |                                          |
+|                                    mappa                                              |   una pagina alla volta                  |
+|                                                                                       |   (le schede e il compendio su carta)    |
+|[zoom]                       [opzioni dello strumento]                                 |   vassoio dei dadi + messaggio           |
++---------------------------------------------------------------------------------------+------------------------------------------+
+```
+
+1. **Un solo pannello a destra** con linguette (Chat, Combattimento, Schede, Compendio, Scena per il master) al posto delle finestre libere. Si chiude con la linguetta sul bordo e la mappa si allarga. Una scheda si può «staccare» in una finestra per chi la vuole accanto alla chat.
+2. **Posti fissi**: partita in alto a sinistra, strumenti a sinistra, nastro dei turni in alto al centro, annulla e persone in alto a destra, zoom in basso a sinistra, opzioni dello strumento in basso al centro. Niente più barre da trascinare.
+3. **Strumenti con il nome** al passaggio del mouse e pulsanti da 40 px (anche per il tablet). Le opzioni dello strumento attivo (colori e spessore del disegno, nebbia a rettangolo o pennello, forme del righello) stanno in basso al centro; con più token selezionati quella barra diventa la barra della selezione.
+4. **Token più leggibili**: i punti ferita sono un anello attorno al token (verde, giallo, rosso), il nome compare per chi è di turno o selezionato, le condizioni sono due lettere in un cerchietto.
+5. **Vassoio dei dadi** con la forma di ogni dado, vantaggio e svantaggio, più dadi in un tiro; i tiri in chat mostrano chi, cosa, il dettaglio e il totale grande.
+6. **Schede su carta**: nome e punti ferita in grande, i valori principali in riga senza riquadri, i campi sembrano testo e si modificano con un click, PF con − e +.
+
+**Da decidere**: se tenere la possibilità di spostare barre e finestre (oggi c'è, nella proposta no, tranne le schede staccate); la cifra 0 di Atkinson ha una barra che la distingue dalla O.
