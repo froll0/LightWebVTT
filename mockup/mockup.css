@@ -329,3 +329,56 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 .statblock p { margin: 4px 0; }
 .tbl.mon th, .tbl.mon td { text-align: center; }
 .inl { width: 40px; padding: 1px 4px; }
+
+/* ---------- v0.5: combattimento, condizioni, selezione, annulla ---------- */
+.fight-head { display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; flex: none; }
+.fight-head b { flex: 1; }
+.fight-head small { color: var(--muted); }
+.fight { flex: 1; overflow: auto; padding: 2px 6px; }
+.frow { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: var(--r); border-left: 3px solid transparent; }
+.frow:hover { background: var(--surface-2); }
+.frow.now { background: var(--surface-2); border-left-color: var(--accent); }
+.frow.done { opacity: .55; }
+.frow.hid { opacity: .55; outline: 1px dashed var(--muted); outline-offset: -1px; }
+.frow .ini { width: 34px; padding: 3px 0; text-align: center; font: 600 13px var(--mono); }
+.frow span.ini { color: var(--muted); }
+.frow .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 600 10px var(--font); color: #111; }
+.frow .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frow .t small { color: var(--muted); }
+.frow .bar5 { width: 44px; height: 5px; background: #0006; border-radius: 3px; overflow: hidden; flex: none; }
+.frow .bar5 b { display: block; height: 100%; background: var(--ok); }
+.frow .x { background: transparent; padding: 0 4px; color: var(--muted); visibility: hidden; }
+.frow:hover .x { visibility: visible; }
+.fight-acts { display: flex; gap: 4px; padding: 6px 8px 8px; flex: none; }
+.fight-acts button { flex: 1; padding: 6px 4px; font-size: 12px; white-space: nowrap; }
+.fight-acts #f-prev { flex: 0 0 30px; }
+.stage { user-select: none; -webkit-user-select: none; }
+.fight-empty { color: var(--muted); font-size: 13px; padding: 16px 12px; }
+
+.conds { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.cond { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: var(--surface-2); display: inline-flex; gap: 4px; align-items: center; }
+.cond i { font-style: normal; font: 600 10px var(--mono); color: var(--accent); }
+.cond button { background: transparent; padding: 0; color: var(--muted); font-size: 12px; line-height: 1; }
+.cond.add { color: var(--muted); cursor: pointer; }
+.cond-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 6px; max-height: 210px; overflow: auto; }
+.cond-pick button { background: transparent; text-align: left; padding: 4px 6px; font-size: 12px; }
+.cond-pick button:hover { background: var(--surface-2); }
+.cond-pick button.on { color: var(--accent); }
+.cond-dur { display: flex; gap: 4px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.cond-dur input { width: 44px; padding: 3px 6px; }
+
+.selbar { position: fixed; left: 50%; top: 46px; transform: translateX(-50%); z-index: 12; }
+.selbar .label { color: var(--muted); }
+
+.toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 30; background: var(--surface); border-radius: var(--r); padding: 6px 6px 6px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; box-shadow: 0 4px 16px #0008; }
+.toast button { padding: 5px 10px; font-size: 12px; }
+.toast.turn { background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 8px 16px; }
+
+.modal-back[hidden], .toast[hidden], .float[hidden] { display: none; }
+.modal-back { position: fixed; inset: 0; z-index: 40; background: #0009; display: grid; place-items: center; }
+.modal { background: var(--surface); border-radius: var(--r); padding: 18px 20px; width: 380px; }
+.modal h3 { margin: 0 0 6px; font-size: 15px; }
+.modal p { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.modal .chk { display: flex; gap: 8px; align-items: center; color: var(--text); font-size: 13px; margin: 6px 0; }
+.modal .chk small { color: var(--muted); }
+.modal .acts { display: flex; gap: 6px; justify-content: flex-end; margin-top: 14px; }

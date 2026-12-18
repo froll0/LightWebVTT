@@ -209,6 +209,20 @@ I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (s
 8. **Moduli** (sistemi di gioco), vedi [MODULI.md](MODULI.md):
    - ~~v0.2 motore dei moduli e schede, modulo SRD 5.2 con le schede di personaggio e mostro;~~
    - ~~v0.3 compendio e contenuti dell'SRD 5.2 (classi escluse, in inglese);~~
-   - v0.4 moduli del server (fatto: pagina `/admin`, installazione da `.zip` e dallo store), store gratuito, classi e traduzione italiana dell'SRD 5.2.
+   - ~~v0.4 moduli del server (pagina `/admin`, installazione da `.zip` e dallo store), store gratuito, classi e traduzione italiana dell'SRD 5.2.~~
+9. **v0.5 Il tavolo**: le funzioni base del gioco al tavolo, vedi la sezione 9 (in progettazione, mockup `mockup/combattimento.html`).
 
-**Idee per dopo**: ordine di iniziativa e turni, note condivise, esportazione e importazione di una partita, griglia esagonale, righello visibile a tutti, anteprima di una scena per il master prima di mostrarla.
+**Idee per dopo**: note e documenti condivisi, griglia esagonale, anteprima di una scena per il master prima di mostrarla, nebbia a pennello.
+
+## 9. v0.5 · Il tavolo (proposta, da confermare sul mockup)
+
+Mockup: `mockup/combattimento.html?ruolo=master` e `?ruolo=giocatore`; l'importazione è in `mockup/home.html`. Le note numerate del mockup (pulsante **Note**) descrivono ogni parte.
+
+1. **Combattimento e iniziativa.** Una finestra Combattimento (tasto `I`) con l'ordine di iniziativa, uguale per tutti e in tempo reale. Si entra dal riquadro di un token o da una selezione («Al combattimento»). L'iniziativa si scrive o si tira; con una scheda collegata il tiro usa il bonus di iniziativa della scheda (il modulo dichiara quale campo è). Il master ha Tira iniziativa (per i suoi token senza valore), turno precedente e successivo (tasto `N`) e Fine; il giocatore di turno ha Fine turno e riceve l'avviso «Tocca a te». Chi è di turno ha un anello giallo sulla mappa; la chat scrive round e turno. I token nascosti restano invisibili ai giocatori anche qui («turno del master»); i giocatori vedono i PF dei soli personaggi.
+2. **Condizioni sui token.** Dal riquadro del token. L'elenco arriva dal modulo (SRD 5.2: le 15 condizioni e Concentrazione, ognuna con una sigla e la voce del compendio); senza modulo, segni colorati con un'etichetta libera. Sul token fino a tre sigle più «+N». Durata facoltativa in round, che scende a ogni round con avviso in chat. Il giocatore le mette sui propri token, il master su tutti.
+3. **Selezione multipla.** Shift+click aggiunge o toglie, Shift+trascina disegna un riquadro, Esc annulla. I selezionati si muovono insieme; una barra in alto agisce su tutti: Al combattimento, Condizione e, per il master, Nascondi ed Elimina.
+4. **Annulla e ripeti.** Ctrl+Z e Ctrl+Shift+Z, e due pulsanti nella barra della partita per chi è su tablet. Ognuno annulla le proprie ultime 30 azioni della sessione (movimenti, condizioni, nebbia, combattimento, token eliminati); le azioni distruttive mostrano un avviso con «Annulla».
+5. **Esportare e importare una partita.** Il master esporta dal menu un `.zip` (scene, mappe, token, nebbia, schede, disegni e, a scelta, la chat; mai le password). Dalla home «importa da un file .zip» crea una nuova partita con una nuova password del master; se il sistema di gioco non è installato lo dice prima.
+6. **Piccole aggiunte.** Il righello si vede da tutti mentre qualcuno misura, nel suo colore e con il suo nome; nel menu del master «Nebbia: copri tutto» e «scopri tutto».
+
+Restano escluse, come deciso all'inizio: linea di vista, audio e video, account.

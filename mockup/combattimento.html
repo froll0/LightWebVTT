@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT — Tavolo v0.5 (mockup)</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body data-page="v05">
+
+<!-- MAPPA -->
+<main class="stage" id="stage">
+  <svg class="map" id="map" width="1500" height="1000" viewBox="0 0 1500 1000">
+    <defs>
+      <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+        <path d="M50 0H0V50" fill="none" stroke="#0003" stroke-width="1"/>
+      </pattern>
+      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="10" height="10" fill="#000b"/><path d="M0 0V10" stroke="#fff1" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect width="1500" height="1000" fill="#2a2d33"/>
+    <g fill="#a39a88">
+      <rect x="100" y="150" width="300" height="300"/>
+      <rect x="400" y="280" width="200" height="50"/>
+      <rect x="600" y="100" width="500" height="500"/>
+      <rect x="850" y="600" width="50" height="150"/>
+      <rect x="650" y="750" width="400" height="200"/>
+      <rect x="1100" y="330" width="50" height="50"/>
+      <rect x="1150" y="250" width="300" height="250"/>
+    </g>
+    <g fill="#7b6a50"><rect x="700" y="150" width="50" height="50"/><rect x="950" y="500" width="100" height="50"/></g>
+    <circle cx="850" cy="350" r="30" fill="#4f86a8"/>
+    <rect width="1500" height="1000" fill="url(#grid)"/>
+
+    <!-- righello di un altro giocatore, visibile a tutti mentre misura -->
+    <g id="ruler-other">
+      <line x1="325" y1="275" x2="475" y2="275" stroke="#5b9bd5" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="475" cy="275" r="5" fill="#5b9bd5"/>
+      <rect x="402" y="236" width="118" height="24" rx="4" fill="#121417"/>
+      <text x="461" y="253" fill="#5b9bd5" font-size="13" text-anchor="middle" font-family="system-ui">Bruno · 3 cas · 4,5 m</text>
+    </g>
+
+    <g id="tokens"></g>
+    <rect id="selrect" fill="#f0b42922" stroke="#f0b429" stroke-dasharray="6 4" visibility="hidden"/>
+    <g id="fog"><rect x="1100" y="200" width="400" height="350"/><rect x="600" y="600" width="500" height="400"/></g>
+  </svg>
+  <div class="token-pop" id="pop" hidden></div>
+</main>
+
+<div class="hint" id="hint">Shift+click o Shift+trascina per selezionare più token</div>
+
+<!-- BARRA PARTITA, con annulla e ripeti -->
+<div class="float bar" id="bar-info" style="left:12px;top:12px">
+  <span class="grip"></span>
+  <button id="btn-menu" title="Menu" data-note="Menu: per il master due voci nuove, «Esporta partita…» (un .zip con scene, mappe, token, schede e, se si vuole, la chat, da importare dalla home su un altro server) e «Nebbia: copri tutto / scopri tutto». Per tutti, «Annulla»."><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="txt label" id="btn-scene"><span>La Cripta di Ossidiana</span> <small>· Ingresso della cripta</small></button>
+  <span class="sep"></span>
+  <span data-note="Annulla e ripeti (Ctrl+Z, Ctrl+Shift+Z): ognuno annulla le proprie azioni, il master anche quelle sui token dei mostri, sulla nebbia e sul combattimento. Si ricordano le ultime 30 azioni della sessione. I pulsanti servono anche su tablet, dove non c'è la tastiera." style="display:flex;position:relative">
+    <button id="btn-undo" title="Annulla (Ctrl+Z)"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+    <button id="btn-redo" title="Ripeti (Ctrl+Shift+Z)"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+  </span>
+  <span class="sep"></span>
+  <span class="people">
+    <i style="background:#f0b429" title="Master">M</i><i style="background:#5cb85c" title="Arianna">A</i>
+    <i style="background:#5b9bd5" title="Bruno">B</i><i style="background:#e5534b" title="Ciro">C</i>
+  </span>
+</div>
+
+<!-- BARRA STRUMENTI -->
+<div class="float bar vertical" id="bar-tools" style="left:12px;top:72px">
+  <span class="grip"></span>
+  <button class="on" title="Seleziona e muovi (V)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg></button>
+  <button title="Misura (M)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button title="Disegna (D)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
+  <button title="Ping (P)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg></button>
+  <button title="Cancella disegni (E)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  <span class="sep gm-only"></span>
+  <button class="gm-only" title="Nebbia di guerra (F)"><svg class="i" viewBox="0 0 24 24"><path d="M3 9h13M6 13h15M3 17h12M7 5h9"/></svg></button>
+  <button class="gm-only" title="Aggiungi token (T)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <span class="sep"></span>
+  <button data-win="win-chat" class="on" title="Chat e dadi (C)"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+  <button data-win="win-fight" class="on" title="Combattimento (I)" data-note="Nuovo pulsante Combattimento (tasto I): apre e chiude la finestra dell'iniziativa. Durante un combattimento ha un puntino giallo, anche a finestra chiusa.">
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 4l10 10M14 14l-2 3 5 5 2-2-5-5 3-2M20 4L10 14M10 14l2 3-5 5-2-2 5-5-3-2"/></svg><span class="count" id="fight-dot" style="background:var(--accent);min-width:8px;height:8px;padding:0"></span></button>
+  <button title="Schede (K)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <button title="Compendio (L)"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7"/></svg></button>
+</div>
+
+<!-- BARRA DELLA SELEZIONE -->
+<div class="float bar selbar" id="selbar" hidden data-note="Selezione multipla: Shift+click aggiunge o toglie un token, Shift+trascina sullo sfondo disegna un riquadro. Trascinando un token selezionato si muovono tutti insieme, mantenendo le distanze. La barra agisce su tutti i selezionati; Esc o × annulla la selezione. I giocatori selezionano solo i propri token.">
+  <span class="label" id="sel-n"></span>
+  <button class="txt" id="sel-fight">Al combattimento</button>
+  <button class="txt" id="sel-cond">Condizione</button>
+  <button class="txt gm-only" id="sel-hide">Nascondi</button>
+  <button class="txt gm-only" id="sel-del" style="color:var(--danger)">Elimina</button>
+  <button id="sel-x" title="Annulla la selezione (Esc)">×</button>
+</div>
+
+<!-- BARRA ZOOM -->
+<div class="float bar" style="left:12px;bottom:12px">
+  <span class="grip"></span>
+  <button id="zout">−</button><span class="label" id="zval" style="min-width:48px;text-align:center">80%</span><button id="zin">+</button>
+</div>
+
+<!-- FINESTRA COMBATTIMENTO -->
+<section class="float win" id="win-fight" style="right:12px;top:12px;width:290px;height:360px" data-note="Finestra Combattimento: l'ordine di iniziativa, uguale per tutti e aggiornato in tempo reale. Chi è di turno è evidenziato qui e sulla mappa con un anello giallo. I token nascosti compaiono solo al master; quando tocca a loro i giocatori leggono «turno del master».">
+  <header class="win-head"><span class="grip"></span><b>Combattimento</b><button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button></header>
+  <div class="fight-head"><b id="round"></b><small id="turn-of"></small></div>
+  <div class="fight" id="fight" data-note="Iniziativa: il numero si scrive a mano o si tira con «Tira». Con una scheda collegata il tiro usa il bonus di iniziativa della scheda e va in chat. L'ordine si riordina da solo; a parità decide il master trascinando la riga. Il master vede i PF di tutti, i giocatori solo quelli dei personaggi."></div>
+  <div class="fight-acts" id="fight-acts" data-note="Il master: Tira iniziativa (per tutti i token del master che non hanno ancora un valore), turno precedente e successivo (tasto N), Fine. A ogni nuovo turno la chat scrive di chi è il turno; a ogni round le durate delle condizioni scendono di uno. Il giocatore di turno ha solo «Fine turno»."></div>
+</section>
+
+<!-- FINESTRA CHAT -->
+<section class="float win" id="win-chat" style="right:12px;bottom:12px;height:250px">
+  <header class="win-head"><span class="grip"></span><b>Chat e dadi</b><button data-min title="Riduci">—</button><button data-close title="Chiudi">×</button></header>
+  <div class="log" id="log">
+    <div class="msg"><span class="who">Master</span>I goblin vi hanno visti: si combatte.</div>
+    <div class="roll"><span class="res">19</span><b>Ciro</b> <span style="color:var(--muted)">· Iniziativa</span><div class="det">1d20+2 → [17] + 2</div></div>
+    <div class="msg"><span class="who">Combattimento</span>Round 2 · Turno di Goblin 1</div>
+  </div>
+  <form class="say" id="say"><input placeholder="Scrivi, oppure /r 1d20+3"></form>
+</section>
+
+<div class="menu" id="menu" hidden></div>
+<div id="toasts"></div>
+
+<!-- ESPORTA -->
+<div class="modal-back" id="export" hidden>
+  <div class="modal" data-note="Esporta partita (dal menu, solo il master): un file .zip con tutto ciò che serve a ricrearla su un altro server o a tenerne una copia. Si importa dalla home, con «Importa da un file». Le password non vengono esportate: chi importa sceglie la nuova password del master.">
+    <h3>Esporta la partita</h3>
+    <p>Un file .zip da conservare o da importare su un altro server LightWebVTT.</p>
+    <label class="chk"><input type="checkbox" checked disabled> Scene, mappe, token e nebbia</label>
+    <label class="chk"><input type="checkbox" checked> Schede <small>· 7</small></label>
+    <label class="chk"><input type="checkbox" checked> Disegni</label>
+    <label class="chk"><input type="checkbox"> Chat <small>· 342 messaggi</small></label>
+    <p style="margin-top:10px">Il sistema di gioco (SRD 5.2) non è incluso: va installato sul server che importa.</p>
+    <div class="acts"><button id="exp-no">Annulla</button><button class="primary" id="exp-ok">Scarica .zip</button></div>
+  </div>
+</div>
+
+<script>
+{
+const params = new URLSearchParams(location.search);
+const isGM = (params.get('ruolo') || 'master') === 'master';
+document.body.classList.add(isGM ? 'gm' : 'player');
+const me = isGM ? 'Master' : 'Arianna';
+const $ = s => document.querySelector(s);
+const hint = $('#hint');
+const say = t => { hint.textContent = t; hint.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => hint.style.opacity = 0, 4000); };
+say(hint.textContent);
+let z = 20;
+
+// ===== Condizioni: dal modulo (SRD 5.2). Senza modulo: segni colorati con un'etichetta libera =====
+const CONDS = [['Accecato','Ac'],['Affascinato','Fs'],['Afferrato','Af'],['Assordato','As'],['Avvelenato','Av'],['Incapacitato','In'],
+  ['Indebolimento','Ib'],['Invisibile','Iv'],['Paralizzato','Pa'],['Pietrificato','Pi'],['Privo di sensi','PS'],['Prono','Pr'],
+  ['Spaventato','Sp'],['Stordito','St'],['Trattenuto','Tr'],['Concentrazione','Co']];
+const ab = n => (CONDS.find(c => c[0] === n) || [, '?'])[1];
+
+// ===== Stato =====
+const C = 50;
+let tokens = [
+  { id: 'a', n: 'Arianna', l: 'A', c: '#5cb85c', x: 5, y: 4, hp: [18, 22], owner: 'Arianna', ini: 15, pc: 1, conds: [{ n: 'Concentrazione' }] },
+  { id: 'b', n: 'Bruno', l: 'B', c: '#5b9bd5', x: 6, y: 5, hp: [30, 30], owner: 'Bruno', ini: 9, pc: 1, conds: [] },
+  { id: 'c', n: 'Ciro', l: 'C', c: '#e5534b', x: 9, y: 8, hp: [9, 16], owner: 'Ciro', ini: 19, pc: 1, conds: [{ n: 'Avvelenato', r: 2 }] },
+  { id: 'g1', n: 'Goblin 1', l: 'G', c: '#c9bc9c', x: 13, y: 7, hp: [7, 7], ini: 17, conds: [] },
+  { id: 'g2', n: 'Goblin 2', l: 'G', c: '#c9bc9c', x: 14, y: 9, hp: [4, 7], ini: 6, conds: [{ n: 'Prono' }, { n: 'Spaventato', r: 1 }] },
+  { id: 'g3', n: 'Goblin 3', l: 'G', c: '#c9bc9c', x: 16, y: 8, hp: [7, 7], ini: null, conds: [] },
+  { id: 'o', n: 'Ogre', l: 'O', c: '#9b7fc4', x: 18, y: 14, hp: [59, 59], hidden: true, big: 2, ini: 12, conds: [] },
+];
+let fight = { on: true, round: 2, ids: ['c', 'g1', 'a', 'o', 'b', 'g2'], cur: 'g1' };
+let sel = new Set(isGM ? ['g1', 'g2'] : []);
+const T = id => tokens.find(t => t.id === id);
+const canMove = t => isGM || t.owner === me;
+const visible = t => isGM || !t.hidden;
+
+// ===== Annulla / ripeti: istantanee dello stato =====
+const undo = [], redo = [];
+const snap = () => JSON.stringify({ tokens, fight, fog: $('#fog').innerHTML });
+function act(fn) { undo.push(snap()); if (undo.length > 30) undo.shift(); redo.length = 0; fn(); render(); }
+function back(from, to, label) {
+  if (!from.length) return say('Niente da ' + label.toLowerCase());
+  to.push(snap()); const s = JSON.parse(from.pop()); tokens = s.tokens; fight = s.fight; $('#fog').innerHTML = s.fog; render(); say(label + ' fatto');
+}
+$('#btn-undo').onclick = () => back(undo, redo, 'Annulla');
+$('#btn-redo').onclick = () => back(redo, undo, 'Ripeti');
+
+function toast(text, withUndo, cls) {
+  const d = document.createElement('div');
+  d.className = 'toast ' + (cls || '');
+  d.innerHTML = `<span>${text}</span>` + (withUndo ? '<button>Annulla</button>' : '');
+  if (withUndo) d.querySelector('button').onclick = () => { back(undo, redo, 'Annulla'); d.remove(); };
+  $('#toasts').replaceChildren(d);
+  setTimeout(() => d.remove(), 6000);
+}
+
+// ===== Mappa =====
+const tg = $('#tokens'), map = $('#map'), stage = $('#stage');
+function drawTokens() {
+  tg.innerHTML = tokens.filter(visible).map(t => {
+    const s = (t.big || 1) * C, now = fight.on && fight.cur === t.id, on = sel.has(t.id);
+    const cs = t.conds.slice(0, 3), more = t.conds.length - cs.length;
+    const badges = cs.map((c, i) => `<g transform="translate(${s - 6 - i * 15},6)"><circle r="8" fill="#121417"/><text y="3.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#f0b429">${ab(c.n)}</text><title>${c.n}${c.r ? ' · ' + c.r + ' round' : ''}</title></g>`).join('')
+      + (more > 0 ? `<g transform="translate(${s - 6 - 3 * 15},6)"><circle r="8" fill="#121417"/><text y="3.5" text-anchor="middle" font-size="9" font-family="system-ui" fill="#eceae4">+${more}</text></g>` : '');
+    return `<g data-id="${t.id}" transform="translate(${t.x * C},${t.y * C})" style="cursor:${canMove(t) ? 'move' : 'pointer'}" ${t.hidden ? 'opacity=".55"' : ''}>
+      ${now ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 1}" fill="none" stroke="#f0b429" stroke-width="4"><animate attributeName="stroke-opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></circle>` : ''}
+      ${on ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 5}" fill="none" stroke="#f0b429" stroke-width="2" stroke-dasharray="5 4"/>` : ''}
+      <circle cx="${s/2}" cy="${s/2}" r="${s/2 - 4}" fill="${t.c}" ${t.hidden ? 'stroke="#fff" stroke-width="2" stroke-dasharray="5 4"' : ''}/>
+      <text x="${s/2}" y="${s/2 + 6}" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="${s/3}" fill="#111">${t.l}</text>
+      <rect x="8" y="${s - 5}" width="${s - 16}" height="4" fill="#0008"/>
+      <rect x="8" y="${s - 5}" width="${(s - 16) * t.hp[0] / t.hp[1]}" height="4" fill="#5cb85c"/>${badges}<title>${t.n}</title></g>`;
+  }).join('');
+}
+$('#fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#121417');
+const view = { x: 40, y: 20, z: 0.8 };
+const applyView = () => { map.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; $('#zval').textContent = Math.round(view.z * 100) + '%'; };
+const zoom = d => { view.z = Math.min(2, Math.max(.3, +(view.z + d).toFixed(1))); applyView(); };
+$('#zin').onclick = () => zoom(.1); $('#zout').onclick = () => zoom(-.1);
+stage.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? -.1 : .1); }, { passive: false });
+applyView();
+const toMap = e => ({ x: (e.clientX - view.x) / view.z, y: (e.clientY - view.y) / view.z });
+
+// ===== Combattimento =====
+function order() { return fight.ids.map(T).filter(Boolean).sort((a, b) => (b.ini ?? -99) - (a.ini ?? -99)); }
+function drawFight() {
+  $('#fight-dot').hidden = !fight.on;
+  const acts = $('#fight-acts'), list = $('#fight');
+  if (!fight.on) {
+    $('#round').textContent = 'Nessun combattimento'; $('#turn-of').textContent = '';
+    list.innerHTML = `<div class="fight-empty">${isGM ? 'Seleziona i token (Shift+trascina) e premi «Al combattimento», oppure «Aggiungi al combattimento» dal riquadro di un token.' : 'Quando il master inizia un combattimento, qui compare l\'ordine di iniziativa.'}</div>`;
+    acts.innerHTML = ''; return;
+  }
+  const cur = T(fight.cur);
+  $('#round').textContent = 'Round ' + fight.round;
+  $('#turn-of').textContent = cur && visible(cur) ? 'turno di ' + cur.n : 'turno del master';
+  list.innerHTML = order().filter(visible).map(t => {
+    const mine = isGM || t.owner === me, showHp = isGM || t.pc;
+    const ini = t.ini == null ? (mine ? `<button class="ini" data-roll="${t.id}" title="Tira l'iniziativa">Tira</button>` : '<span class="ini">—</span>')
+      : (mine ? `<input class="ini" value="${t.ini}" data-ini="${t.id}">` : `<span class="ini">${t.ini}</span>`);
+    return `<div class="frow ${t.id === fight.cur ? 'now' : ''} ${t.hidden ? 'hid' : ''}" data-id="${t.id}">${ini}
+      <span class="dot" style="background:${t.c}">${t.l}</span>
+      <span class="t">${t.n}${t.conds.length ? ' <small>· ' + t.conds.map(c => c.n + (c.r ? ' ' + c.r : '')).join(', ') + '</small>' : ''}</span>
+      ${showHp ? `<span class="bar5" title="${t.hp[0]}/${t.hp[1]}"><b style="width:${100 * t.hp[0] / t.hp[1]}%"></b></span>` : ''}
+      ${isGM ? `<button class="x" data-out="${t.id}" title="Togli dal combattimento">×</button>` : ''}</div>`;
+  }).join('');
+  if (isGM) acts.innerHTML = '<button id="f-roll">Tira iniziativa</button><button id="f-prev" title="Turno precedente">‹</button><button id="f-next" class="primary" title="Turno successivo (N)">Avanti ›</button><button id="f-end">Fine</button>';
+  else acts.innerHTML = cur && cur.owner === me ? '<button class="primary" id="f-next">Fine turno</button>' : '';
+  const b = id => document.getElementById(id);
+  if (b('f-next')) b('f-next').onclick = () => step(1);
+  if (b('f-prev')) b('f-prev').onclick = () => step(-1);
+  if (b('f-end')) b('f-end').onclick = () => { act(() => { fight.on = false; }); post('Combattimento', 'Fine del combattimento'); toast('Combattimento terminato', true); };
+  if (b('f-roll')) b('f-roll').onclick = () => act(() => order().filter(t => !t.pc && t.ini == null).forEach(rollIni));
+}
+function rollIni(t) {
+  const d = 1 + Math.floor(Math.random() * 20), bonus = t.pc ? 3 : 2;
+  t.ini = d + bonus;
+  postRoll(t.pc ? t.owner : 'Master', `Iniziativa · ${t.n}`, t.ini, `1d20+${bonus} → [${d}] + ${bonus}`);
+}
+function step(dir) {
+  act(() => {
+    const ids = order().map(t => t.id); let i = ids.indexOf(fight.cur) + dir;
+    if (i >= ids.length) { i = 0; fight.round++; tick(); }
+    if (i < 0) { i = ids.length - 1; fight.round = Math.max(1, fight.round - 1); }
+    fight.cur = ids[i];
+  });
+  const cur = T(fight.cur);
+  post('Combattimento', `Round ${fight.round} · ${visible(cur) ? 'Turno di ' + cur.n : 'Turno del master'}`);
+  if (cur.owner === me) toast('Tocca a te', false, 'turn');
+}
+function tick() {
+  tokens.forEach(t => t.conds = t.conds.filter(c => {
+    if (!c.r) return true;
+    if (--c.r > 0) return true;
+    post('Combattimento', `${c.n} termina su ${t.n}`); return false;
+  }));
+}
+$('#fight').addEventListener('click', e => {
+  const r = e.target.closest('[data-roll]'), o = e.target.closest('[data-out]');
+  if (r) act(() => rollIni(T(r.dataset.roll)));
+  if (o) { const t = T(o.dataset.out); act(() => fight.ids = fight.ids.filter(x => x !== t.id)); toast(`${t.n} tolto dal combattimento`, true); }
+});
+$('#fight').addEventListener('change', e => { const i = e.target.dataset.ini; if (i) act(() => T(i).ini = +e.target.value || 0); });
+function addToFight(ids) {
+  act(() => {
+    if (!fight.on) fight = { on: true, round: 1, ids: [], cur: null };
+    ids.forEach(id => !fight.ids.includes(id) && fight.ids.push(id));
+    if (!fight.cur) fight.cur = fight.ids[0];
+  });
+  showWin($('#win-fight'), true);
+  say(ids.length + ' token nel combattimento · premi «Tira iniziativa»');
+}
+
+// ===== Riquadro del token, con le condizioni =====
+const pop = $('#pop');
+let picker = false;
+function showPop(t) {
+  const edit = canMove(t), r = map.getBoundingClientRect(), s = (t.big || 1) * C;
+  pop.innerHTML =
+    `<div class="row"><b style="flex:1">${t.n}</b><small style="color:var(--muted)">${t.owner ? 'di ' + t.owner : 'PNG'}</small></div>` +
+    `<div class="row" style="margin-top:8px">PF <div class="hp"><b style="width:${100 * t.hp[0] / t.hp[1]}%"></b></div>` +
+    (edit ? `<input value="${t.hp[0]}"> / ${t.hp[1]}` : `${t.hp[0]}/${t.hp[1]}`) + `</div>` +
+    `<div class="conds" data-note="Condizioni sul token: l'elenco arriva dal sistema di gioco (con SRD 5.2 le 15 condizioni più Concentrazione); senza modulo sono segni colorati con un'etichetta libera. Sul token compaiono come sigle, fino a tre più «+N». Click sul nome apre la regola nel compendio; × la toglie. Durata facoltativa in round: scende a ogni round e la chat avvisa quando finisce.">` +
+      t.conds.map((c, i) => `<span class="cond"><i>${ab(c.n)}</i>${c.n}${c.r ? ' · ' + c.r + ' r' : ''}${edit ? `<button data-rm="${i}" title="Togli">×</button>` : ''}</span>`).join('') +
+      (edit ? '<span class="cond add" id="c-add">+ Condizione</span>' : '') + `</div>` +
+    (picker ? `<div class="cond-dur">Durata <input id="c-r" placeholder="—"> round <small>(vuoto: finché non la togli)</small></div>
+      <div class="cond-pick">${CONDS.map(([n]) => `<button data-c="${n}" class="${t.conds.some(c => c.n === n) ? 'on' : ''}">${n}</button>`).join('')}</div>` : '') +
+    `<div class="acts"><button>Scheda</button>` +
+    (fight.on && fight.ids.includes(t.id) ? '' : (isGM || t.owner === me) ? '<button id="p-fight">Al combattimento</button>' : '') +
+    (isGM ? `<button id="p-hide">${t.hidden ? 'Mostra' : 'Nascondi'}</button><button id="p-del" style="color:var(--danger)">Elimina</button>` : '') + `</div>`;
+  pop.style.width = picker ? '260px' : '230px';
+  pop.style.left = Math.min(r.left + (t.x * C + s) * view.z + 10, innerWidth - 280) + 'px';
+  pop.style.top = Math.min(r.top + t.y * C * view.z, innerHeight - (picker ? 400 : 170)) + 'px';
+  pop.hidden = false; pop.dataset.id = t.id;
+}
+pop.addEventListener('click', e => {
+  const t = T(pop.dataset.id); if (!t) return;
+  if (e.target.id === 'c-add') { picker = !picker; return showPop(t); }
+  const rm = e.target.dataset.rm, c = e.target.dataset.c;
+  if (rm != null) act(() => t.conds.splice(+rm, 1));
+  if (c) {
+    const r = +($('#c-r')?.value) || null;
+    act(() => { const i = t.conds.findIndex(x => x.n === c); i >= 0 ? t.conds.splice(i, 1) : t.conds.push({ n: c, r }); });
+  }
+  if (e.target.id === 'p-fight') { pop.hidden = true; return addToFight([t.id]); }
+  if (e.target.id === 'p-hide') act(() => t.hidden = !t.hidden);
+  if (e.target.id === 'p-del') { pop.hidden = true; act(() => { tokens = tokens.filter(x => x !== t); fight.ids = fight.ids.filter(x => x !== t.id); }); return toast(`${t.n} eliminato`, true); }
+  if (!pop.hidden && T(t.id)) showPop(T(t.id));
+});
+
+// ===== Selezione e movimento =====
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.token-pop')) return;
+  pop.hidden = true; picker = false;
+  const g = e.target.closest('#tokens > g'), t = g && T(g.dataset.id), p = toMap(e);
+  if (t && e.shiftKey) { if (canMove(t)) { sel.has(t.id) ? sel.delete(t.id) : sel.add(t.id); render(); } return; }
+  if (t) drag = { t, sx: e.clientX, sy: e.clientY, moved: false };
+  else if (e.shiftKey) drag = { box: p };
+  else { if (sel.size) { sel.clear(); render(); } drag = { sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y }; }
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (drag.box) {
+    const p = toMap(e), r = $('#selrect');
+    r.setAttribute('x', Math.min(p.x, drag.box.x)); r.setAttribute('y', Math.min(p.y, drag.box.y));
+    r.setAttribute('width', Math.abs(p.x - drag.box.x)); r.setAttribute('height', Math.abs(p.y - drag.box.y));
+    r.setAttribute('visibility', 'visible'); return;
+  }
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (drag.t) {
+    if (!canMove(drag.t)) return;
+    drag.moved = Math.abs(dx) + Math.abs(dy) > 4;
+    const group = sel.has(drag.t.id) ? [...sel] : [drag.t.id];
+    group.forEach(id => { const t = T(id), g = tg.querySelector(`[data-id="${id}"]`); g && g.setAttribute('transform', `translate(${t.x * C + dx / view.z},${t.y * C + dy / view.z})`); });
+  } else { view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
+});
+stage.addEventListener('pointerup', e => {
+  if (drag && drag.box) {
+    const p = toMap(e), x0 = Math.min(p.x, drag.box.x), x1 = Math.max(p.x, drag.box.x), y0 = Math.min(p.y, drag.box.y), y1 = Math.max(p.y, drag.box.y);
+    tokens.filter(t => visible(t) && canMove(t)).forEach(t => {
+      const cx = (t.x + (t.big || 1) / 2) * C, cy = (t.y + (t.big || 1) / 2) * C;
+      if (cx > x0 && cx < x1 && cy > y0 && cy < y1) sel.add(t.id);
+    });
+    $('#selrect').setAttribute('visibility', 'hidden'); render();
+  } else if (drag && drag.t) {
+    if (drag.moved) {
+      const ddx = Math.round((e.clientX - drag.sx) / view.z / C), ddy = Math.round((e.clientY - drag.sy) / view.z / C);
+      const group = sel.has(drag.t.id) ? [...sel] : [drag.t.id];
+      act(() => group.forEach(id => { T(id).x += ddx; T(id).y += ddy; }));
+    } else showPop(drag.t);
+  }
+  drag = null;
+});
+
+function drawSel() {
+  const bar = $('#selbar'); bar.hidden = !sel.size;
+  $('#sel-n').textContent = sel.size === 1 ? '1 token selezionato' : sel.size + ' token selezionati';
+}
+$('#sel-x').onclick = () => { sel.clear(); render(); };
+$('#sel-fight').onclick = () => addToFight([...sel]);
+$('#sel-hide').onclick = () => act(() => sel.forEach(id => T(id).hidden = true));
+$('#sel-del').onclick = () => { const n = sel.size; act(() => { tokens = tokens.filter(t => !sel.has(t.id)); fight.ids = fight.ids.filter(id => !sel.has(id)); sel.clear(); }); toast(`${n} token eliminati`, true); };
+$('#sel-cond').onclick = e => openMenu(e.currentTarget, CONDS.map(([n]) => `<button data-sc="${n}">${n}</button>`).join(''));
+
+// ===== Finestre e menu =====
+function showWin(w, show) { w.hidden = !show; document.querySelectorAll(`[data-win="${w.id}"]`).forEach(b => b.classList.toggle('on', show)); }
+document.querySelectorAll('[data-win]').forEach(b => b.onclick = () => { const w = document.getElementById(b.dataset.win); showWin(w, w.hidden); });
+document.querySelectorAll('.win').forEach(w => {
+  w.querySelector('[data-close]').onclick = () => showWin(w, false);
+  w.querySelector('[data-min]').onclick = () => w.classList.toggle('min');
+});
+document.querySelectorAll('.float').forEach(el => {
+  el.addEventListener('pointerdown', () => el.style.zIndex = ++z);
+  const h = el.querySelector('.win-head b, .grip'); if (!h) return;
+  h.addEventListener('pointerdown', e => {
+    const r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    const mv = ev => { el.style.left = ev.clientX - dx + 'px'; el.style.top = ev.clientY - dy + 'px'; el.style.right = el.style.bottom = 'auto'; };
+    addEventListener('pointermove', mv); addEventListener('pointerup', () => removeEventListener('pointermove', mv), { once: true });
+  });
+});
+const menu = $('#menu');
+function openMenu(anchor, html) {
+  const r = anchor.getBoundingClientRect();
+  menu.innerHTML = html; menu.hidden = false; menu.style.zIndex = ++z;
+  menu.style.left = Math.min(r.left, innerWidth - 210) + 'px'; menu.style.top = r.bottom + 4 + 'px';
+  menu.style.maxHeight = (innerHeight - r.bottom - 20) + 'px'; menu.style.overflow = 'auto';
+}
+addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !e.target.closest('#btn-menu,#sel-cond')) menu.hidden = true; });
+$('#btn-menu').onclick = e => openMenu(e.currentTarget,
+  (isGM ? '<button data-a="invite">Copia link d\'invito</button><button data-a="export">Esporta partita…</button><hr><button data-a="fog-all">Nebbia: copri tutto</button><button data-a="fog-none">Nebbia: scopri tutto</button><hr>' : '') +
+  '<button data-a="undo">Annulla <kbd>Ctrl+Z</kbd></button><button data-a="name">Cambia nome e colore</button><hr><button data-a="exit">Esci dal tavolo</button>');
+menu.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  menu.hidden = true;
+  const a = b.dataset.a, sc = b.dataset.sc;
+  if (sc) act(() => sel.forEach(id => { const t = T(id); if (!t.conds.some(c => c.n === sc)) t.conds.push({ n: sc }); }));
+  if (a === 'export') $('#export').hidden = false;
+  if (a === 'undo') back(undo, redo, 'Annulla');
+  if (a === 'fog-all') act(() => {}), $('#fog').innerHTML = '<rect width="1500" height="1000"/>', toast('Nebbia su tutta la mappa', true);
+  if (a === 'fog-none') act(() => {}), $('#fog').innerHTML = '', toast('Nebbia tolta da tutta la mappa', true);
+  if (a === 'exit') location.href = 'home.html';
+};
+$('#exp-no').onclick = () => $('#export').hidden = true;
+$('#exp-ok').onclick = () => { $('#export').hidden = true; toast('Scaricato: la-cripta-di-ossidiana.lvtt.zip (4,2 MB)'); };
+
+// ===== Chat =====
+const log = $('#log');
+function post(who, text) { const d = document.createElement('div'); d.className = 'msg'; d.innerHTML = `<span class="who">${who}</span>${text}`; log.append(d); log.scrollTop = 1e6; }
+function postRoll(who, label, res, det) { const d = document.createElement('div'); d.className = 'roll'; d.innerHTML = `<span class="res">${res}</span><b>${who}</b> <span style="color:var(--muted)">· ${label}</span><div class="det">${det}</div>`; log.append(d); log.scrollTop = 1e6; }
+$('#say').onsubmit = e => { e.preventDefault(); const i = e.target[0]; if (i.value) post(me, i.value); i.value = ''; };
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? back(redo, undo, 'Ripeti') : back(undo, redo, 'Annulla'); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); back(redo, undo, 'Ripeti'); return; }
+  if (k === 'escape') { sel.clear(); pop.hidden = true; render(); }
+  if (k === 'i') showWin($('#win-fight'), $('#win-fight').hidden);
+  if (k === 'n' && isGM && fight.on) step(1);
+});
+
+function render() { drawTokens(); drawFight(); drawSel(); }
+render();
+// all'avvio: il riquadro di un token aperto, per mostrare le condizioni
+showPop(T(isGM ? 'g2' : 'a'));
+// nella vista del giocatore il master passa il turno dopo qualche secondo
+if (!isGM) setTimeout(() => { fight.cur = 'a'; render(); post('Combattimento', 'Round 2 · Turno di Arianna'); toast('Tocca a te', false, 'turn'); }, 3000);
+}
+</script>
+<script src="mockup.js"></script>
+</body>
+</html>
