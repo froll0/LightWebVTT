@@ -8,8 +8,10 @@
 <link rel="stylesheet" href="nuovo.css">
 <style>
 /* note del mockup (non fanno parte dell'app) */
-.mock-bar { position: fixed; z-index: 100; bottom: 64px; left: 12px; display: flex; gap: 4px; flex-wrap: wrap; background: #000; border-radius: 18px; padding: 4px; font-size: 12px; max-width: 420px; }
+.mock-bar { position: fixed; z-index: 100; top: 340px; left: 64px; flex-direction: column; align-items: stretch; display: flex; gap: 4px; flex-wrap: wrap; background: #000; border-radius: 18px; padding: 4px; font-size: 12px; max-width: 420px; }
 .mock-bar a, .mock-bar button { color: #ccc; background: #222; border-radius: 14px; padding: 3px 10px; text-decoration: none; font-size: 12px; }
+.mock-bar #mkl[hidden] { display: none !important; }
+@media (max-width: 700px) { .mock-bar { top: 180px; left: auto; right: 8px; } }
 .mock-bar a.on, .mock-bar button.on { background: #e0457b; color: #fff; }
 .note-badge { display: none; position: absolute; z-index: 99; top: -6px; left: -6px; width: 20px; height: 20px; border-radius: 50%; background: #e0457b; color: #fff; font: 700 11px/20px var(--font); text-align: center; pointer-events: none; }
 body.notes .note-badge { display: block; }
@@ -25,19 +27,29 @@ body.notes .notes-list { display: block; }
 <main class="stage" id="stage" aria-label="Mappa">
   <svg class="map" id="map" width="1500" height="1000" viewBox="0 0 1500 1000">
     <defs>
-      <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#0002" stroke-width="1"/></pattern>
+      <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#0003" stroke-width="1"/></pattern>
       <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#000a"/><path d="M0 0V10" stroke="#fff1" stroke-width="3"/></pattern>
+      <pattern id="floor" width="50" height="50" patternUnits="userSpaceOnUse">
+        <rect width="50" height="50" fill="#a99d83"/><rect x="1" y="1" width="23" height="23" fill="#b2a68c"/><rect x="26" y="1" width="23" height="23" fill="#ab9f85"/>
+        <rect x="1" y="26" width="23" height="23" fill="#a69a80"/><rect x="26" y="26" width="23" height="23" fill="#b5a98f"/></pattern>
+      <pattern id="rock" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#25221e"/><circle cx="8" cy="10" r="1.5" fill="#332e28"/><circle cx="28" cy="24" r="2" fill="#2d2924"/><circle cx="18" cy="34" r="1" fill="#383229"/></pattern>
+      <radialGradient id="water"><stop offset="0" stop-color="#5d9cc0"/><stop offset="1" stop-color="#2f5f7d"/></radialGradient>
+      <radialGradient id="torch"><stop offset="0" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
       <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".5"/></filter>
     </defs>
-    <rect width="1500" height="1000" fill="#262a31"/>
-    <g fill="#b0a68f">
-      <rect x="100" y="150" width="300" height="300"/><rect x="400" y="280" width="200" height="50"/>
-      <rect x="600" y="100" width="500" height="500"/><rect x="850" y="600" width="50" height="150"/>
-      <rect x="650" y="750" width="400" height="200"/><rect x="1100" y="330" width="50" height="50"/>
-      <rect x="1150" y="250" width="300" height="250"/>
-    </g>
-    <g fill="#8a775a"><rect x="700" y="150" width="50" height="50"/><rect x="950" y="500" width="100" height="50"/></g>
-    <circle cx="850" cy="350" r="30" fill="#4f86a8"/>
+    <!-- mappa di esempio: in produzione è l'immagine caricata dal master -->
+    <rect width="1500" height="1000" fill="url(#rock)"/>
+    <g fill="none" stroke="#17130f" stroke-width="22" stroke-linejoin="round"><rect x="100" y="150" width="300" height="300"/><rect x="400" y="280" width="200" height="50"/><rect x="600" y="100" width="500" height="500"/><rect x="850" y="600" width="50" height="150"/><rect x="650" y="750" width="400" height="200"/><rect x="1100" y="330" width="50" height="50"/><rect x="1150" y="250" width="300" height="250"/></g>
+    <g fill="none" stroke="#4a3f33" stroke-width="12" stroke-linejoin="round"><rect x="100" y="150" width="300" height="300"/><rect x="400" y="280" width="200" height="50"/><rect x="600" y="100" width="500" height="500"/><rect x="850" y="600" width="50" height="150"/><rect x="650" y="750" width="400" height="200"/><rect x="1100" y="330" width="50" height="50"/><rect x="1150" y="250" width="300" height="250"/></g>
+    <g fill="url(#floor)"><rect x="100" y="150" width="300" height="300"/><rect x="400" y="280" width="200" height="50"/><rect x="600" y="100" width="500" height="500"/><rect x="850" y="600" width="50" height="150"/><rect x="650" y="750" width="400" height="200"/><rect x="1100" y="330" width="50" height="50"/><rect x="1150" y="250" width="300" height="250"/></g>
+    <rect x="170" y="220" width="160" height="160" rx="4" fill="#7a2f2a" opacity=".85"/><rect x="182" y="232" width="136" height="136" fill="none" stroke="#c9a14a" stroke-width="3" opacity=".7"/>
+    <g fill="#6f675b" stroke="#3a342c" stroke-width="3" filter="url(#sh)"><circle cx="700" cy="200" r="16"/><circle cx="1000" cy="200" r="16"/><circle cx="700" cy="500" r="16"/><circle cx="1000" cy="500" r="16"/></g>
+    <circle cx="850" cy="350" r="40" fill="url(#water)" stroke="#6f675b" stroke-width="6"/>
+    <g filter="url(#sh)"><rect x="800" y="815" width="100" height="56" rx="6" fill="#8f877a" stroke="#4d463c" stroke-width="3"/><path d="M812 843h76" stroke="#4d463c" stroke-width="2"/></g>
+    <g fill="#7b5a36" stroke="#3b2a18" stroke-width="2"><rect x="394" y="282" width="12" height="46"/><rect x="852" y="594" width="46" height="12"/><rect x="1144" y="332" width="12" height="46"/></g>
+    <g fill="#8a7f6c" opacity=".8"><circle cx="1210" cy="440" r="6"/><circle cx="1228" cy="452" r="4"/><circle cx="1196" cy="458" r="5"/><circle cx="1240" cy="430" r="3"/></g>
+    <g><circle cx="610" cy="350" r="90" fill="url(#torch)"/><circle cx="1090" cy="350" r="90" fill="url(#torch)"/><circle cx="250" cy="160" r="80" fill="url(#torch)"/>
+      <g fill="#ffb347" stroke="#5a3a12" stroke-width="2"><circle cx="610" cy="350" r="5"/><circle cx="1090" cy="350" r="5"/><circle cx="250" cy="160" r="5"/></g></g>
     <rect width="1500" height="1000" fill="url(#grid)"/>
     <g id="ruler-other">
       <line x1="325" y1="275" x2="475" y2="275" stroke="#5b9bd5" stroke-width="3" stroke-dasharray="8 6"/>
@@ -69,6 +81,9 @@ body.notes .notes-list { display: block; }
 
 <!-- OPZIONI DELLO STRUMENTO -->
 <div class="chip" id="ctx"></div>
+<div class="chip" id="actbar" hidden data-note="Barra delle azioni, la novità più utile per chi gioca: le azioni del proprio personaggio (attacchi, incantesimi, prove) prese dalla scheda, sempre a portata di click, senza aprire la scheda. Un attacco tira colpire e danni insieme. Per il master mostra le azioni del mostro di turno o del token selezionato.">
+</div>
+<div class="empty" id="empty" hidden></div>
 
 <!-- ZOOM -->
 <div class="chip" id="zoom">
@@ -163,7 +178,7 @@ let tab = P.get('pannello') || 'chat', sheetOpen = P.get('scheda') || null, entr
 function drawTabs() {
   $('#tabs').innerHTML = TABS.map(([k, l, d]) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-tab="${k}"><svg class="i" viewBox="0 0 24 24">${d}</svg>${l}${k === 'chat' && unread && tab !== 'chat' ? `<span class="num">${unread}</span>` : ''}${k === 'fight' && fight.on ? '<span class="dot"></span>' : ''}</button>`).join('');
 }
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (b.dataset.tab === tab && !document.body.classList.contains('closed')) return; tab = b.dataset.tab; if (tab === 'chat') unread = 0; document.body.classList.remove('closed'); render(); };
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (b.dataset.tab === tab && !document.body.classList.contains('closed')) { document.body.classList.add('closed'); return drawRibbon(); } tab = b.dataset.tab; if (tab === 'chat') unread = 0; document.body.classList.remove('closed'); render(); };
 $('#close-panel').onclick = () => { document.body.classList.toggle('closed'); $('#close-panel svg').style.transform = document.body.classList.contains('closed') ? 'scaleX(-1)' : ''; };
 
 const DICE = [
@@ -181,12 +196,21 @@ let log = [
   { m: 'Bruno', t: 'Entro per primo, scudo alzato.' },
   { r: 1, who: 'Master', what: 'Iniziativa dei goblin', how: '1d20 + 2', d: '15 + 2', tot: 17, secret: 1 },
   { sys: 1, t: 'Round 2. Turno di <b>Goblin 1</b>.' },
-  { r: 1, who: 'Ciro', what: 'Dardo di fuoco, danni', how: '2d10', d: '7 + 9', tot: 16 },
+  { atk: 1, who: 'Ciro', what: 'Dardo di fuoco', hit: { tot: 19, d: '16 + 5' }, dmg: { tot: 9, d: '9', how: '1d10', type: 'da fuoco' } },
 ];
+function atkCard(x) {
+  const id = log.indexOf(x);
+  return `<div class="atk ${x.hit.nat === 20 ? 'crit' : ''}" data-note="Un attacco è una sola carta: colpire e danni insieme, con il dettaglio dei dadi. Il master preme «Applica» e sceglie a chi: i punti ferita scendono da soli (Metà per un tiro salvezza riuscito), con l'avviso per annullare. Niente conti a mano.">
+    <div class="atk-head"><b>${esc(x.who)}</b> <span>${esc(x.what)}</span>${x.target ? `<small>contro ${esc(x.target)}</small>` : ''}</div>
+    <div class="atk-body"><div><span class="lbl">Colpire</span><span class="big">${x.hit.tot}</span><span class="how">${x.hit.nat === 20 ? 'critico, ' : ''}${x.hit.d}</span></div>
+    <div><span class="lbl">Danni ${esc(x.dmg.type)}</span><span class="big">${x.dmg.tot}</span><span class="how">${x.dmg.how}: ${x.dmg.d}</span></div></div>
+    ${isGM ? `<div class="atk-foot">${x.applied ? `<span class="done">${x.applied}</span>` : `<button class="tbtn" data-apply="${id}">Applica danni</button><button class="tbtn ghost" data-apply="${id}" data-half="1">Metà</button>`}</div>` : ''}</div>`;
+}
 let adv = 'norm';
 function chatPage() {
   return `<div class="scroll" id="logbox"><div class="log">${log.filter(x => isGM || !x.secret || x.who === me).map(x =>
     x.sys ? `<div class="m sys">${x.t}</div>` :
+    x.atk ? atkCard(x) :
     x.r ? `<div class="roll ${x.tot >= 20 ? 'crit' : ''} ${x.secret ? 'secret' : ''}"><div class="what"><b>${esc(x.who)}</b>${esc(x.what)}${x.secret ? ', segreto' : ''}</div><div class="how">${esc(x.how)}: ${x.d}</div><div class="tot">${x.tot}</div></div>` :
     `<div class="m"><span class="who">${esc(x.m)}</span>${esc(x.t)}</div>`).join('')}</div></div>
     <div class="tray" data-note="Il vassoio dei dadi: le icone hanno la forma del dado. Click aggiunge un dado al tiro (il numerino giallo dice quanti), Invio o un secondo click su «Tira» lancia. Vantaggio e svantaggio valgono per il d20. Si può sempre scrivere /r 2d6+3 nella chat.">
@@ -285,12 +309,55 @@ $('#page').addEventListener('click', e => {
   if (q('.rollv')) { const r = q('.rollv'); return roll(r.dataset.r || r.textContent.replace('−', '-'), r.dataset.w || 'Tiro'); }
   const die = q('[data-die]');
   if (die) { const n = die.querySelector('.n'); n.hidden = false; n.textContent = (+n.textContent || 0) + 1; $('#throw').hidden = false; }
+  if (q('[data-apply]')) return applyMenu(q('[data-apply]'));
   if (q('#throw')) {
     const parts = [...document.querySelectorAll('.die .n:not([hidden])')].map(n => n.textContent + n.parentNode.dataset.die);
     roll(parts.join(' + '), adv === 'adv' ? 'Con vantaggio' : adv === 'dis' ? 'Con svantaggio' : 'Tiro libero');
   }
 });
 $('#page').addEventListener('submit', e => { e.preventDefault(); const i = e.target.querySelector('input'); if (i.value) { log.push({ m: me, t: i.value }); drawPage(); } });
+const am = document.createElement('div'); am.className = 'applymenu'; am.hidden = true; document.body.append(am);
+function applyMenu(btn) {
+  const x = log[+btn.dataset.apply], half = !!btn.dataset.half, v = half ? Math.floor(x.dmg.tot / 2) : x.dmg.tot, r = btn.getBoundingClientRect();
+  const list = tokens.filter(t => t.ini != null || sel.has(t.id)).sort((a, b) => (sel.has(b.id) - sel.has(a.id)) || (a.pc ? 1 : 0) - (b.pc ? 1 : 0));
+  am.innerHTML = `<div class="am-h">${half ? 'Metà dei danni' : 'Danni'}: ${v}, a chi?</div>` + list.map(t => `<button data-to="${t.id}"><span class="avatar" style="background:${t.c}">${t.l}</span><span>${t.n}</span><small>${t.hp[0]}/${t.hp[1]}</small></button>`).join('');
+  am.style.left = Math.min(r.left, innerWidth - 230) + 'px'; am.style.bottom = (innerHeight - r.top + 6) + 'px'; am.hidden = false;
+  am.onclick = e => { const b = e.target.closest('[data-to]'); if (!b) return; const t = T(b.dataset.to), before = t.hp[0];
+    t.hp[0] = Math.max(0, t.hp[0] - v); x.applied = `${t.n}: −${v} PF`; am.hidden = true; render();
+    toast(`${t.n}: −${v} punti ferita${t.hp[0] === 0 ? ', a terra' : ''}`, true, '', () => { t.hp[0] = before; x.applied = null; render(); }); };
+}
+addEventListener('pointerdown', e => { if (!am.contains(e.target) && !e.target.closest('[data-apply]')) am.hidden = true; });
+
+// Barra delle azioni: le azioni del personaggio (o del mostro selezionato), senza aprire la scheda
+const ACTIONS = {
+  a: [['Attacchi', [['Arco lungo', 5, '1d8+3', 'perforanti'], ['Spada corta', 5, '1d6+3', 'perforanti']]], ['Incantesimi', [['Marchio del cacciatore', null, '1d6', 'di forza', 'Azione bonus']]], ['Prove', [['Percezione', 6], ['Furtività', 5], ['Sopravvivenza', 4]]]],
+  g1: [['Azioni', [['Scimitarra', 4, '1d6+2', 'taglienti'], ['Arco corto', 4, '1d6+2', 'perforanti']]], ['Azioni bonus', [['Fuga agile', null, null, null, 'Disimpegno o Nascondersi']]], ['Prove', [['Furtività', 6]]]],
+};
+ACTIONS.g2 = ACTIONS.g1;
+function actFor() { if (!isGM) return 'a'; if (sel.size === 1) { const id = [...sel][0]; return ACTIONS[id] ? id : null; } return fight.on && ACTIONS[fight.cur] && !sel.size ? fight.cur : null; }
+const sgn = v => (v < 0 ? '−' : '+') + Math.abs(v);
+function drawAct() {
+  const id = actFor(), bar = $('#actbar');
+  bar.hidden = !id || tool !== 'move' || sel.size > 1; $('#ctx').hidden = !bar.hidden;
+  if (bar.hidden) return;
+  const t = T(id), mineTurn = fight.on && fight.cur === id;
+  bar.innerHTML = `<div class="who"><span class="avatar" style="background:${t.c}">${t.l}</span><span><b>${t.n}</b><small>${mineTurn ? 'è il suo turno' : 'azioni'}</small></span></div>` +
+    ACTIONS[id].map(([g, xs], gi) => `<div class="grp"><span class="gl">${g}</span><div>${xs.map(([n, atk, dmg, type, note], i) =>
+      `<button class="act" data-act="${id}:${gi}:${i}" title="${note || ''}"><b>${n}</b><small>${atk != null ? (dmg ? `<i>${sgn(atk)}</i> ${dmg}` : `<i>${sgn(atk)}</i>`) : dmg ? dmg : note}</small></button>`).join('')}</div></div>`).join('');
+}
+$('#actbar').onclick = e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const [id, gi, i] = b.dataset.act.split(':'), [n, atk, dmg, type] = ACTIONS[id][gi][1][i], t = T(id), d = () => 1 + Math.floor(Math.random() * 20);
+  if (dmg && atk != null) {
+    const nat = d(), dm = dmg.match(/(\d+)d(\d+)(?:\+(\d+))?/), dice = Array.from({ length: +dm[1] * (nat === 20 ? 2 : 1) }, () => 1 + Math.floor(Math.random() * +dm[2])), bonus = +(dm[3] || 0);
+    log.push({ atk: 1, who: t.n, what: n, hit: { tot: nat + atk, nat, d: `${nat} + ${atk}` }, dmg: { tot: dice.reduce((a, b) => a + b, 0) + bonus, how: (nat === 20 ? 2 * dm[1] + 'd' + dm[2] : dm[1] + 'd' + dm[2]) + (bonus ? '+' + bonus : ''), d: dice.join(' + ') + (bonus ? ' + ' + bonus : ''), type } });
+  } else if (atk != null) { const nat = d(); log.push({ r: 1, who: t.n, what: n, how: '1d20 ' + sgn(atk).replace('−', '- ').replace('+', '+ '), d: `${nat} ${sgn(atk)}`, tot: nat + atk }); }
+  else if (dmg) { const v = 1 + Math.floor(Math.random() * 6); log.push({ r: 1, who: t.n, what: n, how: dmg, d: '' + v, tot: v }); }
+  else log.push({ sys: 1, t: `<b>${t.n}</b> usa ${n}.` });
+  if (tab !== 'chat') { unread++; tab = 'chat'; unread = 0; }
+  document.body.classList.remove('closed'); render();
+};
+
 function roll(expr, what) {
   let tot = 0; const ds = [];
   expr.replace(/\s/g, '').split('+').forEach(p => { const m = p.match(/^(\d*)d(\d+)$/); if (m) for (let i = 0; i < (+m[1] || 1); i++) { const v = 1 + Math.floor(Math.random() * +m[2]); ds.push(v); tot += v; } else if (p.match(/^-?\d+$/)) { tot += +p; ds.push(p); } else if (p.match(/^\d+d\d+-\d+$/)) { } });
@@ -386,7 +453,7 @@ const TOOLS = {
 let tool = 'move';
 function drawCtx() { $('#ctx').innerHTML = TOOLS[tool](); $('#ctx').dataset.note = 'Opzioni dello strumento attivo, in basso al centro: il nome dello strumento e le sue scelte (colore e spessore del disegno, nebbia a rettangolo o a pennello, scopri o copri tutto, forme del righello). Con più token selezionati diventa la barra della selezione.'; }
 $('#ctx').onclick = e => { if (e.target.closest('#sel-x')) { sel.clear(); render(); } const b = e.target.closest('.opt button'); if (b) { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); } };
-$('#rail').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b)); drawCtx(); };
+$('#rail').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b)); drawCtx(); drawAct(); };
 
 // ===== Menu, annulla, avvisi =====
 function toast(html, withUndo, cls, undo) {
@@ -404,21 +471,33 @@ addEventListener('keydown', e => {
   if (k === 'escape') { sel.clear(); pop.hidden = true; render(); }
 });
 
-function render() { drawTokens(); drawTabs(); drawPage(); drawRibbon(); drawCtx(); }
+function drawEmpty() {
+  const e = $('#empty'); e.hidden = !P.has('vuoto'); if (e.hidden) return;
+  map.style.visibility = 'hidden'; $('#ribbon').hidden = true;
+  e.innerHTML = isGM ? `<h2>La scena è vuota</h2><p>Trascina qui l'immagine della mappa, oppure scegline una dal computer. Puoi anche giocare su una griglia vuota.</p>
+    <div class="row2"><button class="tbtn primary">Scegli un'immagine</button><button class="tbtn">Griglia vuota</button></div>
+    <hr><p>Per far entrare i giocatori manda loro il link d'invito.</p><div class="row2"><code>LUPO-4821</code><button class="tbtn">Copia il link</button></div>`
+    : `<h2>Il master sta preparando la scena</h2><p>Intanto puoi completare la tua scheda: è nella linguetta Schede.</p>`;
+}
+function render() { drawTokens(); drawTabs(); drawPage(); drawRibbon(); drawCtx(); drawAct(); drawEmpty(); }
 applyView(); render();
+if (P.has('vuoto')) { tokens = []; fight.on = false; render(); }
+if (P.get('sel')) { sel.add(P.get('sel')); render(); }
 if (P.get('token')) showPop(T(P.get('token')));
+if (matchMedia('(max-width: 700px)').matches && !P.has('pannello')) { document.body.classList.add('closed'); render(); }
 if (!isGM && !P.has('fermo')) setTimeout(() => { fight.cur = 'a'; log.push({ sys: 1, t: 'Round 2. Turno di <b>Arianna</b>.' }); render(); toast('Tocca a te, Arianna', false, 'turn'); }, 2500);
 
 // ===== Barra e note del mockup =====
 const ruolo = isGM ? 'master' : 'giocatore', bar = document.createElement('div');
 bar.className = 'mock-bar';
-bar.innerHTML = `<a href="?ruolo=master" class="${isGM ? 'on' : ''}">Master</a><a href="?ruolo=giocatore" class="${isGM ? '' : 'on'}">Giocatore</a>
-  <a href="?ruolo=${ruolo}&pannello=sheets&scheda=a">Scheda</a><a href="?ruolo=${ruolo}&pannello=comp&voce=goblin">Compendio</a><a href="?ruolo=${ruolo}&token=${isGM ? 'g2' : 'a'}">Token</a>
-  <a href="combattimento.html">Mockup precedente</a><button id="tn">Note</button>`;
+bar.innerHTML = `<button id="mk" class="on">Mockup</button><span id="mkl" hidden style="display:contents"><a href="?ruolo=master" class="${isGM ? 'on' : ''}">Master</a><a href="?ruolo=giocatore" class="${isGM ? '' : 'on'}">Giocatore</a>
+  <a href="?ruolo=${ruolo}&pannello=sheets&scheda=a">Scheda</a><a href="?ruolo=${ruolo}&pannello=comp&voce=goblin">Compendio</a><a href="?ruolo=${ruolo}&token=${isGM ? 'g2' : 'a'}">Token</a><a href="?ruolo=${ruolo}&vuoto">Scena vuota</a>
+  <a href="combattimento.html">Mockup precedente</a><button id="tn">Note</button></span>`;
 document.body.append(bar);
 const notes = [...document.querySelectorAll('[data-note]')].filter(el => el.getClientRects().length);
 notes.forEach((el, i) => { const b = document.createElement('span'); b.className = 'note-badge'; b.textContent = i + 1; (el.tagName === 'ASIDE' || el.classList.contains('chip') ? el : el).style.position ||= ''; el.appendChild(b); });
 const nl = document.createElement('div'); nl.className = 'notes-list'; nl.innerHTML = '<b>Note di progettazione</b><ol>' + notes.map(el => `<li>${el.dataset.note}</li>`).join('') + '</ol>'; document.body.append(nl);
+$('#mk').onclick = () => { const l = $('#mkl'); l.hidden = !l.hidden; };
 $('#tn').onclick = () => document.body.classList.toggle('notes');
 if (P.has('note')) document.body.classList.add('notes');
 }

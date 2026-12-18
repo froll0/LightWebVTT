@@ -251,3 +251,75 @@ body.closed #close-panel { left: -28px; }
 
 .toast { position: fixed; left: calc((100% - var(--panel)) / 2); bottom: 70px; transform: translateX(-50%); z-index: 30; background: var(--inchiostro); border-radius: var(--r); padding: 8px 8px 8px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 16px #0008; }
 .toast.turn { background: var(--ottone); color: var(--ottone-ink); font-weight: 700; font-size: 17px; padding: 12px 22px; }
+
+/* ---------- Barra delle azioni ---------- */
+#actbar { left: calc((100% - var(--panel)) / 2); bottom: 14px; transform: translateX(-50%); padding: 6px; gap: 6px; align-items: stretch; max-width: calc(100% - var(--panel) - 140px); overflow-x: auto; transition: left .2s; }
+body.closed #actbar { left: 50%; max-width: calc(100% - 140px); }
+#actbar .who { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 4px; border-right: 1px solid var(--ardesia-3); flex: none; }
+#actbar .who b { display: block; font-size: 14px; line-height: 1.15; }
+#actbar .who small { color: var(--cenere); font-size: 12px; }
+#actbar .grp { display: flex; flex-direction: column; gap: 2px; flex: none; }
+#actbar .gl { font-size: 11px; color: var(--cenere); padding-left: 4px; }
+#actbar .grp > div { display: flex; gap: 3px; }
+.act { display: flex; flex-direction: column; align-items: flex-start; padding: 5px 10px; border-radius: 4px; background: var(--ardesia-2); text-align: left; min-width: 84px; }
+.act:hover { background: var(--ardesia-3); }
+.act b { font-size: 14px; white-space: nowrap; }
+.act small { font-size: 12px; color: var(--cenere); white-space: nowrap; }
+.act i { font-style: normal; color: var(--gesso); font-weight: 700; margin-right: 4px; }
+
+/* Carta d'attacco nella chat */
+.atk { background: var(--ardesia); border-radius: var(--r); overflow: hidden; }
+.atk-head { padding: 8px 12px 0; font-size: 14px; }
+.atk-head b { font-size: 15px; margin-right: 4px; }
+.atk-head small { display: block; color: var(--cenere); }
+.atk-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 12px 10px; }
+.atk-body > div { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; }
+.atk .lbl { grid-column: 1 / 3; font-size: 12px; color: var(--cenere); }
+.atk .big { font: 700 28px/1.1 var(--font); }
+.atk .how { font-size: 12px; color: var(--cenere); }
+.atk.crit .atk-body > div:first-child .big { color: var(--ottone); }
+.atk-foot { display: flex; gap: 6px; padding: 8px 12px; background: #2f3440; }
+.atk-foot .done { color: var(--muschio); font-size: 14px; padding: 6px 0; }
+.applymenu { position: fixed; z-index: 40; width: 220px; background: var(--inchiostro); border-radius: var(--r); padding: 6px; box-shadow: 0 6px 24px #000a; }
+.applymenu .am-h { font-size: 13px; color: var(--cenere); padding: 4px 8px 6px; }
+.applymenu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 4px; text-align: left; }
+.applymenu button:hover { background: var(--ardesia-2); }
+.applymenu button span:nth-child(2) { flex: 1; }
+.applymenu small { color: var(--cenere); }
+.applymenu .avatar { width: 24px; height: 24px; font-size: 10px; }
+
+/* Scena vuota */
+.empty { position: fixed; z-index: 9; left: calc((100% - var(--panel)) / 2); top: 50%; transform: translate(-50%, -50%); width: min(440px, 90vw); background: var(--ardesia); border-radius: 10px; padding: 26px 28px; border: 2px dashed var(--ardesia-3); }
+.empty h2 { margin: 0 0 6px; font-size: 22px; }
+.empty p { color: var(--cenere); margin: 0 0 14px; }
+.empty .row2 { display: flex; gap: 8px; align-items: center; }
+.empty .row2 .tbtn { height: 40px; }
+.empty hr { border: 0; height: 1px; background: var(--ardesia-3); margin: 20px 0 14px; }
+.empty code { font: 700 20px var(--font); letter-spacing: .5px; flex: 1; }
+
+/* ---------- Telefono: mappa a tutto schermo, linguette in basso ---------- */
+@media (max-width: 700px) {
+  :root { --panel: 0px !important; }
+  body { font-size: 15px; }
+  .stage { inset: 0 0 58px 0 !important; }
+  #panel { top: auto; height: calc(100% - 58px - 64px); width: 100%; transform: none !important; flex-direction: column-reverse; box-shadow: 0 -4px 16px #0007; }
+  body.closed #panel { height: 58px; }
+  body.closed #page { display: none; }
+  #tabs { padding: 0; height: 58px; background: var(--ardesia); flex: none; }
+  #tabs button { border-radius: 0; padding: 8px 0; }
+  #close-panel, #rail, #zoom, #ctx, .tip { display: none !important; }
+  #game { left: 8px; top: 8px; }
+  #game .name span { display: none; }
+  #people { right: 8px !important; top: 8px; }
+  #people .avatar, #people .vsep { display: none; }
+  #ribbon { left: 8px !important; right: 8px; top: 60px; transform: none; overflow-x: auto; padding: 4px 6px; gap: 8px; }
+  #ribbon .go { padding: 0 10px; }
+  #actbar { left: 8px !important; right: 8px; bottom: 66px; transform: none; max-width: none !important; }
+  #actbar .who { display: none; }
+  .toast { left: 50%; bottom: 150px; }
+  .empty { left: 50%; }
+  .pop { left: 8px !important; right: 8px; width: auto; top: auto !important; bottom: 66px; }
+  body:not(.closed) #ribbon, body:not(.closed) #actbar { display: none; }
+  #panel { height: calc(100% - 58px - 4px); }
+  .vitals { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+}

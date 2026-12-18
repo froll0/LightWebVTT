@@ -256,5 +256,9 @@ Mockup: `mockup/nuovo.html?ruolo=master` e `?ruolo=giocatore` (contiene anche le
 4. **Token più leggibili**: i punti ferita sono un anello attorno al token (verde, giallo, rosso), il nome compare per chi è di turno o selezionato, le condizioni sono due lettere in un cerchietto.
 5. **Vassoio dei dadi** con la forma di ogni dado, vantaggio e svantaggio, più dadi in un tiro; i tiri in chat mostrano chi, cosa, il dettaglio e il totale grande.
 6. **Schede su carta**: nome e punti ferita in grande, i valori principali in riga senza riquadri, i campi sembrano testo e si modificano con un click, PF con − e +.
+7. **Barra delle azioni** in basso: le azioni del proprio personaggio prese dalla scheda (attacchi, incantesimi, prove), a un click, senza aprire la scheda. Per il master mostra le azioni del mostro di turno o del token selezionato. Il modulo dichiara quali righe della scheda diventano azioni.
+8. **Attacco in una sola carta**: colpire e danni tirati insieme (il critico raddoppia i dadi dei danni). Il master preme «Applica danni» o «Metà», sceglie il token e i punti ferita scendono da soli, con «Annulla». Niente confronto automatico con la CA: decide il master, come al tavolo.
+9. **Telefono**: la mappa a tutto schermo, le linguette in basso, il nastro dei turni e la barra delle azioni sopra; una linguetta apre la sua pagina a tutto schermo, toccarla di nuovo torna alla mappa. Al giocatore bastano mappa, turni, azioni, chat e scheda.
+10. **Scena vuota**: invece di una griglia muta, il master vede cosa fare (scegliere un'immagine o una griglia vuota) e il codice d'invito da mandare; il giocatore legge che il master sta preparando la scena.
 
 **Da decidere**: se tenere la possibilità di spostare barre e finestre (oggi c'è, nella proposta no, tranne le schede staccate); la cifra 0 di Atkinson ha una barra che la distingue dalla O.
