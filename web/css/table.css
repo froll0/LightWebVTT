@@ -564,3 +564,4 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
   .hint, .empty-map { left: 50% !important; }
   .float.win { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; resize: none; }
 }
+.pop .cond .roll-link { color: inherit; }

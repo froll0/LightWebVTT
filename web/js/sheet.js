@@ -533,17 +533,23 @@ const SHEETS = (() => {
           const cell = k => String(r[k] ?? '').trim();
           const atk = g.atk && cell(g.atk) ? rollExpr(col(g.atk).roll || '{}', sh, def, get, cell(g.atk)) : '';
           const dmg = g.dmg && cell(g.dmg) ? rollExpr(col(g.dmg).roll || '{}', sh, def, get, cell(g.dmg)) : '';
-          return { name: cell(g.name) || '?', atk, dmg, atkShow: g.atk ? cell(g.atk) : '', dmgShow: dmg, type: g.type ? cell(g.type) : '', note: g.note ? cell(g.note) : '' };
+          return { name: cell(g.name) || '?', atk, dmg, atkShow: atk ? bonus(atk) : '', dmgShow: dmg, type: g.type ? cell(g.type) : '', note: g.note ? cell(g.note) : '' };
         }).filter(it => it.atk || it.dmg);
       } else {
         items = g.rolls.map(r => {
           const expr = rollExpr(r.roll, sh, def, get);
-          const m = expr.match(/^1d20([+-]\d+)?$/);
-          return { name: ml(r.label), roll: expr, show: m ? (m[1] || '+0').replace('-', '−') : expr };
+          return { name: ml(r.label), roll: expr, show: bonus(expr) };
         });
       }
       return { label: ml(g.label), items };
     }).filter(g => g.items.length);
+  }
+  // «1d20+3+2» → «+5»; un'altra espressione resta com'è
+  function bonus(expr) {
+    const m = expr.match(/^1d20((?:[+-]\d+)*)$/);
+    if (!m) return expr;
+    const n = (m[1].match(/[+-]\d+/g) || []).reduce((a, b) => a + +b, 0);
+    return fmt(n, true);
   }
   // bonus d'iniziativa della scheda (0 se il modulo non lo dice)
   function initBonus(id) {

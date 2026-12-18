@@ -636,7 +636,7 @@
       pop.innerHTML = `<div class="head">${avatar(tk.color, tk.name)}<b>${esc(tk.name)}</b><small>${own ? esc(own.name) : t('token.npc')}</small></div>` +
         (showHP ? `<div class="hprow">${edit ? `<input id="pop-hp" value="${tk.hp}" inputmode="numeric" title="${t('token.hpHelp')}">` : `<b>${tk.hp}</b>`}<span class="of">/ ${tk.hpMax}</span><span class="hpbar"><b style="width:${f * 100}%;background:${hpColor(f)}"></b></span></div>` +
           (edit ? `<div class="phint">${t('token.hpHelp')}</div>` : '') : '') +
-        `<div class="conds">${conds.map((c, i) => `<span class="cond" title="${esc(condLabel(c.name))}">${esc(condLabel(c.name))}${c.rounds ? ` <small>${t('cond.left', { n: c.rounds })}</small>` : ''}${edit ? `<button type="button" data-delcond="${i}" title="${t('cond.remove')}">×</button>` : ''}</span>`).join('')}` +
+        `<div class="conds">${conds.map((c, i) => `<span class="cond" title="${esc(condLabel(c.name))}">${condDef(c.name)?.entry ? `<span class="roll-link" data-comp="${esc(condDef(c.name).entry)}">${esc(condLabel(c.name))}</span>` : esc(condLabel(c.name))}${c.rounds ? ` <small>${t('cond.left', { n: c.rounds })}</small>` : ''}${edit ? `<button type="button" data-delcond="${i}" title="${t('cond.remove')}">×</button>` : ''}</span>`).join('')}` +
         (edit && conds.length < 12 ? `<button type="button" class="cond add" data-a="addcond">+ ${t('cond.add')}</button>` : '') + '</div>' +
         (picking ? `<div class="cond-pick">${condDefs().filter(d => !have.has(d.id)).map(d => `<button type="button" data-cond="${esc(d.id)}">${esc(SHEETS.ml(d.label))}</button>`).join('')}
 </div>
@@ -767,13 +767,12 @@
       acts = tk ? SHEETS.actions(tk.sheet) : [];
       actEl.hidden = !acts.length;
       if (!acts.length) { actEl.innerHTML = ''; return; }
-      const hp = tk.hpMax ? ` · ${t('token.hp')} ${tk.hp}/${tk.hpMax}` : '';
+      const sub = [SHEETS.name(tk.sheet) === tk.name ? '' : SHEETS.name(tk.sheet), tk.hpMax ? `${t('token.hp')} ${tk.hp}/${tk.hpMax}` : ''].filter(Boolean).join(' · ');
       actEl.dataset.tk = tk.id;
-      actEl.innerHTML = `<div class="who">${avatar(tk.color, tk.name)}<span><b>${esc(tk.name)}</b><small>${esc(SHEETS.name(tk.sheet) === tk.name ? '' : SHEETS.name(tk.sheet))}${hp}</small></span></div>` +
+      actEl.innerHTML = `<div class="who">${avatar(tk.color, tk.name)}<span><b>${esc(tk.name)}</b><small>${esc(sub)}</small></span></div>` +
         acts.map((g, gi) => `<div class="grp"><span class="gl">${esc(g.label)}</span><div>${g.items.map((it, i) => `<button type="button" class="act" data-g="${gi}" data-i="${i}" title="${esc(it.note || it.roll || [it.atk, it.dmg].filter(Boolean).join(' · '))}"><b>${esc(it.name)}</b><small>${it.roll !== undefined
-          ? `<i>${esc(it.show)}</i>` : `${it.atkShow ? `<i>${esc(signed(it.atkShow))}</i>` : ''}${esc(it.dmgShow || '')} ${esc(it.type || '')}`}</small></button>`).join('')}</div></div>`).join('');
+          ? `<i>${esc(it.show)}</i>` : `${it.atkShow ? `<i>${esc(it.atkShow)}</i>` : ''}${esc(it.dmgShow || '')} ${esc(it.type || '')}`}</small></button>`).join('')}</div></div>`).join('');
     }
-    const signed = s => /^[+-−]/.test(s) ? s : '+' + s;
     actEl.onclick = e => {
       const b = e.target.closest('.act');
       const tk = token(actEl.dataset.tk);
@@ -879,7 +878,7 @@
         </div>
         <p>${t('map.fogReset')}</p>
         <div class="acts">${img ? `<button type="button" data-noimg class="left">${t('map.removeImage')}</button>` : ''}<button data-cancel>${t('ui.cancel')}</button><button class="primary">${t('ui.save')}</button></div>`,
-      () => act('scene.map', { map: read() }).then(() => true, () => false),
+      () => act('scene.map', { map: read() }).then(() => { setTimeout(fit, 50); return true; }, () => false),
       () => { previewMap = null; render(); }, true);
       const f = d.form;
       function read() {
@@ -1157,14 +1156,14 @@
           ${p.gm ? '' : `<button class="ico-btn" data-a="kick" data-id="${esc(p.id)}" title="${t('player.kick')}">×</button>`}</div>`).join('');
       $('#scene-panel').innerHTML = `
         <h4>${t('scene.scenes')}</h4>${sceneItems}
-        <button class="add-row" data-a="newscene">+ ${t('scene.new')}</button>
+        <button class="add-row" data-a="newscene">${t('scene.new')}</button>
         <h4>${t('scene.map')}</h4>
         <div class="item"><span class="t">${m.image ? t('map.image') : t('map.noImage')}<br><small>${m.cols} × ${m.rows} · 1 ${t('ruler.cell')} = ${m.scale.toLocaleString(I18N.lang)} ${esc(m.unit)}</small></span></div>
         <div class="btnrow"><button class="tbtn" data-a="upload">${t('map.upload')}</button><button class="tbtn" data-a="grid">${t('map.grid')}</button></div>
         <h4>${t('scene.fog')}</h4>
         <div class="btnrow"><button class="tbtn ${S.fog.on ? 'primary' : ''}" data-a="fogtoggle">${t(S.fog.on ? 'fog.on' : 'fog.off')}</button><button class="tbtn" data-a="fogcover">${t('fog.coverAll')}</button><button class="tbtn" data-a="fogreveal">${t('fog.revealAll')}</button></div>
         <h4>${t('scene.tokens')}</h4>${tokenItems || `<div class="item"><small>${t('scene.noTokens')}</small></div>`}
-        <button class="add-row" data-a="addtok">+ ${t('scene.addToken')}</button>
+        <button class="add-row" data-a="addtok">${t('scene.addToken')}</button>
         <h4>${t('scene.players')}</h4>${playerItems}`;
     }
     $('#scene-panel').onclick = e => {

@@ -160,6 +160,9 @@ conservati, anche se nel frattempo hai aggiunto o tolto campi.
   "sheets": { "eroe": "sheets/eroe.json" },
   "compendium": [
     { "id": "mostri", "file": "compendium/mostri.json" }
+  ],
+  "conditions": [
+    { "id": "prono", "label": "cond.prono", "abbr": "cond.prono.abbr", "entry": "regole/prono" }
   ]
 }
 ```
@@ -178,9 +181,25 @@ conservati, anche se nel frattempo hai aggiunto o tolto campi.
 | `homepage` | | Dove trovare il modulo. |
 | `sheets` | sì | I tipi di scheda: nome del tipo → file. Da 1 a 20. Il nome del tipo segue le regole dei nomi dei campi. |
 | `compendium` | | Le raccolte del compendio, nell'ordine in cui compaiono: `id` (come i nomi dei campi) e `file`. Fino a 30. Vedi [Il compendio](#11-il-compendio). |
+| `conditions` | | Le condizioni del gioco, proposte nel riquadro dei token. Fino a 60. Vedi sotto. |
 
 Chiavi sconosciute sono un errore: così un errore di battitura non passa
 inosservato.
+
+### Le condizioni
+
+Dalla versione 0.5 di LightWebVTT, nel riquadro di un token il pulsante
+**+ Condizione** propone le condizioni del modulo (si può sempre scriverne
+una a mano). Ogni condizione ha:
+
+| Chiave | Obbligatoria | Significato |
+|---|:-:|---|
+| `id` | sì | Come i nomi dei campi. È il valore salvato sul token: non cambiarlo. |
+| `label` | sì | Il nome, come chiave dei testi (vedi [Le lingue](#9-le-lingue)). |
+| `abbr` | | La sigla di due lettere disegnata sul token, come chiave dei testi. Se manca, le prime due lettere del nome. |
+| `entry` | | La voce del compendio con la regola, nella forma `raccolta/voce`: un click sul nome della condizione la apre. |
+
+Un modulo che usa `conditions` richiede `"lvtt": ">=0.5.0"`.
 
 ## 4. Le schede
 
@@ -193,6 +212,7 @@ veicolo…):
 | `title` | Il campo che dà il nome alla scheda (di solito il nome del personaggio). |
 | `players` | `true` se i giocatori possono crearne. Altrimenti solo il master. |
 | `token` | Il collegamento con i token sulla mappa: vedi [Schede e token](#10-schede-e-token). |
+| `actions` | Gli attacchi e i tiri della barra delle azioni: vedi [La barra delle azioni](#la-barra-delle-azioni). |
 | `fields` | I campi: vedi [I campi](#5-i-campi). |
 | `header` | I blocchi sempre visibili in cima alla scheda. |
 | `tabs` | Le sezioni della scheda, ognuna con i suoi blocchi. |
@@ -411,7 +431,7 @@ LightWebVTT oggi ha l'interfaccia in italiano e in inglese.
 ## 10. Schede e token
 
 ```json
-"token": { "name": "name", "hp": "hp", "hpMax": "hpMax" }
+"token": { "name": "name", "hp": "hp", "hpMax": "hpMax", "init": "init" }
 ```
 
 Quando una scheda è collegata a un token (dalla finestra del token, o con
@@ -421,9 +441,40 @@ Quando una scheda è collegata a un token (dalla finestra del token, o con
 - i punti ferita del token con i campi `hp` e `hpMax`, nei due sensi: un
   danno scritto sul token cambia la scheda, e viceversa.
 
-I campi `hp` e `hpMax` devono essere di tipo `number`. Tutte e tre le
-chiavi sono facoltative. Se un tipo di scheda non ha `token`, le sue
-schede non si collegano.
+I campi `hp` e `hpMax` devono essere di tipo `number`. `init` è il campo
+(anche calcolato) con il **bonus d'iniziativa**: quando un giocatore tira
+l'iniziativa del suo token nella linguetta Combattimento, al d20 si
+aggiunge questo valore. Tutte le chiavi sono facoltative. Se un tipo di
+scheda non ha `token`, le sue schede non si collegano.
+
+### La barra delle azioni
+
+Quando un token collegato a una scheda è selezionato, o è il suo turno,
+in basso compare la barra delle azioni. `actions` dice che cosa mostrare:
+una lista di gruppi, ognuno con un'etichetta. Un gruppo è di due tipi.
+
+**Gli attacchi da una lista** (per esempio le armi): una riga della lista
+diventa un pulsante, e il click tira insieme il colpo e i danni.
+
+```json
+{ "label": "act.attacks", "list": "weapons", "name": "name", "atk": "atk", "dmg": "dmg", "type": "type", "note": "notes" }
+```
+
+`list` è il campo lista; `name`, `atk`, `dmg`, `type` e `note` sono i
+`key` delle sue colonne. `atk` e `dmg` devono essere colonne con un
+`roll` (vedi [I tiri di dado](#7-i-tiri-di-dado)): la barra usa lo stesso
+tiro del dado accanto alla cella. Le righe senza colpo né danni non
+compaiono. Con un 20 naturale il server raddoppia i dadi dei danni.
+
+**Tiri fissi** (prove, tiri salvezza):
+
+```json
+{ "label": "act.saves", "rolls": [ { "label": "abil.str", "roll": "1d20+@strSave" } ] }
+```
+
+Ogni tiro ha un'etichetta (chiave dei testi) e un'espressione con le
+regole dei tiri di dado. Da 1 a 40 tiri per gruppo, al massimo 20 gruppi.
+Un modulo che usa `actions` o `token.init` richiede `"lvtt": ">=0.5.0"`.
 
 ## 11. Il compendio
 

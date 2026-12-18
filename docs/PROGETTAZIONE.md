@@ -1,6 +1,6 @@
 # LightWebVTT — Documento di progettazione
 
-> Stato: **versione 0.1 sviluppata**. Mockup approvati (cartella `mockup/`), decisioni prese (sezione 7).
+> Stato: **versione 0.5 sviluppata**. Mockup approvati (cartella `mockup/`), decisioni prese (sezione 7).
 > Questo documento descrive come è fatto LightWebVTT, per chi vuole capirlo o contribuire.
 
 ## 1. Principi
@@ -67,7 +67,9 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 
 **Esplicitamente escluso** (per restare leggeri): illuminazione dinamica/linea di vista, audio/video, codice nei moduli, account utente.
 
-**Possibili aggiunte future**: iniziativa/turni, note condivise, esportazione/importazione partita.
+**Dalla 0.5**: combattimento e iniziativa, condizioni sui token, selezione multipla, annulla e ripeti, barra delle azioni e carta d'attacco, righello condiviso, esportazione e importazione di una partita (sezioni 9 e 10).
+
+**Possibili aggiunte future**: note condivise, griglia esagonale.
 
 ## 4. Architettura
 
@@ -92,6 +94,8 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | `main.go` | Avvio, opzioni, spegnimento ordinato. |
 | `server.go` | Indirizzi HTTP, autenticazione, upload delle immagini, flusso di eventi. |
 | `game.go` | Modello dei dati, azioni con i controlli dei permessi, vista filtrata per ogni giocatore. |
+| `fight.go` | Combattimento: ordine di iniziativa, turni e round, durata delle condizioni, attacchi. |
+| `transfer.go` | Esportare una partita in `.zip` e importarla in una partita nuova. |
 | `store.go` | Partite in memoria, salvataggio su disco, invio degli aggiornamenti ai client. |
 | `dice.go` | Interprete e lancio dei dadi. |
 | `module.go` | Caricamento e controllo dei moduli: manifesto, schede, formule, tiri, valori. |
@@ -100,10 +104,12 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | `compendium.go` | Compendio dei moduli: caricamento e controllo delle raccolte, indice, ricerca. |
 | `modules/srd52/` | Il modulo SRD 5.2, incluso nell'eseguibile (il compendio in `compendium/*.json.gz`). |
 | `tools/srd52-extract.py` | Genera il compendio SRD 5.2 dal PDF ufficiale (Python 3 e PyMuPDF; serve solo a chi lo rigenera). |
-| `web/` | Interfaccia: `index.html` (Home), `table.html` (Tavolo), `admin.html` (Moduli del server), `css/app.css`, `js/`. |
+| `web/` | Interfaccia: `index.html` (Home), `table.html` (Tavolo), `admin.html` (Moduli del server), `css/app.css` (Home e pagine semplici), `css/table.css` (Tavolo), `js/`. |
 | `web/js/i18n.js` | Tutti i testi in italiano e inglese. |
-| `web/js/sheet.js` | Finestre delle schede: disegno dei blocchi, formule, tiri. |
-| `web/js/comp.js` | Finestra del compendio: ricerca, testo delle voci, tiri, mostri sulla mappa, voci nelle schede. |
+| `web/js/ui.js` | Barre spostabili, pannello a linguette, menu, finestre di dialogo, avvisi. |
+| `web/js/table.js` | Il Tavolo: mappa, token, strumenti, combattimento, chat e dadi, annulla e ripeti. |
+| `web/js/sheet.js` | Schede (nel pannello o staccate): disegno dei blocchi, formule, tiri. |
+| `web/js/comp.js` | Pagina del compendio: ricerca, testo delle voci, tiri, mostri sulla mappa, voci nelle schede. |
 | `web/js/admin.js` | Pagina Moduli del server. |
 | `lvtt_test.go`, `module_test.go`, `admin_test.go`, `test/e2e*.js` | Test del server e test nel browser. |
 
@@ -122,7 +128,7 @@ I tiri sono calcolati **dal server**, così nessuno può falsarli.
 | | |
 |---|---|
 | Eseguibile del server | ~7 MB, nessuna dipendenza (di cui ~330 KB il compendio SRD 5.2, compresso) |
-| Codice scaricato dal browser | ~40 KB compressi (131 KB non compressi), nessuna libreria |
+| Codice scaricato dal browser | ~66 KB compressi (232 KB non compressi) per il Tavolo, nessuna libreria |
 | Schede del modulo SRD 5.2 | ~6 KB compressi, solo nelle partite che lo usano |
 | Compendio | solo quello che si cerca o si apre: una ricerca pesa poche centinaia di byte, una voce 1-2 KB |
 | Memoria del server | circa 20 MB (con il compendio SRD 5.2) più le partite aperte |
@@ -210,11 +216,11 @@ I moduli si leggono con `GET /api/modules` (elenco) e `GET /api/modules/{id}` (s
    - ~~v0.2 motore dei moduli e schede, modulo SRD 5.2 con le schede di personaggio e mostro;~~
    - ~~v0.3 compendio e contenuti dell'SRD 5.2 (classi escluse, in inglese);~~
    - ~~v0.4 moduli del server (pagina `/admin`, installazione da `.zip` e dallo store), store gratuito, classi e traduzione italiana dell'SRD 5.2.~~
-9. **v0.5 Il tavolo**: le funzioni base del gioco al tavolo, vedi la sezione 9 (in progettazione, mockup `mockup/combattimento.html`).
+9. ~~**v0.5 Il tavolo**: le funzioni base del gioco al tavolo e il nuovo aspetto, vedi le sezioni 9 e 10.~~
 
 **Idee per dopo**: note e documenti condivisi, griglia esagonale, anteprima di una scena per il master prima di mostrarla, nebbia a pennello.
 
-## 9. v0.5 · Il tavolo (proposta, da confermare sul mockup)
+## 9. v0.5 · Il tavolo
 
 Mockup: `mockup/combattimento.html?ruolo=master` e `?ruolo=giocatore`; l'importazione è in `mockup/home.html`. Le note numerate del mockup (pulsante **Note**) descrivono ogni parte.
 
@@ -227,7 +233,7 @@ Mockup: `mockup/combattimento.html?ruolo=master` e `?ruolo=giocatore`; l'importa
 
 Restano escluse, come deciso all'inizio: linea di vista, audio e video, account.
 
-## 10. v0.5 · Nuovo aspetto e usabilità (proposta, da confermare sul mockup)
+## 10. v0.5 · Nuovo aspetto e usabilità
 
 Mockup: `mockup/nuovo.html?ruolo=master` e `?ruolo=giocatore` (contiene anche le funzioni della sezione 9). La barra del mockup apre direttamente scheda, compendio e riquadro del token; **Note** mostra le note numerate.
 
