@@ -19,9 +19,14 @@ const SHOTS = process.env.SHOTS;
     return p;
   };
   const shot = (p, name) => SHOTS && p.screenshot({ path: `${SHOTS}/${name}.png` });
+  // la mappa si ridisegna a ogni aggiornamento: se il token è appena stato sostituito, riprova
   const center = async (p, name) => {
-    const r = await p.locator(`.token:has(title:text-is("${name}"))`).boundingBox();
-    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    for (let i = 0; i < 20; i++) {
+      const r = await p.locator(`.token:has(title:text-is("${name}"))`).boundingBox().catch(() => null);
+      if (r) return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      await p.waitForTimeout(100);
+    }
+    throw new Error('FALLITO: token non trovato: ' + name);
   };
   // ---- il master crea la partita (SRD 5.2) e una griglia ----
   const gm = await mk();

@@ -6,7 +6,7 @@ programmare: un modulo è una cartella di file JSON, senza codice.
 
 Per il progetto generale dei moduli (store, compendio, pagina di
 amministrazione) vedi [MODULI.md](MODULI.md). Questa pagina è il
-riferimento di quello che funziona oggi, nella versione 0.4.
+riferimento di quello che funziona oggi, nella versione 0.5.
 
 **Indice**
 

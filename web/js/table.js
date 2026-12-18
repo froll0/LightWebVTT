@@ -290,28 +290,32 @@
       $('#undo').disabled = !undos.length;
       $('#redo').disabled = !redos.length;
     }
-    async function undo() {
+    // annulla e ripeti vanno in fila: «ripeti» subito dopo «annulla» aspetta che l'annullamento sia finito
+    let queue = Promise.resolve();
+    const serial = f => (queue = queue.then(f, f));
+    const undo = () => serial(async () => {
       const e = undos.pop();
       if (!e) return UI.toast(t('undo.nothing'));
       undoButtons();
       try { await e.undo(); redos.push(e); } catch (err) { /* già segnalato */ }
       undoButtons();
-    }
-    async function redo() {
+    });
+    const redo = () => serial(async () => {
       const e = redos.pop();
       if (!e) return;
       undoButtons();
       try { await e.redo(); undos.push(e); } catch (err) { /* già segnalato */ }
       undoButtons();
-    }
+    });
     // «Annulla» nell'avviso: annulla proprio quella voce
-    function undoNow(e) {
+    const undoNow = e => serial(async () => {
       const i = undos.indexOf(e);
       if (i < 0) return;
       undos.splice(i, 1);
-      e.undo().then(() => { redos.push(e); undoButtons(); }, none);
       undoButtons();
-    }
+      try { await e.undo(); redos.push(e); } catch (err) { /* già segnalato */ }
+      undoButtons();
+    });
     $('#undo').onclick = undo;
     $('#redo').onclick = redo;
     // un token com'è adesso, per poterlo rimettere

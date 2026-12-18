@@ -387,7 +387,7 @@ func sanitizeGame(g *Game) error {
 	for _, m := range g.Chat {
 		seen(m.ID)
 	}
-	if top > 1<<40 {
+	if top > 1<<30 {
 		return ErrBadInput
 	}
 	g.NextID = top + 1

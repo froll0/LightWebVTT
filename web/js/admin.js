@@ -58,6 +58,7 @@
 
   // ---------------- Store ----------------
   let store = null, storeErr = '', wanted = new URLSearchParams(location.search).get('installa') || '';
+  let scrolled = false; // il modulo chiesto da ?installa= resta evidenziato; ci si scorre una volta sola
   const storeSite = () => store?.url ? store.url.replace(/[^/]*$/, '') : '';
   function renderStore() {
     const box = $('#store'), note = $('#store-note');
@@ -84,7 +85,7 @@
     }).join('') || `<p class="note">${t(store.modules.length ? 'adm.storeNone' : 'adm.storeEmpty')}</p>`;
     note.innerHTML = storeSite() ? t('adm.storeSite', { url: esc(storeSite()) }) : '';
     const w = box.querySelector('.want');
-    if (w) { w.scrollIntoView({ block: 'center' }); wanted = ''; }
+    if (w && !scrolled) { w.scrollIntoView({ block: 'center' }); scrolled = true; }
   }
   async function loadStore(fresh) {
     $('#store-err').hidden = true;

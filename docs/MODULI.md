@@ -1,13 +1,13 @@
 # Moduli: progettazione
 
-> Stato: **approvata, in sviluppo**. La versione 0.2 contiene il motore dei
+> Stato: **approvata e sviluppata**. La versione 0.2 contiene il motore dei
 > moduli, le schede e il modulo SRD 5.2 con le schede di personaggio e
-> mostro; la 0.3 aggiunge il compendio, con tutto l'SRD 5.2 tranne le
-> classi. Nella 0.4, in sviluppo, ci sono già la pagina dei moduli del
-> server (installazione da `.zip`, aggiornamento, rimozione) e la scheda
-> Store che legge l'indice, e il repository dello store
-> ([LightWebVTT-modules](https://github.com/froll0/LightWebVTT-modules))
-> con il sito e la pubblicazione. Il riferimento di quello che funziona oggi, per chi crea un
+> mostro; la 0.3 aggiunge il compendio; la 0.4 la pagina dei moduli del
+> server (installazione da `.zip` e dallo store, aggiornamento, rimozione),
+> lo store ([LightWebVTT-modules](https://github.com/froll0/LightWebVTT-modules)),
+> le classi e la traduzione italiana dell'SRD 5.2; la 0.5 le condizioni, la
+> barra delle azioni e il bonus d'iniziativa dichiarati dal modulo.
+> Il riferimento di quello che funziona oggi, per chi crea un
 > modulo, è [SVILUPPARE-MODULI.md](SVILUPPARE-MODULI.md): dove questa
 > pagina e quella differiscono, vale quella.
 >
@@ -271,7 +271,7 @@ una cartella temporanea, ricaricato dal disco e solo allora sostituisce il
 precedente: un'installazione fallita non cambia nulla. Le partite aperte
 con quel modulo si ricollegano subito e i loro client si ricaricano.
 
-Fatto nella 0.4 (`admin.go`, `web/admin.html`): tutto tranne lo store.
+Fatto nella 0.4 (`admin.go`, `web/admin.html`).
 
 ## 6. Lo store gratuito
 
@@ -400,7 +400,7 @@ Il modulo di riferimento, ed esempio per chi scrive moduli.
   passaggio di livello, aggiunge solo quelli nuovi. Su una sottoclasse fa
   lo stesso con i suoi privilegi. Il formato resta generico, utile a ogni
   modulo: vedi SVILUPPARE-MODULI.md.
-- **Italiano** (0.4, in corso, a parti): ogni voce ha nome, riassunto e
+- **Italiano** (0.4, fatto): ogni voce ha nome, riassunto e
   testo in inglese e in italiano (il formato `{ "en": …, "it": … }` che il
   compendio già legge). Il compendio segue la lingua dell'interfaccia; una
   voce non ancora tradotta resta in inglese con il segno «in inglese». La
@@ -459,7 +459,9 @@ previsto:
 2. ~~**v0.3**~~ (fatto) Compendio: indice e ricerca lato server, finestra
    Compendio, mostri sulla mappa, voci aggiunte alle schede. Modulo SRD 5.2
    incluso, in inglese, senza le classi.
-3. **v0.4** ~~"Moduli del server", installazione da zip, store gratuito
-   (repository, sito, pubblicazione), guida per sviluppare moduli~~
-   (fatto). Classi nel compendio e "aggiungi alla scheda" per le classi;
-   traduzione italiana dell'SRD 5.2.1, a parti (in corso).
+3. ~~**v0.4**~~ (fatto) "Moduli del server", installazione da zip, store
+   gratuito (repository, sito, pubblicazione), guida per sviluppare moduli.
+   Classi nel compendio e "aggiungi alla scheda" per le classi; traduzione
+   italiana dell'SRD 5.2.1.
+4. ~~**v0.5**~~ (fatto) Condizioni, barra delle azioni e bonus d'iniziativa
+   dichiarati dal modulo (vedi SVILUPPARE-MODULI.md).

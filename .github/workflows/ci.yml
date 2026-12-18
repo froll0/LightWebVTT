@@ -15,6 +15,7 @@ jobs:
           test -z "$(gofmt -l .)"
           go vet ./...
           go test ./...
+          GOOS=linux GOARCH=arm GOARM=7 go build -o /dev/null .
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -27,4 +28,5 @@ jobs:
           node test/e2e.js
           node test/e2e-sheets.js
           node test/e2e-comp.js
+          node test/e2e-fight.js
           node test/e2e-admin.js
