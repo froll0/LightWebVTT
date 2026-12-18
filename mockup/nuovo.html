@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LightWebVTT — Nuovo aspetto (mockup)</title>
-<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="nuovo.css">
 <style>
 /* note del mockup (non fanno parte dell'app) */
@@ -54,22 +53,22 @@ body.notes .notes-list { display: block; }
     <g id="ruler-other">
       <line x1="325" y1="275" x2="475" y2="275" stroke="#5b9bd5" stroke-width="3" stroke-dasharray="8 6"/>
       <circle cx="475" cy="275" r="5" fill="#5b9bd5"/>
-      <rect x="410" y="236" width="98" height="26" rx="5" fill="#20242c"/>
-      <text x="459" y="254" fill="#cfe2f5" font-size="14" text-anchor="middle" font-family="Atkinson, sans-serif">Bruno · 4,5 m</text>
+      <rect x="406" y="236" width="106" height="26" rx="8" fill="#1f2431"/>
+      <text x="459" y="254" fill="#cfe2f5" font-size="14" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600">Bruno · 4,5 m</text>
     </g>
     <g id="tokens"></g>
-    <rect id="selrect" fill="#dda94722" stroke="#dda947" stroke-dasharray="6 4" visibility="hidden"/>
+    <rect id="selrect" fill="#f4b54422" stroke="#f4b544" stroke-dasharray="6 4" visibility="hidden"/>
     <g id="fog"><rect x="1100" y="200" width="400" height="350"/><rect x="600" y="600" width="500" height="400"/></g>
   </svg>
 </main>
 
 <!-- PARTITA -->
-<div class="chip" id="game" data-note="La partita in alto a sinistra: un click sul nome apre il menu (invito, esporta, nebbia, nome e colore, esci); la scena attiva è scritta sotto. Le barre non si spostano più: sono sempre negli stessi punti, così non si perdono e non coprono la mappa.">
+<div class="chip" id="game" data-note="La partita in alto a sinistra: un click sul nome apre il menu (invito, esporta, nebbia, nome e colore, esci); la scena attiva è scritta sotto. Ogni barra ha un posto predefinito ma si può spostare: la maniglia compare al passaggio del mouse, il posto resta salvato, doppio click sulla maniglia la rimette a posto e il menu ha «Rimetti a posto le barre».">
   <button class="name" id="btn-menu"><b>La Cripta di Ossidiana</b><span>Ingresso della cripta</span></button>
 </div>
 
 <!-- STRUMENTI -->
-<nav class="chip" id="rail" aria-label="Strumenti" data-note="Strumenti: icone più grandi (40 px, comode anche su tablet). Il nome e il tasto compaiono al passaggio del mouse; lo strumento attivo è bianco. Le opzioni dello strumento compaiono in basso al centro.">
+<nav class="chip" id="rail" aria-label="Strumenti" data-note="Strumenti: icone più grandi (40 px, comode anche su tablet). Il nome e il tasto compaiono al passaggio del mouse; lo strumento attivo è color lanterna. Le opzioni dello strumento compaiono in basso al centro.">
   <button class="ibtn on" data-tool="move"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l6 16 2-7 7-2z"/></svg><span class="tip">Seleziona e muovi<kbd>V</kbd></span></button>
   <button class="ibtn" data-tool="ruler"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tip">Misura<kbd>M</kbd></span></button>
   <button class="ibtn" data-tool="draw"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="tip">Disegna<kbd>D</kbd></span></button>
@@ -104,13 +103,15 @@ body.notes .notes-list { display: block; }
 </div>
 
 <!-- PANNELLO -->
-<aside id="panel" data-note="Un solo pannello a destra al posto delle finestre che si sovrapponevano: Chat, Combattimento, Schede, Compendio e, per il master, Scena. Uno alla volta, sempre nello stesso posto; la linguetta sul bordo lo chiude e la mappa si allarga. Un pallino o un numero sulle linguette avvisano di novità.">
+<aside id="panel" data-note="Un solo pannello a destra al posto delle finestre che si sovrapponevano: Chat, Combattimento, Schede, Compendio e, per il master, Scena. Uno alla volta; la linguetta sul bordo lo chiude e la mappa si allarga. Il pulsante in cima alle linguette lo stacca: diventa una finestra da spostare e ridimensionare. Un pallino o un numero sulle linguette avvisano di novità.">
+  <span class="grip" title="Trascina per spostare la finestra"></span>
   <button id="close-panel" aria-label="Chiudi il pannello"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <div id="tabs" role="tablist"></div>
   <section class="page" id="page"></section>
 </aside>
 
 <div class="pop" id="pop" hidden></div>
+<button id="reopen" aria-label="Apri il pannello"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <div id="toasts"></div>
 
 <script>
@@ -137,7 +138,7 @@ let sel = new Set();
 const T = id => tokens.find(t => t.id === id);
 const vis = t => isGM || !t.hidden;
 const mine = t => isGM || t.owner === me;
-const hpCol = t => { const f = t.hp[0] / t.hp[1]; return f > .5 ? '#5fa463' : f > .25 ? '#dda947' : '#d0594b'; };
+const hpCol = t => { const f = t.hp[0] / t.hp[1]; return f > .5 ? '#5cb867' : f > .25 ? '#f4b544' : '#e2604f'; };
 
 // ===== Mappa e token =====
 const map = $('#map'), stage = $('#stage'), tg = $('#tokens');
@@ -147,20 +148,22 @@ const zoom = d => { view.z = Math.min(2, Math.max(.3, +(view.z + d).toFixed(1)))
 $('#zin').onclick = () => zoom(.1); $('#zout').onclick = () => zoom(-.1);
 $('#zfit').onclick = () => { const w = stage.clientWidth, h = stage.clientHeight; view.z = Math.min(w / 1500, h / 1000); view.x = (w - 1500 * view.z) / 2; view.y = (h - 1000 * view.z) / 2; applyView(); };
 stage.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? -.1 : .1); }, { passive: false });
-$('#fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#1c2029');
+$('#fog').setAttribute('fill', isGM ? 'url(#hatch)' : '#141822');
 
 function drawTokens() {
   tg.innerHTML = tokens.filter(vis).map(t => {
     const s = (t.big || 1) * C, r = s / 2 - 3, len = 2 * Math.PI * r, f = t.hp[0] / t.hp[1];
     const now = fight.on && fight.cur === t.id, on = sel.has(t.id), showHp = isGM || t.pc;
-    const badges = t.conds.slice(0, 3).map((c, i) => `<g transform="translate(${s - 4 - i * 19},2)"><circle r="9.5" fill="#20242c" stroke="#ece8df" stroke-width="1.2"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ece8df" font-family="Atkinson,sans-serif">${c[0]}${c[1]}</text><title>${c}</title></g>`).join('');
+    const badges = t.conds.slice(0, 3).map((c, i) => `<g transform="translate(${s - 4 - i * 19},2)"><circle r="10" fill="#1f2431" stroke="#141822" stroke-width="2"/><text y="3.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f1ece1" font-family="system-ui,sans-serif">${c[0]}${c[1]}</text><title>${c}</title></g>`).join('');
     return `<g data-id="${t.id}" transform="translate(${t.x * C},${t.y * C})" style="cursor:${mine(t) ? 'grab' : 'pointer'}" ${t.hidden ? 'opacity=".5"' : ''}>
-      ${now ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 4}" fill="none" stroke="#dda947" stroke-width="3.5"/>` : ''}
-      ${on ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 8}" fill="none" stroke="#ece8df" stroke-width="1.6" stroke-dasharray="4 4"/>` : ''}
-      <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="${t.c}" filter="url(#sh)"/>
+      ${now ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + 3}" fill="none" stroke="#f4b544" stroke-width="4"/><circle cx="${s/2}" cy="${s/2}" r="${s/2 + 9}" fill="none" stroke="#f4b544" stroke-width="2" opacity=".55"/>` : ''}
+      ${on ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2 + (now ? 13 : 6)}" fill="none" stroke="#f1ece1" stroke-width="2" stroke-dasharray="5 4"/>` : ''}
+      <circle cx="${s/2}" cy="${s/2}" r="${r + 2}" fill="#141822"/>
+      <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="${t.c}"/>
+      <circle cx="${s/2}" cy="${s/2}" r="${r - 7}" fill="none" stroke="#0000002e" stroke-width="2"/>
       ${showHp ? `<circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#0007" stroke-width="4"/>
       <circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${hpCol(t)}" stroke-width="4" stroke-dasharray="${len * f} ${len}" transform="rotate(-90 ${s/2} ${s/2})"/>` : ''}
-      <text x="${s/2}" y="${s/2 + 5}" text-anchor="middle" font-family="Atkinson,sans-serif" font-weight="700" font-size="${t.l.length > 1 ? 13 : 16}" fill="#15171c">${t.l}</text>
+      <text x="${s/2}" y="${s/2 + 5}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="${t.l.length > 1 ? 13 : 16}" fill="#141822">${t.l}</text>
       ${now || on ? `<text class="tok-name" x="${s/2}" y="${s + 16}" text-anchor="middle">${t.n}</text>` : ''}
       ${badges}<title>${t.n}</title></g>`;
   }).join('');
@@ -176,10 +179,12 @@ const TABS = [
 ];
 let tab = P.get('pannello') || 'chat', sheetOpen = P.get('scheda') || null, entryOpen = P.get('voce') || null, unread = 2;
 function drawTabs() {
-  $('#tabs').innerHTML = TABS.map(([k, l, d]) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-tab="${k}"><svg class="i" viewBox="0 0 24 24">${d}</svg>${l}${k === 'chat' && unread && tab !== 'chat' ? `<span class="num">${unread}</span>` : ''}${k === 'fight' && fight.on ? '<span class="dot"></span>' : ''}</button>`).join('');
+  $('#tabs').innerHTML = TABS.map(([k, l, d]) => `<button role="tab" class="${k === tab ? 'on' : ''}" data-tab="${k}"><svg class="i" viewBox="0 0 24 24">${d}</svg>${l}${k === 'chat' && unread && tab !== 'chat' ? `<span class="num">${unread}</span>` : ''}${k === 'fight' && fight.on ? '<span class="dot"></span>' : ''}</button>`).join('') +
+    `<button class="dock" id="dock" title="${document.body.classList.contains('floating') ? 'Riattacca il pannello a destra' : 'Stacca il pannello: diventa una finestra da spostare'}"><svg class="i" viewBox="0 0 24 24">${document.body.classList.contains('floating') ? '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>' : '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M9 3h12v12"/>'}</svg></button>`;
 }
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (b.dataset.tab === tab && !document.body.classList.contains('closed')) { document.body.classList.add('closed'); return drawRibbon(); } tab = b.dataset.tab; if (tab === 'chat') unread = 0; document.body.classList.remove('closed'); render(); };
-$('#close-panel').onclick = () => { document.body.classList.toggle('closed'); $('#close-panel svg').style.transform = document.body.classList.contains('closed') ? 'scaleX(-1)' : ''; };
+$('#tabs').onclick = e => { if (e.target.closest('#dock')) { document.body.classList.toggle('floating'); document.body.classList.remove('closed'); grips(); return render(); } const b = e.target.closest('[data-tab]'); if (!b) return; if (b.dataset.tab === tab && !document.body.classList.contains('closed')) { document.body.classList.add('closed'); return drawRibbon(); } tab = b.dataset.tab; if (tab === 'chat') unread = 0; document.body.classList.remove('closed'); render(); };
+$('#close-panel').onclick = () => { document.body.classList.add('closed'); render(); };
+$('#reopen').onclick = () => { document.body.classList.remove('closed'); render(); };
 
 const DICE = [
   ['d4', '<path d="M14 3L26 24H2z"/><path d="M14 3v21"/>'],
@@ -194,25 +199,42 @@ let log = [
   { m: 'Master', t: 'Davanti a voi la porta della cripta è socchiusa. Dall\'interno arriva un odore di cera e di muffa.' },
   { r: 1, who: 'Arianna', what: 'Percezione', how: '1d20 + 4', d: '13 + 4', tot: 17 },
   { m: 'Bruno', t: 'Entro per primo, scudo alzato.' },
+  { r: 1, who: 'Bruno', what: 'Atletica', how: '1d20 + 5', d: '20 + 5', tot: 25 },
   { r: 1, who: 'Master', what: 'Iniziativa dei goblin', how: '1d20 + 2', d: '15 + 2', tot: 17, secret: 1 },
   { sys: 1, t: 'Round 2. Turno di <b>Goblin 1</b>.' },
-  { atk: 1, who: 'Ciro', what: 'Dardo di fuoco', hit: { tot: 19, d: '16 + 5' }, dmg: { tot: 9, d: '9', how: '1d10', type: 'da fuoco' } },
+  { atk: 1, who: 'Ciro', what: 'Dardo di fuoco', hit: { tot: 21, nat: 16, d: '16 + 5' }, dmg: { tot: 9, d: '9', how: '1d10', type: 'da fuoco' } },
 ];
+log.forEach(x => x.seen = 2);
+// Ogni risultato sta nella sagoma del suo dado: lanterna per il 20 naturale, brace per l'1
+const SHAPE = {
+  d4: ['M25 3L49 50H1z', 'M25 3v47'],
+  d6: ['M4 5h42a2 2 0 012 2v40a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2z', ''],
+  d8: ['M25 1l24 26-24 26L1 27z', ''],
+  d10: ['M25 1l24 21-24 31L1 22z', 'M1 22l24 9 24-9'],
+  d12: ['M25 2l23 17-9 32H11L2 19z', ''],
+  d20: ['M25 1l23 13v26L25 53 2 40V14z', 'M25 1v8M2 14l7 23M48 14l-7 23M2 40l7-3M48 40l-7-3M25 53v-6'],
+};
+function badge(v, how, nat) {
+  const k = ((how || '').match(/d(4|6|8|10|12|20)\b/) || [, '20'])[1], [f, l] = SHAPE['d' + k];
+  const st = k === '20' && nat === 20 ? 'crit' : k === '20' && nat === 1 ? 'fumble' : '';
+  return `<span class="die-badge d${k} ${st}"><svg viewBox="0 0 50 54"><path class="f" d="${f}"/>${l ? `<path class="l" d="${l}"/>` : ''}</svg><b>${v}</b></span>`;
+}
+const natOf = x => /^1d20/.test(x.how || '') ? parseInt(x.d) : null;
 function atkCard(x) {
   const id = log.indexOf(x);
   return `<div class="atk ${x.hit.nat === 20 ? 'crit' : ''}" data-note="Un attacco è una sola carta: colpire e danni insieme, con il dettaglio dei dadi. Il master preme «Applica» e sceglie a chi: i punti ferita scendono da soli (Metà per un tiro salvezza riuscito), con l'avviso per annullare. Niente conti a mano.">
     <div class="atk-head"><b>${esc(x.who)}</b> <span>${esc(x.what)}</span>${x.target ? `<small>contro ${esc(x.target)}</small>` : ''}</div>
-    <div class="atk-body"><div><span class="lbl">Colpire</span><span class="big">${x.hit.tot}</span><span class="how">${x.hit.nat === 20 ? 'critico, ' : ''}${x.hit.d}</span></div>
-    <div><span class="lbl">Danni ${esc(x.dmg.type)}</span><span class="big">${x.dmg.tot}</span><span class="how">${x.dmg.how}: ${x.dmg.d}</span></div></div>
+    <div class="atk-body"><div>${badge(x.hit.tot, '1d20', x.hit.nat)}<span><span class="lbl">Colpire</span><span class="how">${x.hit.nat === 20 ? 'critico, ' : x.hit.nat === 1 ? 'mancato, ' : ''}${x.hit.d}</span></span></div>
+    <div>${badge(x.dmg.tot, x.dmg.how)}<span><span class="lbl">Danni ${esc(x.dmg.type)}</span><span class="how">${x.dmg.how}: ${x.dmg.d}</span></span></div></div>
     ${isGM ? `<div class="atk-foot">${x.applied ? `<span class="done">${x.applied}</span>` : `<button class="tbtn" data-apply="${id}">Applica danni</button><button class="tbtn ghost" data-apply="${id}" data-half="1">Metà</button>`}</div>` : ''}</div>`;
 }
 let adv = 'norm';
 function chatPage() {
-  return `<div class="scroll" id="logbox"><div class="log">${log.filter(x => isGM || !x.secret || x.who === me).map(x =>
+  return `<div class="scroll" id="logbox"><div class="log">${log.filter(x => isGM || !x.secret || x.who === me).map(x => (x.seen ? '' : (x.seen = 1, '<div class="new">')) + (
     x.sys ? `<div class="m sys">${x.t}</div>` :
     x.atk ? atkCard(x) :
-    x.r ? `<div class="roll ${x.tot >= 20 ? 'crit' : ''} ${x.secret ? 'secret' : ''}"><div class="what"><b>${esc(x.who)}</b>${esc(x.what)}${x.secret ? ', segreto' : ''}</div><div class="how">${esc(x.how)}: ${x.d}</div><div class="tot">${x.tot}</div></div>` :
-    `<div class="m"><span class="who">${esc(x.m)}</span>${esc(x.t)}</div>`).join('')}</div></div>
+    x.r ? `<div class="roll ${natOf(x) === 20 ? 'crit' : natOf(x) === 1 ? 'fumble' : ''} ${x.secret ? 'secret' : ''}"><div class="what"><b>${esc(x.who)}</b>${esc(x.what)}${x.secret ? ', segreto' : ''}<div class="how">${esc(x.how)}: ${x.d}</div></div>${badge(x.tot, x.how, natOf(x))}</div>` :
+    `<div class="m"><span class="who">${esc(x.m)}</span>${esc(x.t)}</div>`) + (x.seen === 1 ? (x.seen = 2, '</div>') : '')).join('')}</div></div>
     <div class="tray" data-note="Il vassoio dei dadi: le icone hanno la forma del dado. Click aggiunge un dado al tiro (il numerino giallo dice quanti), Invio o un secondo click su «Tira» lancia. Vantaggio e svantaggio valgono per il d20. Si può sempre scrivere /r 2d6+3 nella chat.">
       <div class="dice">${DICE.map(([n, d]) => `<button class="die" data-die="${n}" title="Aggiungi un ${n}"><svg viewBox="0 0 28 28">${d}</svg>${n}<span class="n" hidden></span></button>`).join('')}</div>
       <div class="tray-row"><div class="seg" id="adv"><button data-a="dis" class="${adv === 'dis' ? 'on' : ''}">Svantaggio</button><button data-a="norm" class="${adv === 'norm' ? 'on' : ''}">Normale</button><button data-a="adv" class="${adv === 'adv' ? 'on' : ''}">Vantaggio</button></div><button class="tbtn primary" id="throw" hidden>Tira</button></div>
@@ -308,7 +330,7 @@ $('#page').addEventListener('click', e => {
   if (q('#adv [data-a]')) { adv = q('[data-a]').dataset.a; return drawPage(); }
   if (q('.rollv')) { const r = q('.rollv'); return roll(r.dataset.r || r.textContent.replace('−', '-'), r.dataset.w || 'Tiro'); }
   const die = q('[data-die]');
-  if (die) { const n = die.querySelector('.n'); n.hidden = false; n.textContent = (+n.textContent || 0) + 1; $('#throw').hidden = false; }
+  if (die) { die.classList.remove('spin'); void die.offsetWidth; die.classList.add('spin'); const n = die.querySelector('.n'); n.hidden = false; n.textContent = (+n.textContent || 0) + 1; $('#throw').hidden = false; }
   if (q('[data-apply]')) return applyMenu(q('[data-apply]'));
   if (q('#throw')) {
     const parts = [...document.querySelectorAll('.die .n:not([hidden])')].map(n => n.textContent + n.parentNode.dataset.die);
@@ -374,8 +396,7 @@ function drawRibbon() {
   r.innerHTML = `<div class="round">Round<b>${fight.round}</b></div><ol>${ids.map((id, i) => { const t = T(id), h = false;
     return `<li class="${id === fight.cur ? 'now' : ''} ${i < ci ? 'past' : ''} ${h ? 'hid' : ''}" data-go="${id}" title="${h ? 'Avversario nascosto' : t.n}"><span class="avatar" style="background:${t.c}">${h ? '?' : t.l}</span>${h ? '&nbsp;' : t.ini}</li>`; }).join('')}</ol>` +
     (isGM ? '<button class="go" id="r-next">Avanti</button>' : cur.owner === me ? '<button class="go" id="r-next">Fine turno</button>' : '');
-  const pw = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel'));
-  r.style.left = document.body.classList.contains('closed') ? '50%' : `calc((100% - ${pw}px) / 2)`;
+  grips();
 }
 $('#ribbon').onclick = e => { if (e.target.closest('#r-next')) return step(); const g = e.target.closest('[data-go]'); if (g && vis(T(g.dataset.go))) center(T(g.dataset.go)); };
 function step() {
@@ -451,7 +472,7 @@ const TOOLS = {
   token: () => `<b>Aggiungi token</b><small>Click sulla mappa, oppure trascina un mostro dal compendio</small>`,
 };
 let tool = 'move';
-function drawCtx() { $('#ctx').innerHTML = TOOLS[tool](); $('#ctx').dataset.note = 'Opzioni dello strumento attivo, in basso al centro: il nome dello strumento e le sue scelte (colore e spessore del disegno, nebbia a rettangolo o a pennello, scopri o copri tutto, forme del righello). Con più token selezionati diventa la barra della selezione.'; }
+function drawCtx() { $('#ctx').innerHTML = TOOLS[tool](); grips(); $('#ctx').dataset.note = 'Opzioni dello strumento attivo, in basso al centro: il nome dello strumento e le sue scelte (colore e spessore del disegno, nebbia a rettangolo o a pennello, scopri o copri tutto, forme del righello). Con più token selezionati diventa la barra della selezione.'; }
 $('#ctx').onclick = e => { if (e.target.closest('#sel-x')) { sel.clear(); render(); } const b = e.target.closest('.opt button'); if (b) { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); } };
 $('#rail').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x === b)); drawCtx(); drawAct(); };
 
@@ -462,7 +483,7 @@ function toast(html, withUndo, cls, undo) {
   if (withUndo) d.querySelector('button').onclick = () => { undo && undo(); d.remove(); };
   $('#toasts').replaceChildren(d); setTimeout(() => d.remove(), 5000);
 }
-$('#btn-menu').onclick = () => toast(isGM ? 'Menu: copia invito, esporta partita, nome e colore, esci' : 'Menu: nome e colore, esci');
+$('#btn-menu').onclick = () => { toast((isGM ? 'Menu: copia invito, esporta partita, nome e colore, esci' : 'Menu: nome e colore, esci') + '<button class="tbtn" id="reset-pos" style="margin-left:12px">Rimetti a posto le barre</button>'); $('#reset-pos').onclick = resetPos; };
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   const k = e.key.toLowerCase(), t = { v: 'move', m: 'ruler', d: 'draw', p: 'ping', f: 'fog', t: 'token' }[k];
@@ -479,7 +500,31 @@ function drawEmpty() {
     <hr><p>Per far entrare i giocatori manda loro il link d'invito.</p><div class="row2"><code>LUPO-4821</code><button class="tbtn">Copia il link</button></div>`
     : `<h2>Il master sta preparando la scena</h2><p>Intanto puoi completare la tua scheda: è nella linguetta Schede.</p>`;
 }
-function render() { drawTokens(); drawTabs(); drawPage(); drawRibbon(); drawCtx(); drawAct(); drawEmpty(); }
+function render() { drawTokens(); drawTabs(); drawPage(); drawRibbon(); drawCtx(); drawAct(); drawEmpty(); grips(); }
+
+// ===== Barre e finestre spostabili =====
+// Ogni barra ha una maniglia (compare al passaggio del mouse): si trascina dove si vuole e il posto
+// resta salvato nel browser. Doppio click sulla maniglia: torna al suo posto. Dal menu: rimetti tutto a posto.
+const MOV = ['game', 'rail', 'people', 'zoom', 'ribbon', 'ctx', 'actbar', 'panel'];
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('lwv-pos')) || {}; } catch (e) {}
+const phone = () => matchMedia('(max-width: 700px)').matches;
+function place(el) {
+  const p = saved[el.id], off = !p || phone() || (el.id === 'panel' && !document.body.classList.contains('floating'));
+  ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => el.style[k] = '');
+  if (!off) Object.assign(el.style, { left: p[0] + 'px', top: p[1] + 'px', right: 'auto', bottom: 'auto', transform: 'none' });
+}
+function grips() {
+  MOV.forEach(id => { const el = $('#' + id); if (!el.querySelector(':scope > .grip')) { const g = document.createElement('span'); g.className = 'grip'; g.title = 'Trascina per spostare; doppio click per rimetterla a posto'; el.prepend(g); } place(el); });
+}
+addEventListener('pointerdown', e => {
+  const g = e.target.closest('.grip'); if (!g) return; e.preventDefault();
+  const el = g.parentNode, r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+  const mv = ev => { saved[el.id] = [Math.round(Math.max(0, Math.min(innerWidth - 60, ev.clientX - dx))), Math.round(Math.max(0, Math.min(innerHeight - 40, ev.clientY - dy)))]; place(el); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); localStorage.setItem('lwv-pos', JSON.stringify(saved)); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up);
+});
+addEventListener('dblclick', e => { const g = e.target.closest('.grip'); if (!g) return; delete saved[g.parentNode.id]; localStorage.setItem('lwv-pos', JSON.stringify(saved)); place(g.parentNode); });
+function resetPos() { saved = {}; localStorage.removeItem('lwv-pos'); document.body.classList.remove('floating'); render(); toast('Barre e pannello di nuovo al loro posto'); }
 applyView(); render();
 if (P.has('vuoto')) { tokens = []; fight.on = false; render(); }
 if (P.get('sel')) { sel.add(P.get('sel')); render(); }
