@@ -65,6 +65,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/games/{code}/events", s.events)
 	mux.HandleFunc("POST /api/games/{code}/act", s.act)
 	mux.HandleFunc("POST /api/games/{code}/upload", s.upload)
+	mux.HandleFunc("GET /api/games/{code}/export", s.export)
+	mux.HandleFunc("POST /api/import", s.importGame)
 	return securityHeaders(mux)
 }
 

@@ -8,8 +8,8 @@
     "it": "Quinta edizione 2024 (System Reference Document 5.2.1): schede del personaggio e del mostro, compendio con mostri, incantesimi, oggetti ed equipaggiamento, talenti, specie, background e regole.",
     "en": "Fifth edition 2024 (System Reference Document 5.2.1): character and monster sheets, compendium of monsters, spells, items and equipment, feats, species, backgrounds and rules."
   },
-  "version": "0.4.0",
-  "lvtt": ">=0.3.0",
+  "version": "0.5.0",
+  "lvtt": ">=0.5.0",
   "authors": [
     "LightWebVTT"
   ],
@@ -56,6 +56,104 @@
     {
       "id": "rules",
       "file": "compendium/rules.json.gz"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "blinded",
+      "label": "cond.blinded",
+      "abbr": "cond.blinded.abbr",
+      "entry": "rules/blinded"
+    },
+    {
+      "id": "charmed",
+      "label": "cond.charmed",
+      "abbr": "cond.charmed.abbr",
+      "entry": "rules/charmed"
+    },
+    {
+      "id": "deafened",
+      "label": "cond.deafened",
+      "abbr": "cond.deafened.abbr",
+      "entry": "rules/deafened"
+    },
+    {
+      "id": "exhaustion",
+      "label": "cond.exhaustion",
+      "abbr": "cond.exhaustion.abbr",
+      "entry": "rules/exhaustion"
+    },
+    {
+      "id": "frightened",
+      "label": "cond.frightened",
+      "abbr": "cond.frightened.abbr",
+      "entry": "rules/frightened"
+    },
+    {
+      "id": "grappled",
+      "label": "cond.grappled",
+      "abbr": "cond.grappled.abbr",
+      "entry": "rules/grappled"
+    },
+    {
+      "id": "incapacitated",
+      "label": "cond.incapacitated",
+      "abbr": "cond.incapacitated.abbr",
+      "entry": "rules/incapacitated"
+    },
+    {
+      "id": "invisible",
+      "label": "cond.invisible",
+      "abbr": "cond.invisible.abbr",
+      "entry": "rules/invisible"
+    },
+    {
+      "id": "paralyzed",
+      "label": "cond.paralyzed",
+      "abbr": "cond.paralyzed.abbr",
+      "entry": "rules/paralyzed"
+    },
+    {
+      "id": "petrified",
+      "label": "cond.petrified",
+      "abbr": "cond.petrified.abbr",
+      "entry": "rules/petrified"
+    },
+    {
+      "id": "poisoned",
+      "label": "cond.poisoned",
+      "abbr": "cond.poisoned.abbr",
+      "entry": "rules/poisoned"
+    },
+    {
+      "id": "prone",
+      "label": "cond.prone",
+      "abbr": "cond.prone.abbr",
+      "entry": "rules/prone"
+    },
+    {
+      "id": "restrained",
+      "label": "cond.restrained",
+      "abbr": "cond.restrained.abbr",
+      "entry": "rules/restrained"
+    },
+    {
+      "id": "stunned",
+      "label": "cond.stunned",
+      "abbr": "cond.stunned.abbr",
+      "entry": "rules/stunned"
+    },
+    {
+      "id": "unconscious",
+      "label": "cond.unconscious",
+      "abbr": "cond.unconscious.abbr",
+      "entry": "rules/unconscious"
+    },
+    {
+      "id": "concentration",
+      "label": "cond.concentration",
+      "abbr": "cond.concentration.abbr",
+      "entry": "rules/concentration"
     }
   ]
 }

@@ -120,6 +120,41 @@ func (st *Store) Create(name, password, gmName, scene string, mod *Module) (*Roo
 	return nil, nil, errors.New("no free code")
 }
 
+// Import aggiunge una partita arrivata da un file, con un codice nuovo e la
+// nuova password del master. I giocatori ricevono chiavi nuove: rientrano con il loro nome.
+func (st *Store) Import(g *Game, password, gmName string) (*Room, *Player, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	for range 100 {
+		code := newCode()
+		if st.rooms[code] != nil {
+			continue
+		}
+		if _, err := os.Stat(st.gamePath(code)); err == nil {
+			continue
+		}
+		g.Code = code
+		g.PassSalt = randomHex(16)
+		g.PassHash = hashPassword(password, g.PassSalt)
+		g.Created, g.Updated = now(), now()
+		for _, p := range g.Players {
+			p.Secret = randomHex(24)
+		}
+		gm := g.GM()
+		if n := cleanName(gmName); n != "" {
+			gm.Name = n
+		}
+		g.SetModule(st.modules)
+		r := &Room{game: g, clients: map[*Client]bool{}}
+		if err := st.write(g); err != nil {
+			return nil, nil, err
+		}
+		st.rooms[code] = r
+		return r, gm, nil
+	}
+	return nil, nil, errors.New("no free code")
+}
+
 // newCode genera un codice tipo "BAKO-4821": facile da dettare a voce.
 func newCode() string {
 	const cons, vows = "BCDFGHKLMNPRSTVZ", "AEIOU"
@@ -249,7 +284,7 @@ func (r *Room) Do(p *Player, a *Action) (Result, error) {
 	if err != nil {
 		return res, err
 	}
-	if res.State || res.Chat != nil || res.Sheet != nil || res.SheetGone != "" {
+	if res.State || res.Chat != nil || len(res.More) > 0 || res.Sheet != nil || res.SheetGone != "" {
 		r.dirty = true
 	}
 	if res.State {
@@ -264,10 +299,22 @@ func (r *Room) Do(p *Player, a *Action) (Result, error) {
 			c.send(msg)
 		}
 	}
-	if m := res.Chat; m != nil {
+	msgs := res.More
+	if res.Chat != nil {
+		msgs = append([]*Message{res.Chat}, msgs...)
+	}
+	for _, m := range msgs {
 		msg := sse("chat", m)
 		for c := range r.clients {
 			if pl := r.game.Player(c.player); pl != nil && m.CanSee(pl) {
+				c.send(msg)
+			}
+		}
+	}
+	if res.Ruler != nil {
+		msg := sse("ruler", res.Ruler)
+		for c := range r.clients {
+			if c.player != res.Ruler.ID {
 				c.send(msg)
 			}
 		}

@@ -35,6 +35,7 @@ type Module struct {
 	Homepage    string            `json:"homepage"`
 	Sheets      map[string]string `json:"sheets"` // tipo di scheda → file
 	Compendium  []CompRef         `json:"compendium"`
+	Conditions  []CondDef         `json:"conditions"` // condizioni da mettere sui token
 
 	Builtin bool                 `json:"builtin"`
 	defs    map[string]*SheetDef // tipi di scheda
@@ -43,12 +44,39 @@ type Module struct {
 	etag    string
 }
 
+// CondDef è una condizione proposta dal modulo. Label e Abbr sono chiavi dei testi del modulo.
+type CondDef struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+	Abbr  string `json:"abbr"`  // sigla sul token (chiave dei testi); vuota = le prime due lettere del nome
+	Entry string `json:"entry"` // voce del compendio, «raccolta/voce»
+}
+
+// ActionGroup dice quali righe della scheda diventano azioni nella barra delle azioni:
+// le righe di una lista (attacchi: colonne con colpire e danni) o tiri fissi (prove).
+type ActionGroup struct {
+	Label string      `json:"label"`
+	List  string      `json:"list"` // campo lista
+	Name  string      `json:"name"` // colonne della lista
+	Atk   string      `json:"atk"`
+	Dmg   string      `json:"dmg"`
+	Type  string      `json:"type"`
+	Note  string      `json:"note"`
+	Rolls []RollEntry `json:"rolls"` // tiri fissi
+}
+
+type RollEntry struct {
+	Label string `json:"label"`
+	Roll  string `json:"roll"`
+}
+
 // SheetDef è un tipo di scheda (es. "character", "monster").
 type SheetDef struct {
 	Label   string               `json:"label"`
 	Title   string               `json:"title"`   // campo che dà il nome alla scheda
 	Players bool                 `json:"players"` // i giocatori possono crearne
 	Token   TokenLink            `json:"token"`
+	Actions []ActionGroup        `json:"actions"`
 	Fields  map[string]*FieldDef `json:"fields"`
 	Header  json.RawMessage      `json:"header"`
 	Tabs    json.RawMessage      `json:"tabs"`
@@ -59,6 +87,7 @@ type TokenLink struct {
 	Name  string `json:"name"`
 	HP    string `json:"hp"`
 	HPMax string `json:"hpMax"`
+	Init  string `json:"init"` // campo (anche calcolato) con il bonus d'iniziativa
 }
 
 type FieldDef struct {
@@ -213,6 +242,14 @@ func LoadModule(fsys fs.FS, isBuiltin bool) (*Module, error) {
 	if len(m.Sheets) == 0 || len(m.Sheets) > 20 {
 		return nil, errors.New("module.json: sheets deve avere da 1 a 20 tipi di scheda")
 	}
+	if len(m.Conditions) > 60 {
+		return nil, errors.New("module.json: al massimo 60 condizioni")
+	}
+	for _, c := range m.Conditions {
+		if !fieldIDRe.MatchString(c.ID) || c.Label == "" {
+			return nil, fmt.Errorf("module.json: condizione %q: servono id (lettere e cifre) e label", c.ID)
+		}
+	}
 	m.defs = map[string]*SheetDef{}
 	raw := map[string]json.RawMessage{}
 	for kind, file := range m.Sheets {
@@ -256,7 +293,7 @@ func LoadModule(fsys fs.FS, isBuiltin bool) (*Module, error) {
 	p, err := json.Marshal(map[string]any{
 		"id": m.ID, "name": m.Name, "version": m.Version, "license": m.License,
 		"attribution": m.Attribution, "languages": m.Languages, "sheets": raw, "lang": lang,
-		"compendium": comp,
+		"compendium": comp, "conditions": m.Conditions,
 	})
 	if err != nil {
 		return nil, err
@@ -373,7 +410,7 @@ func (d *SheetDef) check() error {
 	if err := checkCycles(d.Fields); err != nil {
 		return err
 	}
-	for _, ref := range []string{d.Title, d.Token.Name, d.Token.HP, d.Token.HPMax} {
+	for _, ref := range []string{d.Title, d.Token.Name, d.Token.HP, d.Token.HPMax, d.Token.Init} {
 		if ref != "" && d.Fields[ref] == nil {
 			return fmt.Errorf("il campo %q indicato in title o token non esiste", ref)
 		}
@@ -381,6 +418,31 @@ func (d *SheetDef) check() error {
 	for _, ref := range []string{d.Token.HP, d.Token.HPMax} {
 		if ref != "" && d.Fields[ref].Type != "number" {
 			return fmt.Errorf("token: il campo %q deve essere di tipo number", ref)
+		}
+	}
+	if len(d.Actions) > 20 {
+		return errors.New("actions: al massimo 20 gruppi")
+	}
+	for _, g := range d.Actions {
+		if g.Label == "" {
+			return errors.New("actions: ogni gruppo ha bisogno di label")
+		}
+		if g.List != "" {
+			f := d.Fields[g.List]
+			if f == nil || f.Type != "list" {
+				return fmt.Errorf("actions: %q non è un campo lista", g.List)
+			}
+			cols := map[string]bool{}
+			for _, c := range f.Columns {
+				cols[c.Key] = true
+			}
+			for _, k := range []string{g.Name, g.Atk, g.Dmg, g.Type, g.Note} {
+				if k != "" && !cols[k] {
+					return fmt.Errorf("actions: la lista %q non ha la colonna %q", g.List, k)
+				}
+			}
+		} else if len(g.Rolls) == 0 || len(g.Rolls) > 40 {
+			return errors.New("actions: un gruppo ha list oppure da 1 a 40 rolls")
 		}
 	}
 	var layout []any

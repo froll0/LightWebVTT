@@ -304,10 +304,18 @@ func pickLang(data map[string]json.RawMessage, lang string) map[string]json.RawM
 			out[k] = lv
 			continue
 		}
-		for _, lv := range m {
+		// lingua mancante: l'inglese, altrimenti la prima in ordine alfabetico (sempre la stessa)
+		if lv, ok := m["en"]; ok {
 			out[k] = lv
-			break
+			continue
 		}
+		first := ""
+		for l := range m {
+			if first == "" || l < first {
+				first = l
+			}
+		}
+		out[k] = m[first]
 	}
 	return out
 }

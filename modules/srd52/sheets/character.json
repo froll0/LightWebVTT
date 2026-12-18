@@ -5,7 +5,8 @@
  "token": {
   "name": "name",
   "hp": "hp",
-  "hpMax": "hpMax"
+  "hpMax": "hpMax",
+  "init": "init"
  },
  "fields": {
   "name": {
@@ -1407,6 +1408,75 @@
      "items": [
       "notes"
      ]
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": "act.attacks",
+   "list": "weapons",
+   "name": "name",
+   "atk": "atk",
+   "dmg": "dmg",
+   "type": "type",
+   "note": "notes"
+  },
+  {
+   "label": "act.checks",
+   "rolls": [
+    {
+     "label": "skill.perception",
+     "roll": "1d20+@perception"
+    },
+    {
+     "label": "skill.stealth",
+     "roll": "1d20+@stealth"
+    },
+    {
+     "label": "skill.insight",
+     "roll": "1d20+@insight"
+    },
+    {
+     "label": "skill.investigation",
+     "roll": "1d20+@investigation"
+    },
+    {
+     "label": "skill.athletics",
+     "roll": "1d20+@athletics"
+    },
+    {
+     "label": "skill.acrobatics",
+     "roll": "1d20+@acrobatics"
+    }
+   ]
+  },
+  {
+   "label": "act.saves",
+   "rolls": [
+    {
+     "label": "abil.str",
+     "roll": "1d20+@strSave"
+    },
+    {
+     "label": "abil.dex",
+     "roll": "1d20+@dexSave"
+    },
+    {
+     "label": "abil.con",
+     "roll": "1d20+@conSave"
+    },
+    {
+     "label": "abil.int",
+     "roll": "1d20+@intSave"
+    },
+    {
+     "label": "abil.wis",
+     "roll": "1d20+@wisSave"
+    },
+    {
+     "label": "abil.cha",
+     "roll": "1d20+@chaSave"
     }
    ]
   }

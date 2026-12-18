@@ -5,7 +5,8 @@
  "token": {
   "name": "name",
   "hp": "hp",
-  "hpMax": "hpMax"
+  "hpMax": "hpMax",
+  "init": "init"
  },
  "fields": {
   "name": {
@@ -492,6 +493,45 @@
      "items": [
       "gmNotes"
      ]
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": "act.attacks",
+   "list": "attacks",
+   "name": "name",
+   "atk": "atk",
+   "dmg": "dmg",
+   "note": "notes"
+  },
+  {
+   "label": "act.saves",
+   "rolls": [
+    {
+     "label": "abil.str",
+     "roll": "1d20+@strSave"
+    },
+    {
+     "label": "abil.dex",
+     "roll": "1d20+@dexSave"
+    },
+    {
+     "label": "abil.con",
+     "roll": "1d20+@conSave"
+    },
+    {
+     "label": "abil.int",
+     "roll": "1d20+@intSave"
+    },
+    {
+     "label": "abil.wis",
+     "roll": "1d20+@wisSave"
+    },
+    {
+     "label": "abil.cha",
+     "roll": "1d20+@chaSave"
     }
    ]
   }

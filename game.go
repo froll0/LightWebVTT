@@ -61,6 +61,21 @@ type Scene struct {
 	Tokens   []*Token   `json:"tokens"`
 	Fog      Fog        `json:"fog"`
 	Drawings []*Drawing `json:"drawings"`
+	Fight    Fight      `json:"fight"`
+}
+
+// Fight è il combattimento della scena: chi partecipa lo dice il token (InFight),
+// l'ordine viene dall'iniziativa dei token.
+type Fight struct {
+	On    bool   `json:"on"`
+	Round int    `json:"round"`
+	Turn  string `json:"turn"` // id del token di turno
+}
+
+// Cond è una condizione su un token: l'id di una condizione del modulo o un'etichetta libera.
+type Cond struct {
+	Name   string `json:"name"`
+	Rounds int    `json:"rounds,omitempty"` // round che restano; 0 = finché non la si toglie
 }
 
 // MapInfo descrive l'immagine di sfondo e la griglia. Tutte le coordinate
@@ -91,6 +106,9 @@ type Token struct {
 	Owner  string `json:"owner,omitempty"` // id del giocatore che può muoverlo
 	Hidden bool   `json:"hidden"`
 	Sheet  string `json:"sheet,omitempty"` // scheda collegata
+	Conds  []Cond `json:"conds,omitempty"`
+	Fight  bool   `json:"fight,omitempty"` // partecipa al combattimento
+	Init   *int   `json:"init,omitempty"`  // iniziativa; nil = non ancora tirata
 }
 
 // Fog è la nebbia di guerra: una stringa di '0'/'1' lunga Cols*Rows ('1' = coperto).
@@ -115,7 +133,19 @@ type Message struct {
 	Color    string `json:"color"`
 	Text     string `json:"text,omitempty"`
 	Roll     *Roll  `json:"roll,omitempty"`
+	Dmg      *Roll  `json:"dmg,omitempty"` // attacco: i danni, tirati insieme al colpire
+	DmgType  string `json:"dmgType,omitempty"`
+	Crit     bool   `json:"crit,omitempty"`   // 20 naturale: i dadi dei danni sono raddoppiati
+	Event    *Event `json:"event,omitempty"`  // messaggio del tavolo (turni, condizioni finite)
 	Secret   bool   `json:"secret,omitempty"` // visibile solo al master e all'autore
+}
+
+// Event è un messaggio del tavolo, scritto nella lingua di chi legge dal client.
+type Event struct {
+	Kind  string `json:"kind"`            // turn, start, end, cond
+	Round int    `json:"round,omitempty"` // turn, start
+	Name  string `json:"name,omitempty"`  // token di turno (vuoto se nascosto: «turno del master»), o token della condizione
+	Cond  string `json:"cond,omitempty"`  // cond: la condizione finita
 }
 
 // ---------- Limiti ----------
@@ -133,6 +163,8 @@ const (
 	maxSheets      = 300
 	maxSheetsOwned = 10
 	maxSheetBytes  = 64 << 10
+	maxConds       = 12
+	maxCondLen     = 30
 	defaultCols    = 30
 	defaultRows    = 20
 	defaultCell    = 70
@@ -334,15 +366,33 @@ type Action struct {
 	C      string                     `json:"c"`     // raccolta del compendio
 	Entry  string                     `json:"entry"` // voce del compendio
 	Lang   string                     `json:"lang"`  // lingua di chi agisce: per i testi del compendio
+	IDs    []string                   `json:"ids"`
+	Conds  []Cond                     `json:"conds"`
+	Init   *int                       `json:"init"`
+	Bonus  int                        `json:"bonus"`
+	Atk    string                     `json:"atk"`
+	Dmg    string                     `json:"dmg"`
+	Secret bool                       `json:"secret"`
+	Cells  *string                    `json:"cells"`
 }
 
 // Result dice al server cosa inviare ai client dopo un'azione.
 type Result struct {
-	State     bool     // lo stato è cambiato: rinviarlo a tutti
-	Chat      *Message // nuovo messaggio in chat
-	Ping      *Ping    // segnale effimero
-	Sheet     *Sheet   // scheda cambiata: va a chi la può vedere
-	SheetGone string   // scheda eliminata
+	State     bool       // lo stato è cambiato: rinviarlo a tutti
+	Chat      *Message   // nuovo messaggio in chat
+	More      []*Message // altri messaggi (tiri d'iniziativa, turni, condizioni finite)
+	Ping      *Ping      // segnale effimero
+	Ruler     *Ruler     // misura in corso, vista da tutti
+	Sheet     *Sheet     // scheda cambiata: va a chi la può vedere
+	SheetGone string     // scheda eliminata
+}
+
+// Ruler è la misura che un giocatore sta facendo: due punti in caselle. Senza punti, la misura è finita.
+type Ruler struct {
+	ID     string       `json:"id"`
+	Color  string       `json:"color"`
+	Name   string       `json:"name"`
+	Points [][2]float64 `json:"points"`
 }
 
 type Ping struct {
@@ -426,6 +476,27 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 		}
 		g.Name = cleanName(*a.Name)
 
+	case "ruler":
+		if len(a.Points) != 0 && len(a.Points) != 2 {
+			return res, ErrBadInput
+		}
+		pts := make([][2]float64, len(a.Points))
+		for i, pt := range a.Points {
+			pts[i] = [2]float64{round2(pt[0]), round2(pt[1])}
+		}
+		return Result{Ruler: &Ruler{ID: p.ID, Color: p.Color, Name: p.Name, Points: pts}}, nil
+
+	case "attack":
+		m, err := g.attack(p, a)
+		if err != nil {
+			return res, err
+		}
+		return Result{Chat: m}, nil
+
+	// --- combattimento ---
+	case "fight.join", "fight.init", "fight.roll", "fight.start", "fight.next", "fight.prev", "fight.end":
+		return g.applyFight(p, s, a)
+
 	// --- scene ---
 	case "scene.add":
 		if err := gmOnly(); err != nil {
@@ -497,6 +568,13 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 		if err := g.editToken(s, t, a, true); err != nil {
 			return res, err
 		}
+		if a.Conds != nil { // un token rimesso con «Annulla» ritrova le sue condizioni
+			c, err := cleanConds(a.Conds)
+			if err != nil {
+				return res, err
+			}
+			t.Conds = c
+		}
 		s.Tokens = append(s.Tokens, t)
 		if sh := g.FindSheet(t.Sheet); sh != nil {
 			g.syncTokens(sh)
@@ -526,15 +604,39 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 			}
 			g.syncTokens(sh)
 		}
+	case "token.conds":
+		t := findToken(s, a.ID)
+		if t == nil {
+			return res, ErrNotFound
+		}
+		if !p.GM && t.Owner != p.ID {
+			return res, ErrForbidden
+		}
+		c, err := cleanConds(a.Conds)
+		if err != nil {
+			return res, err
+		}
+		t.Conds = c
 	case "token.delete":
 		if err := gmOnly(); err != nil {
 			return res, err
 		}
 		for i, t := range s.Tokens {
 			if t.ID == a.ID {
+				if s.Fight.Turn == t.ID {
+					// chi era di turno se ne va: tocca al seguente
+					if next := nextInFight(s, t.ID, 1); next != t.ID {
+						s.Fight.Turn = next
+					} else {
+						s.Fight.Turn = ""
+					}
+				}
 				s.Tokens = append(s.Tokens[:i], s.Tokens[i+1:]...)
 				break
 			}
+		}
+		if s.Fight.On && len(fightOrder(s)) == 0 {
+			s.Fight = Fight{}
 		}
 
 	// --- nebbia ---
@@ -555,6 +657,15 @@ func (g *Game) Apply(p *Player, a *Action) (Result, error) {
 			c = "1"
 		}
 		s.Fog.Cells = strings.Repeat(c, s.Map.Cols*s.Map.Rows)
+	case "fog.set":
+		// rimette la nebbia com'era (per «Annulla»)
+		if err := gmOnly(); err != nil {
+			return res, err
+		}
+		if a.Cells == nil || len(*a.Cells) != s.Map.Cols*s.Map.Rows || strings.Trim(*a.Cells, "01") != "" {
+			return res, ErrBadInput
+		}
+		s.Fog.Cells = *a.Cells
 	case "fog.toggle":
 		if err := gmOnly(); err != nil {
 			return res, err
@@ -903,6 +1014,9 @@ func (g *Game) ViewFor(p *Player, online func(string) bool) *View {
 			continue
 		}
 		cp.Tokens = append(cp.Tokens, t)
+	}
+	if t := findToken(s, s.Fight.Turn); t != nil && t.Hidden {
+		cp.Fight.Turn = "" // turno di un avversario nascosto: «turno del master»
 	}
 	v.Scene = &cp
 	return v
